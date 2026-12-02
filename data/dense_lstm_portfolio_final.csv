@@ -1,4 +1,6 @@
 ﻿모델,종목명,티커,보유 수량,현재가,평가 금액
-Dense-LSTM,NFLX,NFLX,197,61.58,12131.26
-Dense-LSTM,현금,,,,760.16
-Dense-LSTM,총 자산,,,,12891.42
+Dense-LSTM,SMCI,SMCI,182,25.4,4622.8
+Dense-LSTM,AMZN,AMZN,10,261.64,2616.4
+Dense-LSTM,AMD,AMD,20,457.22,9144.4
+Dense-LSTM,현금,,,,132.18
+Dense-LSTM,총 자산,,,,16515.78
