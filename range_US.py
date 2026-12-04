@@ -22,6 +22,7 @@ public record cannot be adjusted after the fact.
 from __future__ import annotations
 
 import argparse
+import os
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from html import escape
@@ -272,7 +273,7 @@ def create_charts(ranges, prices, cfg, folder):
         plt.close(fig)
 
 
-def write_report(latest_tab, overall, regime, live, ranges, cfg, root, prob=None, direction=None):
+def write_report(latest_tab, overall, regime, live, ranges, cfg, root, prob=None, direction=None, picks=None):
     def table(frame):
         return frame.to_html(index=False, border=0, float_format=lambda x: f"{x:,.2f}", na_rep="—", escape=True)
     as_of = ranges.Date.max().date()
@@ -305,12 +306,17 @@ def write_report(latest_tab, overall, regime, live, ranges, cfg, root, prob=None
     if direction is not None:
         import direction_US
         direction_html = direction_US.direction_section(direction, table)
+    picks_html = ""
+    if picks is not None:
+        import picks_US
+        picks_html = picks_US.picks_section(picks, table)
     charts = "".join(f'<details><summary>{escape(t)} — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/{escape(t)}_range.png"></details>' for t in cfg.tickers)
     html = f'''<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>미국 주식 AI 예측 · 검증 기록</title><style>
 body{{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothic,sans-serif;line-height:1.65}}main{{max-width:1180px;margin:auto;padding:36px 24px}}h1{{font-size:34px;margin:4px 0}}h2{{margin-top:36px}}.muted,small{{color:#64748b}}.cards{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}}.card,section,details{{background:white;border:1px solid #dfe7f2;border-radius:14px;padding:20px;margin-bottom:14px}}.card strong{{display:block;font-size:34px;color:#2563eb}}img{{width:100%;border-radius:12px}}.scroll{{overflow:auto}}table{{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}}th,td{{padding:9px 12px;text-align:right;border-bottom:1px solid #e2e8f0}}th{{background:#eff4fc}}td:first-child,th:first-child{{text-align:left}}.warning{{background:#fff2cf;padding:16px;border-radius:12px}}summary{{cursor:pointer;font-weight:600}}.cards4{{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}}.cards5{{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0}}.cards5 strong{{font-size:28px}}h3{{margin-top:28px}}@media(max-width:800px){{.cards,.cards4,.cards5{{grid-template-columns:1fr}}main{{padding:20px 12px}}}}</style>
 <main><p class="muted">미국 주식 20종목 · AI 오름·내림 예측 · 가격 범위 · 기준일 {as_of}</p><h1>AI는 얼마나 맞혔을까?</h1>
 <p>이 페이지는 AI의 <b>오름·내림 예측</b>, <b>가격 범위</b>, <b>크게 오르거나 내릴 확률</b>을 보여주고, 모든 예측을 매일 미리 기록해 실제 결과로 채점합니다. 맞은 것과 틀린 것을 모두 공개합니다. <b>50% 범위</b>는 절반 확률로, <b>90% 범위</b>는 열에 아홉 번 실제 가격이 들어오도록 만든 범위입니다. 범위가 좁을수록 지금 그 종목이 덜 흔들린다는 뜻입니다.</p>{demo}
+{picks_html}
 {direction_html}
 <h2>가격 범위 — 얼마나 흔들릴까?</h2>
 <div class="cards"><div class="card"><span>1달 90% 범위, 실제 포함률</span><strong>{vs90.CoveragePct:.1f}%</strong><small>지난 {cfg.backtest_sessions}거래일 검증 · {int(vs90.Samples):,}건</small></div>
@@ -365,7 +371,10 @@ def run(cfg):
     import direction_US
     direction = direction_US.run_direction(prices, cfg.tickers, data, live=not cfg.demo,
         recorded_at=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")) if not cfg.demo else None
-    write_report(latest_tab, overall, regime, live, ranges, cfg, root, prob, direction)
+    import picks_US
+    picks = picks_US.run_picks(data, start=cfg.start, live=os.environ.get("PICKS_LIVE", "1") == "1", offline=cfg.offline,
+        recorded_at=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")) if not cfg.demo else None
+    write_report(latest_tab, overall, regime, live, ranges, cfg, root, prob, direction, picks)
     print(overall.round(2).to_string(index=False))
     LOG.info("Completed: %s", (root / "index.html").resolve())
     return ranges, overall, regime

@@ -31,7 +31,7 @@ jobs:
           pip install -r requirements.txt
 
       - name: Check forecast invariants
-        run: python -m unittest -v test_daily_US.py test_range_US.py test_prob_US.py test_direction_US.py
+        run: python -m unittest -v test_daily_US.py test_range_US.py test_prob_US.py test_direction_US.py test_picks_US.py
 
       # Main product: calibrated price ranges, the public page (index.html) and the
       # append-only live record (data/range_live_log.csv).
