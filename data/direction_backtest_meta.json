@@ -1,0 +1,28 @@
+{
+  "version": "direction-v1",
+  "tickers": [
+    "AAPL",
+    "MSFT",
+    "AMZN",
+    "NVDA",
+    "GOOGL",
+    "META",
+    "BRK-B",
+    "TSLA",
+    "JPM",
+    "AVGO",
+    "ADBE",
+    "NFLX",
+    "CRM",
+    "AMD",
+    "SMCI",
+    "NOW",
+    "ASML",
+    "MSCI",
+    "CDNS",
+    "COST"
+  ],
+  "computed_at": "2026-12-04T06:17:19+00:00",
+  "through": "2026-11-03",
+  "rows": 1441800
+}

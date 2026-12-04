@@ -50,7 +50,7 @@ LIVE_KEY = ["ForecastDate", "Ticker", "Horizon", "Level"]
 @dataclass
 class RangeConfig:
     tickers: tuple[str, ...] = tuple(RANGE_TICKERS.split(","))
-    start: str = "2019-01-01"
+    start: str = "2006-01-01"  # long history for 6- and 12-month probabilities
     backtest_sessions: int = 756
     calibration_sessions: int = 1008
     min_calibration: int = 250
@@ -272,7 +272,7 @@ def create_charts(ranges, prices, cfg, folder):
         plt.close(fig)
 
 
-def write_report(latest_tab, overall, regime, live, ranges, cfg, root):
+def write_report(latest_tab, overall, regime, live, ranges, cfg, root, prob=None, direction=None):
     def table(frame):
         return frame.to_html(index=False, border=0, float_format=lambda x: f"{x:,.2f}", na_rep="—", escape=True)
     as_of = ranges.Date.max().date()
@@ -297,16 +297,27 @@ def write_report(latest_tab, overall, regime, live, ranges, cfg, root):
         live_html = "<p>아직 기간이 끝난 실시간 예측이 없습니다. 1주 범위는 약 1주 뒤부터 채점됩니다.</p>"
     live_start = live.ForecastDate.min() if len(live) else "—"
     demo = '<div class="warning">합성 데이터로 만든 실행 예제입니다. 실제 주식 성과가 아닙니다.</div>' if cfg.demo else ""
+    prob_html = ""
+    if prob is not None:
+        import prob_US
+        prob_html = prob_US.prob_section(prob, table)
+    direction_html = ""
+    if direction is not None:
+        import direction_US
+        direction_html = direction_US.direction_section(direction, table)
     charts = "".join(f'<details><summary>{escape(t)} — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/{escape(t)}_range.png"></details>' for t in cfg.tickers)
     html = f'''<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>미국 주식 가격 범위 예측</title><style>
-body{{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothic,sans-serif;line-height:1.65}}main{{max-width:1180px;margin:auto;padding:36px 24px}}h1{{font-size:34px;margin:4px 0}}h2{{margin-top:36px}}.muted,small{{color:#64748b}}.cards{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}}.card,section,details{{background:white;border:1px solid #dfe7f2;border-radius:14px;padding:20px;margin-bottom:14px}}.card strong{{display:block;font-size:34px;color:#2563eb}}img{{width:100%;border-radius:12px}}.scroll{{overflow:auto}}table{{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}}th,td{{padding:9px 12px;text-align:right;border-bottom:1px solid #e2e8f0}}th{{background:#eff4fc}}td:first-child,th:first-child{{text-align:left}}.warning{{background:#fff2cf;padding:16px;border-radius:12px}}summary{{cursor:pointer;font-weight:600}}@media(max-width:800px){{.cards{{grid-template-columns:1fr}}main{{padding:20px 12px}}}}</style>
-<main><p class="muted">미국 주식 · 가격 범위 예측 · 기준일 {as_of}</p><h1>다음 달, 얼마나 흔들릴까?</h1>
-<p>한 가지 가격을 찍지 않습니다. <b>50% 범위</b>는 절반 확률로, <b>90% 범위</b>는 열에 아홉 번 실제 가격이 들어오도록 만든 범위입니다. 범위가 좁을수록 지금 그 종목이 덜 흔들린다는 뜻입니다.</p>{demo}
+<title>미국 주식 AI 예측 · 검증 기록</title><style>
+body{{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothic,sans-serif;line-height:1.65}}main{{max-width:1180px;margin:auto;padding:36px 24px}}h1{{font-size:34px;margin:4px 0}}h2{{margin-top:36px}}.muted,small{{color:#64748b}}.cards{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}}.card,section,details{{background:white;border:1px solid #dfe7f2;border-radius:14px;padding:20px;margin-bottom:14px}}.card strong{{display:block;font-size:34px;color:#2563eb}}img{{width:100%;border-radius:12px}}.scroll{{overflow:auto}}table{{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}}th,td{{padding:9px 12px;text-align:right;border-bottom:1px solid #e2e8f0}}th{{background:#eff4fc}}td:first-child,th:first-child{{text-align:left}}.warning{{background:#fff2cf;padding:16px;border-radius:12px}}summary{{cursor:pointer;font-weight:600}}.cards4{{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}}.cards5{{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0}}.cards5 strong{{font-size:28px}}h3{{margin-top:28px}}@media(max-width:800px){{.cards,.cards4,.cards5{{grid-template-columns:1fr}}main{{padding:20px 12px}}}}</style>
+<main><p class="muted">미국 주식 20종목 · AI 오름·내림 예측 · 가격 범위 · 기준일 {as_of}</p><h1>AI는 얼마나 맞혔을까?</h1>
+<p>이 페이지는 AI의 <b>오름·내림 예측</b>, <b>가격 범위</b>, <b>크게 오르거나 내릴 확률</b>을 보여주고, 모든 예측을 매일 미리 기록해 실제 결과로 채점합니다. 맞은 것과 틀린 것을 모두 공개합니다. <b>50% 범위</b>는 절반 확률로, <b>90% 범위</b>는 열에 아홉 번 실제 가격이 들어오도록 만든 범위입니다. 범위가 좁을수록 지금 그 종목이 덜 흔들린다는 뜻입니다.</p>{demo}
+{direction_html}
+<h2>가격 범위 — 얼마나 흔들릴까?</h2>
 <div class="cards"><div class="card"><span>1달 90% 범위, 실제 포함률</span><strong>{vs90.CoveragePct:.1f}%</strong><small>지난 {cfg.backtest_sessions}거래일 검증 · {int(vs90.Samples):,}건</small></div>
 <div class="card"><span>잔잔·불안한 시기에도 지켜졌나</span><strong>{calm.get(PRIMARY, np.nan):.1f}% · {turbulent.get(PRIMARY, np.nan):.1f}%</strong><small>1달 90% 범위, 잔잔한 시기 · 불안한 시기 포함률</small></div>
 <div class="card"><span>실시간 기록</span><strong>{len(live):,}건</strong><small>{escape(str(live_start))}부터 매일 기록, 기록 후 수정 불가</small></div></div>
 <section><h2>오늘의 범위</h2><p>변동성이 1.0보다 크면 평소보다 많이 흔들리는 시기이고, 범위도 그만큼 넓어집니다. 날짜는 거래일 기준이며 배당은 포함하지 않습니다.</p><div class="scroll">{table(latest_tab)}</div></section>
+{prob_html}
 <section><h2>성적표 — 약속한 비율만큼 들어왔나?</h2><p>'실제 포함률'이 목표(50%·90%)에 가까울수록 정직한 범위입니다. 포함률이 같다면 '평균 범위'가 좁은 쪽이 더 쓸모 있습니다. 종합 점수는 범위 폭과 빗나간 정도를 함께 따진 값입니다.</p><ul><li><b>Fixed (고정 폭)</b>: 그 종목이 평소 움직이는 폭을 늘 같은 크기로 씁니다. 비교 기준입니다.</li><li><b>VolScaled (변동성 반영)</b>: 지금의 흔들림에 맞춰 폭을 넓히고 좁힙니다. 평균 폭은 가장 좁지만, 잔잔해 보이는 시기에 범위를 너무 좁혀 약속을 자주 어깁니다.</li><li><b>Guarded (공개 범위)</b>: 두 범위 중 더 넓은 쪽을 씁니다. 불안할 때는 넓히되, 잔잔해 보여도 평소 폭보다 좁히지 않습니다. 이 페이지의 모든 예측은 이 방식입니다.</li></ul><p>1달 90% 기준 평균 범위는 공개 범위 ±{vs90.AvgHalfWidthPct:.1f}%, 고정 폭 ±{fx90.AvgHalfWidthPct:.1f}%입니다.</p><div class="scroll">{table(tidy(overall))}</div></section>
 <section><h2>시장 상황별 성적</h2><p>종목마다 변동성을 세 구간(잔잔·보통·불안)으로 나눴습니다. 범위가 쓸모 있으려면 불안한 시기에도 약속한 비율을 지켜야 합니다.</p><div class="scroll">{table(tidy(regime.loc[regime.Level == 0.9]))}</div></section>
 <img src="charts/range_dashboard.png" alt="1달 90% 범위의 포함률과 폭 추이">
@@ -339,14 +350,22 @@ def run(cfg):
         live = evaluate_live_log(update_live_log(live_path, latest.loc[latest.Method == PRIMARY], recorded), prices, calendar)
         live.to_csv(data / "range_live_scored.csv", index=False, encoding="utf-8-sig")
     latest_tab = latest_table(latest, samples)
+    import prob_US  # imported here: prob_US reuses this module's volatility helpers
+    prob = prob_US.run_probabilities(prices, cfg.tickers, data, live=not cfg.demo,
+        recorded_at=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        check_start="2013-01-01" if not cfg.demo else str(calendar[len(calendar) // 2].date()))
     for name, frame in {"range_backtest": ranges, "range_scores": overall, "range_scores_by_market": regime,
             "range_scores_by_ticker": by_ticker, "range_latest": latest}.items():
         frame.to_csv(data / f"{name}.csv", index=False, encoding="utf-8-sig")
     (root / "range_metadata.json").write_text(json.dumps({"as_of": str(ranges.Date.max().date()), "model_version": MODEL_VERSION,
         "synthetic": cfg.demo, "tickers": list(cfg.tickers), "backtest_sessions": cfg.backtest_sessions,
-        "calibration_sessions": cfg.calibration_sessions, "vol_halflife": cfg.vol_halflife, "long_halflife": cfg.long_halflife}, ensure_ascii=False, indent=2), encoding="utf-8")
+        "calibration_sessions": cfg.calibration_sessions, "vol_halflife": cfg.vol_halflife, "long_halflife": cfg.long_halflife,
+        "prob_version": "prob-v1", "price_start": cfg.start}, ensure_ascii=False, indent=2), encoding="utf-8")
     create_charts(ranges, prices, cfg, root / "charts")
-    write_report(latest_tab, overall, regime, live, ranges, cfg, root)
+    import direction_US
+    direction = direction_US.run_direction(prices, cfg.tickers, data, live=not cfg.demo,
+        recorded_at=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")) if not cfg.demo else None
+    write_report(latest_tab, overall, regime, live, ranges, cfg, root, prob, direction)
     print(overall.round(2).to_string(index=False))
     LOG.info("Completed: %s", (root / "index.html").resolve())
     return ranges, overall, regime
@@ -355,7 +374,7 @@ def run(cfg):
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--tickers", default=RANGE_TICKERS)
-    parser.add_argument("--start", default="2019-01-01")
+    parser.add_argument("--start", default="2006-01-01")
     parser.add_argument("--backtest-sessions", type=int, default=756)
     parser.add_argument("--calibration-sessions", type=int, default=1008)
     parser.add_argument("--vol-halflife", type=int, default=20)

@@ -27,5 +27,7 @@
   "backtest_sessions": 756,
   "calibration_sessions": 1008,
   "vol_halflife": 20,
-  "long_halflife": 250
+  "long_halflife": 250,
+  "prob_version": "prob-v1",
+  "price_start": "2006-01-01"
 }

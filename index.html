@@ -1,10 +1,1367 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>미국 주식 가격 범위 예측</title><style>
-body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothic,sans-serif;line-height:1.65}main{max-width:1180px;margin:auto;padding:36px 24px}h1{font-size:34px;margin:4px 0}h2{margin-top:36px}.muted,small{color:#64748b}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}.card,section,details{background:white;border:1px solid #dfe7f2;border-radius:14px;padding:20px;margin-bottom:14px}.card strong{display:block;font-size:34px;color:#2563eb}img{width:100%;border-radius:12px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{padding:9px 12px;text-align:right;border-bottom:1px solid #e2e8f0}th{background:#eff4fc}td:first-child,th:first-child{text-align:left}.warning{background:#fff2cf;padding:16px;border-radius:12px}summary{cursor:pointer;font-weight:600}@media(max-width:800px){.cards{grid-template-columns:1fr}main{padding:20px 12px}}</style>
-<main><p class="muted">미국 주식 · 가격 범위 예측 · 기준일 2026-12-03</p><h1>다음 달, 얼마나 흔들릴까?</h1>
-<p>한 가지 가격을 찍지 않습니다. <b>50% 범위</b>는 절반 확률로, <b>90% 범위</b>는 열에 아홉 번 실제 가격이 들어오도록 만든 범위입니다. 범위가 좁을수록 지금 그 종목이 덜 흔들린다는 뜻입니다.</p>
+<title>미국 주식 AI 예측 · 검증 기록</title><style>
+body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothic,sans-serif;line-height:1.65}main{max-width:1180px;margin:auto;padding:36px 24px}h1{font-size:34px;margin:4px 0}h2{margin-top:36px}.muted,small{color:#64748b}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}.card,section,details{background:white;border:1px solid #dfe7f2;border-radius:14px;padding:20px;margin-bottom:14px}.card strong{display:block;font-size:34px;color:#2563eb}img{width:100%;border-radius:12px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{padding:9px 12px;text-align:right;border-bottom:1px solid #e2e8f0}th{background:#eff4fc}td:first-child,th:first-child{text-align:left}.warning{background:#fff2cf;padding:16px;border-radius:12px}summary{cursor:pointer;font-weight:600}.cards4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.cards5{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:18px 0}.cards5 strong{font-size:28px}h3{margin-top:28px}@media(max-width:800px){.cards,.cards4,.cards5{grid-template-columns:1fr}main{padding:20px 12px}}</style>
+<main><p class="muted">미국 주식 20종목 · AI 오름·내림 예측 · 가격 범위 · 기준일 2026-12-03</p><h1>AI는 얼마나 맞혔을까?</h1>
+<p>이 페이지는 AI의 <b>오름·내림 예측</b>, <b>가격 범위</b>, <b>크게 오르거나 내릴 확률</b>을 보여주고, 모든 예측을 매일 미리 기록해 실제 결과로 채점합니다. 맞은 것과 틀린 것을 모두 공개합니다. <b>50% 범위</b>는 절반 확률로, <b>90% 범위</b>는 열에 아홉 번 실제 가격이 들어오도록 만든 범위입니다. 범위가 좁을수록 지금 그 종목이 덜 흔들린다는 뜻입니다.</p>
+<section><h2>AI 오름·내림 예측</h2>
+<p>AI 모델 3개가 종목마다 1·3·6·9·12개월 뒤 가격이 지금보다 <b>오를지 내릴지</b> 예측합니다. 숫자는 AI가 본 <b>오를 확률</b>이고, 50% 이상이면 '오름'입니다.</p>
+<div class="note" style="border-left:4px solid #c0392b;padding:.6em 1em;background:#fdf2f0;margin:1em 0"><p><b>모든 기간에서 AI(3개 평균)의 적중률은 '무조건 오른다'고 말한 것보다 낮았습니다.</b> AI가 말하는 확률이 높든 낮든 실제로 오른 비율은 큰 차이가 없었습니다. 즉 지금의 AI는 <b>어떤 종목이 더 오를지 구별하지 못합니다</b>. 아래 예측은 기록·검증용이며 투자 판단 근거로 쓰면 안 됩니다.</p><ul><li>1달: AI가 0~40%라고 했을 때 실제 62% 올랐고, 80~90%라고 했을 때 54% 올랐습니다.</li><li>3달: AI가 0~40%라고 했을 때 실제 67% 올랐고, 90~100%라고 했을 때 76% 올랐습니다.</li><li>6달: AI가 0~40%라고 했을 때 실제 78% 올랐고, 90~100%라고 했을 때 72% 올랐습니다.</li><li>9달: AI가 0~40%라고 했을 때 실제 80% 올랐고, 90~100%라고 했을 때 75% 올랐습니다.</li><li>1년: AI가 0~40%라고 했을 때 실제 76% 올랐고, 90~100%라고 했을 때 80% 올랐습니다.</li></ul></div>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>종목</th>
+      <th>1달</th>
+      <th>3달</th>
+      <th>6달</th>
+      <th>9달</th>
+      <th>1년</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>AAPL</td>
+      <td>▲ 오름 70%</td>
+      <td>▲ 오름 61%</td>
+      <td>▲ 오름 77%</td>
+      <td>▲ 오름 75%</td>
+      <td>▲ 오름 90%</td>
+    </tr>
+    <tr>
+      <td>ADBE</td>
+      <td>▲ 오름 66%</td>
+      <td>▼ 내림 33%</td>
+      <td>▼ 내림 35%</td>
+      <td>▼ 내림 13%</td>
+      <td>▼ 내림 20%</td>
+    </tr>
+    <tr>
+      <td>AMD</td>
+      <td>▲ 오름 62%</td>
+      <td>▲ 오름 65%</td>
+      <td>▲ 오름 82%</td>
+      <td>▲ 오름 76%</td>
+      <td>▲ 오름 81%</td>
+    </tr>
+    <tr>
+      <td>AMZN</td>
+      <td>▲ 오름 71%</td>
+      <td>▲ 오름 65%</td>
+      <td>▲ 오름 81%</td>
+      <td>▲ 오름 83%</td>
+      <td>▲ 오름 87%</td>
+    </tr>
+    <tr>
+      <td>ASML</td>
+      <td>▲ 오름 67%</td>
+      <td>▲ 오름 62%</td>
+      <td>▲ 오름 78%</td>
+      <td>▲ 오름 68%</td>
+      <td>▲ 오름 77%</td>
+    </tr>
+    <tr>
+      <td>AVGO</td>
+      <td>▲ 오름 67%</td>
+      <td>▲ 오름 62%</td>
+      <td>▲ 오름 89%</td>
+      <td>▲ 오름 89%</td>
+      <td>▲ 오름 90%</td>
+    </tr>
+    <tr>
+      <td>BRK-B</td>
+      <td>▲ 오름 66%</td>
+      <td>▲ 오름 53%</td>
+      <td>▲ 오름 72%</td>
+      <td>▲ 오름 75%</td>
+      <td>▲ 오름 80%</td>
+    </tr>
+    <tr>
+      <td>CDNS</td>
+      <td>▲ 오름 67%</td>
+      <td>▲ 오름 60%</td>
+      <td>▲ 오름 77%</td>
+      <td>▲ 오름 70%</td>
+      <td>▲ 오름 77%</td>
+    </tr>
+    <tr>
+      <td>COST</td>
+      <td>▲ 오름 65%</td>
+      <td>▲ 오름 54%</td>
+      <td>▲ 오름 62%</td>
+      <td>▲ 오름 74%</td>
+      <td>▲ 오름 76%</td>
+    </tr>
+    <tr>
+      <td>CRM</td>
+      <td>▲ 오름 70%</td>
+      <td>▼ 내림 45%</td>
+      <td>▲ 오름 66%</td>
+      <td>▲ 오름 60%</td>
+      <td>▼ 내림 37%</td>
+    </tr>
+    <tr>
+      <td>GOOGL</td>
+      <td>▲ 오름 67%</td>
+      <td>▲ 오름 64%</td>
+      <td>▲ 오름 84%</td>
+      <td>▲ 오름 82%</td>
+      <td>▲ 오름 82%</td>
+    </tr>
+    <tr>
+      <td>JPM</td>
+      <td>▲ 오름 69%</td>
+      <td>▲ 오름 67%</td>
+      <td>▲ 오름 91%</td>
+      <td>▲ 오름 95%</td>
+      <td>▲ 오름 94%</td>
+    </tr>
+    <tr>
+      <td>META</td>
+      <td>▲ 오름 68%</td>
+      <td>▲ 오름 67%</td>
+      <td>▲ 오름 79%</td>
+      <td>▲ 오름 70%</td>
+      <td>▲ 오름 77%</td>
+    </tr>
+    <tr>
+      <td>MSCI</td>
+      <td>▲ 오름 61%</td>
+      <td>▲ 오름 52%</td>
+      <td>▲ 오름 55%</td>
+      <td>▲ 오름 59%</td>
+      <td>▲ 오름 70%</td>
+    </tr>
+    <tr>
+      <td>MSFT</td>
+      <td>▲ 오름 69%</td>
+      <td>▲ 오름 61%</td>
+      <td>▲ 오름 78%</td>
+      <td>▲ 오름 73%</td>
+      <td>▲ 오름 77%</td>
+    </tr>
+    <tr>
+      <td>NFLX</td>
+      <td>▲ 오름 68%</td>
+      <td>▲ 오름 60%</td>
+      <td>▲ 오름 78%</td>
+      <td>▲ 오름 70%</td>
+      <td>▲ 오름 77%</td>
+    </tr>
+    <tr>
+      <td>NOW</td>
+      <td>▲ 오름 75%</td>
+      <td>▲ 오름 61%</td>
+      <td>▲ 오름 82%</td>
+      <td>▲ 오름 68%</td>
+      <td>▲ 오름 63%</td>
+    </tr>
+    <tr>
+      <td>NVDA</td>
+      <td>▲ 오름 73%</td>
+      <td>▲ 오름 70%</td>
+      <td>▲ 오름 88%</td>
+      <td>▲ 오름 90%</td>
+      <td>▲ 오름 91%</td>
+    </tr>
+    <tr>
+      <td>SMCI</td>
+      <td>▲ 오름 63%</td>
+      <td>▲ 오름 53%</td>
+      <td>▲ 오름 70%</td>
+      <td>▲ 오름 63%</td>
+      <td>▼ 내림 49%</td>
+    </tr>
+    <tr>
+      <td>TSLA</td>
+      <td>▲ 오름 59%</td>
+      <td>▲ 오름 50%</td>
+      <td>▲ 오름 50%</td>
+      <td>▲ 오름 56%</td>
+      <td>▲ 오름 66%</td>
+    </tr>
+  </tbody>
+</table></div>
+<details><summary>모델별 오를 확률 보기 (%)</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>종목</th>
+      <th>1달 로지스틱</th>
+      <th>1달 그래디언트 부스팅</th>
+      <th>1달 랜덤 포레스트</th>
+      <th>1달 3개 평균</th>
+      <th>3달 로지스틱</th>
+      <th>3달 그래디언트 부스팅</th>
+      <th>3달 랜덤 포레스트</th>
+      <th>3달 3개 평균</th>
+      <th>6달 로지스틱</th>
+      <th>6달 그래디언트 부스팅</th>
+      <th>6달 랜덤 포레스트</th>
+      <th>6달 3개 평균</th>
+      <th>9달 로지스틱</th>
+      <th>9달 그래디언트 부스팅</th>
+      <th>9달 랜덤 포레스트</th>
+      <th>9달 3개 평균</th>
+      <th>1년 로지스틱</th>
+      <th>1년 그래디언트 부스팅</th>
+      <th>1년 랜덤 포레스트</th>
+      <th>1년 3개 평균</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>AAPL</td>
+      <td>71</td>
+      <td>76</td>
+      <td>62</td>
+      <td>70</td>
+      <td>58</td>
+      <td>60</td>
+      <td>65</td>
+      <td>61</td>
+      <td>77</td>
+      <td>76</td>
+      <td>77</td>
+      <td>77</td>
+      <td>80</td>
+      <td>72</td>
+      <td>72</td>
+      <td>75</td>
+      <td>97</td>
+      <td>93</td>
+      <td>79</td>
+      <td>90</td>
+    </tr>
+    <tr>
+      <td>ADBE</td>
+      <td>61</td>
+      <td>74</td>
+      <td>63</td>
+      <td>66</td>
+      <td>28</td>
+      <td>29</td>
+      <td>42</td>
+      <td>33</td>
+      <td>38</td>
+      <td>33</td>
+      <td>33</td>
+      <td>35</td>
+      <td>21</td>
+      <td>11</td>
+      <td>8</td>
+      <td>13</td>
+      <td>35</td>
+      <td>14</td>
+      <td>10</td>
+      <td>20</td>
+    </tr>
+    <tr>
+      <td>AMD</td>
+      <td>55</td>
+      <td>71</td>
+      <td>62</td>
+      <td>62</td>
+      <td>64</td>
+      <td>62</td>
+      <td>70</td>
+      <td>65</td>
+      <td>89</td>
+      <td>81</td>
+      <td>77</td>
+      <td>82</td>
+      <td>82</td>
+      <td>76</td>
+      <td>69</td>
+      <td>76</td>
+      <td>87</td>
+      <td>86</td>
+      <td>71</td>
+      <td>81</td>
+    </tr>
+    <tr>
+      <td>AMZN</td>
+      <td>73</td>
+      <td>77</td>
+      <td>63</td>
+      <td>71</td>
+      <td>62</td>
+      <td>62</td>
+      <td>70</td>
+      <td>65</td>
+      <td>84</td>
+      <td>80</td>
+      <td>80</td>
+      <td>81</td>
+      <td>92</td>
+      <td>84</td>
+      <td>72</td>
+      <td>83</td>
+      <td>97</td>
+      <td>88</td>
+      <td>75</td>
+      <td>87</td>
+    </tr>
+    <tr>
+      <td>ASML</td>
+      <td>65</td>
+      <td>73</td>
+      <td>62</td>
+      <td>67</td>
+      <td>57</td>
+      <td>56</td>
+      <td>71</td>
+      <td>62</td>
+      <td>77</td>
+      <td>77</td>
+      <td>79</td>
+      <td>78</td>
+      <td>76</td>
+      <td>57</td>
+      <td>71</td>
+      <td>68</td>
+      <td>86</td>
+      <td>69</td>
+      <td>76</td>
+      <td>77</td>
+    </tr>
+    <tr>
+      <td>AVGO</td>
+      <td>67</td>
+      <td>70</td>
+      <td>62</td>
+      <td>67</td>
+      <td>66</td>
+      <td>51</td>
+      <td>70</td>
+      <td>62</td>
+      <td>94</td>
+      <td>91</td>
+      <td>82</td>
+      <td>89</td>
+      <td>96</td>
+      <td>89</td>
+      <td>81</td>
+      <td>89</td>
+      <td>97</td>
+      <td>93</td>
+      <td>79</td>
+      <td>90</td>
+    </tr>
+    <tr>
+      <td>BRK-B</td>
+      <td>68</td>
+      <td>69</td>
+      <td>61</td>
+      <td>66</td>
+      <td>57</td>
+      <td>48</td>
+      <td>55</td>
+      <td>53</td>
+      <td>81</td>
+      <td>69</td>
+      <td>67</td>
+      <td>72</td>
+      <td>82</td>
+      <td>71</td>
+      <td>72</td>
+      <td>75</td>
+      <td>94</td>
+      <td>71</td>
+      <td>75</td>
+      <td>80</td>
+    </tr>
+    <tr>
+      <td>CDNS</td>
+      <td>66</td>
+      <td>72</td>
+      <td>63</td>
+      <td>67</td>
+      <td>51</td>
+      <td>58</td>
+      <td>72</td>
+      <td>60</td>
+      <td>75</td>
+      <td>77</td>
+      <td>80</td>
+      <td>77</td>
+      <td>77</td>
+      <td>63</td>
+      <td>71</td>
+      <td>70</td>
+      <td>87</td>
+      <td>68</td>
+      <td>75</td>
+      <td>77</td>
+    </tr>
+    <tr>
+      <td>COST</td>
+      <td>66</td>
+      <td>68</td>
+      <td>60</td>
+      <td>65</td>
+      <td>54</td>
+      <td>50</td>
+      <td>58</td>
+      <td>54</td>
+      <td>75</td>
+      <td>50</td>
+      <td>61</td>
+      <td>62</td>
+      <td>78</td>
+      <td>71</td>
+      <td>72</td>
+      <td>74</td>
+      <td>86</td>
+      <td>66</td>
+      <td>76</td>
+      <td>76</td>
+    </tr>
+    <tr>
+      <td>CRM</td>
+      <td>70</td>
+      <td>79</td>
+      <td>63</td>
+      <td>70</td>
+      <td>44</td>
+      <td>36</td>
+      <td>56</td>
+      <td>45</td>
+      <td>64</td>
+      <td>62</td>
+      <td>73</td>
+      <td>66</td>
+      <td>64</td>
+      <td>56</td>
+      <td>59</td>
+      <td>60</td>
+      <td>67</td>
+      <td>21</td>
+      <td>22</td>
+      <td>37</td>
+    </tr>
+    <tr>
+      <td>GOOGL</td>
+      <td>72</td>
+      <td>69</td>
+      <td>62</td>
+      <td>67</td>
+      <td>63</td>
+      <td>59</td>
+      <td>71</td>
+      <td>64</td>
+      <td>91</td>
+      <td>80</td>
+      <td>81</td>
+      <td>84</td>
+      <td>92</td>
+      <td>83</td>
+      <td>72</td>
+      <td>82</td>
+      <td>96</td>
+      <td>76</td>
+      <td>75</td>
+      <td>82</td>
+    </tr>
+    <tr>
+      <td>JPM</td>
+      <td>71</td>
+      <td>73</td>
+      <td>62</td>
+      <td>69</td>
+      <td>64</td>
+      <td>64</td>
+      <td>73</td>
+      <td>67</td>
+      <td>95</td>
+      <td>94</td>
+      <td>82</td>
+      <td>91</td>
+      <td>99</td>
+      <td>95</td>
+      <td>93</td>
+      <td>95</td>
+      <td>100</td>
+      <td>97</td>
+      <td>85</td>
+      <td>94</td>
+    </tr>
+    <tr>
+      <td>META</td>
+      <td>69</td>
+      <td>71</td>
+      <td>63</td>
+      <td>68</td>
+      <td>63</td>
+      <td>67</td>
+      <td>71</td>
+      <td>67</td>
+      <td>81</td>
+      <td>77</td>
+      <td>80</td>
+      <td>79</td>
+      <td>78</td>
+      <td>61</td>
+      <td>71</td>
+      <td>70</td>
+      <td>88</td>
+      <td>68</td>
+      <td>75</td>
+      <td>77</td>
+    </tr>
+    <tr>
+      <td>MSCI</td>
+      <td>57</td>
+      <td>66</td>
+      <td>61</td>
+      <td>61</td>
+      <td>37</td>
+      <td>52</td>
+      <td>67</td>
+      <td>52</td>
+      <td>48</td>
+      <td>51</td>
+      <td>66</td>
+      <td>55</td>
+      <td>54</td>
+      <td>53</td>
+      <td>69</td>
+      <td>59</td>
+      <td>77</td>
+      <td>58</td>
+      <td>75</td>
+      <td>70</td>
+    </tr>
+    <tr>
+      <td>MSFT</td>
+      <td>70</td>
+      <td>75</td>
+      <td>62</td>
+      <td>69</td>
+      <td>53</td>
+      <td>58</td>
+      <td>73</td>
+      <td>61</td>
+      <td>76</td>
+      <td>79</td>
+      <td>80</td>
+      <td>78</td>
+      <td>79</td>
+      <td>69</td>
+      <td>71</td>
+      <td>73</td>
+      <td>87</td>
+      <td>68</td>
+      <td>75</td>
+      <td>77</td>
+    </tr>
+    <tr>
+      <td>NFLX</td>
+      <td>67</td>
+      <td>74</td>
+      <td>63</td>
+      <td>68</td>
+      <td>52</td>
+      <td>59</td>
+      <td>68</td>
+      <td>60</td>
+      <td>74</td>
+      <td>79</td>
+      <td>80</td>
+      <td>78</td>
+      <td>75</td>
+      <td>65</td>
+      <td>69</td>
+      <td>70</td>
+      <td>86</td>
+      <td>73</td>
+      <td>71</td>
+      <td>77</td>
+    </tr>
+    <tr>
+      <td>NOW</td>
+      <td>81</td>
+      <td>80</td>
+      <td>63</td>
+      <td>75</td>
+      <td>58</td>
+      <td>55</td>
+      <td>69</td>
+      <td>61</td>
+      <td>87</td>
+      <td>78</td>
+      <td>81</td>
+      <td>82</td>
+      <td>73</td>
+      <td>67</td>
+      <td>63</td>
+      <td>68</td>
+      <td>84</td>
+      <td>60</td>
+      <td>45</td>
+      <td>63</td>
+    </tr>
+    <tr>
+      <td>NVDA</td>
+      <td>77</td>
+      <td>81</td>
+      <td>62</td>
+      <td>73</td>
+      <td>82</td>
+      <td>61</td>
+      <td>67</td>
+      <td>70</td>
+      <td>97</td>
+      <td>87</td>
+      <td>80</td>
+      <td>88</td>
+      <td>97</td>
+      <td>93</td>
+      <td>79</td>
+      <td>90</td>
+      <td>99</td>
+      <td>95</td>
+      <td>79</td>
+      <td>91</td>
+    </tr>
+    <tr>
+      <td>SMCI</td>
+      <td>53</td>
+      <td>74</td>
+      <td>62</td>
+      <td>63</td>
+      <td>39</td>
+      <td>55</td>
+      <td>67</td>
+      <td>53</td>
+      <td>58</td>
+      <td>70</td>
+      <td>80</td>
+      <td>70</td>
+      <td>58</td>
+      <td>65</td>
+      <td>67</td>
+      <td>63</td>
+      <td>54</td>
+      <td>38</td>
+      <td>55</td>
+      <td>49</td>
+    </tr>
+    <tr>
+      <td>TSLA</td>
+      <td>48</td>
+      <td>69</td>
+      <td>61</td>
+      <td>59</td>
+      <td>35</td>
+      <td>49</td>
+      <td>67</td>
+      <td>50</td>
+      <td>50</td>
+      <td>34</td>
+      <td>67</td>
+      <td>50</td>
+      <td>58</td>
+      <td>42</td>
+      <td>70</td>
+      <td>56</td>
+      <td>73</td>
+      <td>51</td>
+      <td>76</td>
+      <td>66</td>
+    </tr>
+  </tbody>
+</table></div></details>
+<h3>지금까지 얼마나 맞았나 (2012년~, 3개 평균)</h3><div class="cards5"><div class="card"><span>1달 예측 적중률</span><strong>56%</strong><small>무조건 "오른다"면 60% · 74,274건</small></div><div class="card"><span>3달 예측 적중률</span><strong>61%</strong><small>무조건 "오른다"면 67% · 73,434건</small></div><div class="card"><span>6달 예측 적중률</span><strong>67%</strong><small>무조건 "오른다"면 73% · 72,174건</small></div><div class="card"><span>9달 예측 적중률</span><strong>71%</strong><small>무조건 "오른다"면 77% · 70,914건</small></div><div class="card"><span>1년 예측 적중률</span><strong>74%</strong><small>무조건 "오른다"면 80% · 69,654건</small></div></div>
+<p><b>정직하게 봐야 할 점:</b> 이 기간 주식은 대체로 올랐습니다. 그래서 적중률 옆에 '무조건 오른다고 했다면' 맞았을 비율을 함께 적었습니다. 두 숫자가 비슷하면 AI가 맞힌 것의 대부분은 시장이 오른 덕분입니다. 길게 볼수록 적중률이 높아지는 것도 같은 이유입니다.</p>
+<details><summary>모델별 성적표</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>기간</th>
+      <th>모델</th>
+      <th>적중률(%)</th>
+      <th>무조건 오른다(%)</th>
+      <th>오름 예측 적중(%)</th>
+      <th>내림 예측 적중(%)</th>
+      <th>오름 예측 비중(%)</th>
+      <th>건수</th>
+      <th>검증 기간</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1달</td>
+      <td>로지스틱</td>
+      <td>54.03</td>
+      <td>60.31</td>
+      <td>59.84</td>
+      <td>38.42</td>
+      <td>72.89</td>
+      <td>74274</td>
+      <td>2012-01~2026-11</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>그래디언트 부스팅</td>
+      <td>54.91</td>
+      <td>60.31</td>
+      <td>60.71</td>
+      <td>40.68</td>
+      <td>71.04</td>
+      <td>74274</td>
+      <td>2012-01~2026-11</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>랜덤 포레스트</td>
+      <td>55.38</td>
+      <td>60.31</td>
+      <td>59.94</td>
+      <td>38.31</td>
+      <td>78.92</td>
+      <td>74274</td>
+      <td>2012-01~2026-11</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>3개 평균</td>
+      <td>55.84</td>
+      <td>60.31</td>
+      <td>60.32</td>
+      <td>39.74</td>
+      <td>78.21</td>
+      <td>74274</td>
+      <td>2012-01~2026-11</td>
+    </tr>
+    <tr>
+      <td>3달</td>
+      <td>로지스틱</td>
+      <td>57.54</td>
+      <td>66.76</td>
+      <td>66.59</td>
+      <td>32.75</td>
+      <td>73.27</td>
+      <td>73434</td>
+      <td>2012-01~2026-09</td>
+    </tr>
+    <tr>
+      <td>3달</td>
+      <td>그래디언트 부스팅</td>
+      <td>60.86</td>
+      <td>66.76</td>
+      <td>67.22</td>
+      <td>35.07</td>
+      <td>80.23</td>
+      <td>73434</td>
+      <td>2012-01~2026-09</td>
+    </tr>
+    <tr>
+      <td>3달</td>
+      <td>랜덤 포레스트</td>
+      <td>62.50</td>
+      <td>66.76</td>
+      <td>67.54</td>
+      <td>37.15</td>
+      <td>83.42</td>
+      <td>73434</td>
+      <td>2012-01~2026-09</td>
+    </tr>
+    <tr>
+      <td>3달</td>
+      <td>3개 평균</td>
+      <td>60.94</td>
+      <td>66.76</td>
+      <td>67.01</td>
+      <td>34.30</td>
+      <td>81.46</td>
+      <td>73434</td>
+      <td>2012-01~2026-09</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>로지스틱</td>
+      <td>64.33</td>
+      <td>73.15</td>
+      <td>72.69</td>
+      <td>24.70</td>
+      <td>82.57</td>
+      <td>72174</td>
+      <td>2012-01~2026-06</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>그래디언트 부스팅</td>
+      <td>67.11</td>
+      <td>73.15</td>
+      <td>73.06</td>
+      <td>26.26</td>
+      <td>87.29</td>
+      <td>72174</td>
+      <td>2012-01~2026-06</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>랜덤 포레스트</td>
+      <td>67.11</td>
+      <td>73.15</td>
+      <td>72.86</td>
+      <td>24.71</td>
+      <td>88.07</td>
+      <td>72174</td>
+      <td>2012-01~2026-06</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>3개 평균</td>
+      <td>66.83</td>
+      <td>73.15</td>
+      <td>72.74</td>
+      <td>23.91</td>
+      <td>87.89</td>
+      <td>72174</td>
+      <td>2012-01~2026-06</td>
+    </tr>
+    <tr>
+      <td>9달</td>
+      <td>로지스틱</td>
+      <td>67.82</td>
+      <td>77.37</td>
+      <td>76.84</td>
+      <td>19.81</td>
+      <td>84.19</td>
+      <td>70914</td>
+      <td>2012-01~2026-03</td>
+    </tr>
+    <tr>
+      <td>9달</td>
+      <td>그래디언트 부스팅</td>
+      <td>70.77</td>
+      <td>77.37</td>
+      <td>77.34</td>
+      <td>22.39</td>
+      <td>88.05</td>
+      <td>70914</td>
+      <td>2012-01~2026-03</td>
+    </tr>
+    <tr>
+      <td>9달</td>
+      <td>랜덤 포레스트</td>
+      <td>71.02</td>
+      <td>77.37</td>
+      <td>77.32</td>
+      <td>22.28</td>
+      <td>88.54</td>
+      <td>70914</td>
+      <td>2012-01~2026-03</td>
+    </tr>
+    <tr>
+      <td>9달</td>
+      <td>3개 평균</td>
+      <td>70.82</td>
+      <td>77.37</td>
+      <td>77.12</td>
+      <td>20.68</td>
+      <td>88.83</td>
+      <td>70914</td>
+      <td>2012-01~2026-03</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>로지스틱</td>
+      <td>70.91</td>
+      <td>79.75</td>
+      <td>79.88</td>
+      <td>21.00</td>
+      <td>84.76</td>
+      <td>69654</td>
+      <td>2012-01~2025-12</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>그래디언트 부스팅</td>
+      <td>72.85</td>
+      <td>79.75</td>
+      <td>80.19</td>
+      <td>23.24</td>
+      <td>87.12</td>
+      <td>69654</td>
+      <td>2012-01~2025-12</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>랜덤 포레스트</td>
+      <td>74.62</td>
+      <td>79.75</td>
+      <td>80.36</td>
+      <td>25.49</td>
+      <td>89.55</td>
+      <td>69654</td>
+      <td>2012-01~2025-12</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>3개 평균</td>
+      <td>73.75</td>
+      <td>79.75</td>
+      <td>80.07</td>
+      <td>22.86</td>
+      <td>88.95</td>
+      <td>69654</td>
+      <td>2012-01~2025-12</td>
+    </tr>
+  </tbody>
+</table></div></details>
+<h3>AI가 말한 확률이 실제로 맞았나</h3><p>AI가 "오를 확률 70%"라고 했을 때 실제로 70% 정도 올랐다면 정직한 확률입니다. 실제 비율이 더 낮으면 AI가 자신을 과대평가한 것입니다.</p>
+<div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>기간</th>
+      <th>AI가 말한 오를 확률</th>
+      <th>건수</th>
+      <th>평균(%)</th>
+      <th>실제로 오른 비율(%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1달</td>
+      <td>0~40%</td>
+      <td>4391</td>
+      <td>34.88</td>
+      <td>61.72</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>40~50%</td>
+      <td>11794</td>
+      <td>45.77</td>
+      <td>59.72</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>50~60%</td>
+      <td>23575</td>
+      <td>55.28</td>
+      <td>59.50</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>60~70%</td>
+      <td>20370</td>
+      <td>64.59</td>
+      <td>61.77</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>70~80%</td>
+      <td>10125</td>
+      <td>74.15</td>
+      <td>59.91</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>80~90%</td>
+      <td>3284</td>
+      <td>84.16</td>
+      <td>54.45</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>90~100%</td>
+      <td>735</td>
+      <td>92.44</td>
+      <td>78.64</td>
+    </tr>
+    <tr>
+      <td>3달</td>
+      <td>0~40%</td>
+      <td>6311</td>
+      <td>32.45</td>
+      <td>66.69</td>
+    </tr>
+    <tr>
+      <td>3달</td>
+      <td>40~50%</td>
+      <td>7304</td>
+      <td>45.44</td>
+      <td>64.84</td>
+    </tr>
+    <tr>
+      <td>3달</td>
+      <td>50~60%</td>
+      <td>11818</td>
+      <td>55.42</td>
+      <td>65.35</td>
+    </tr>
+    <tr>
+      <td>3달</td>
+      <td>60~70%</td>
+      <td>19145</td>
+      <td>65.16</td>
+      <td>68.75</td>
+    </tr>
+    <tr>
+      <td>3달</td>
+      <td>70~80%</td>
+      <td>17524</td>
+      <td>74.67</td>
+      <td>69.40</td>
+    </tr>
+    <tr>
+      <td>3달</td>
+      <td>80~90%</td>
+      <td>8783</td>
+      <td>84.38</td>
+      <td>58.19</td>
+    </tr>
+    <tr>
+      <td>3달</td>
+      <td>90~100%</td>
+      <td>2549</td>
+      <td>92.61</td>
+      <td>75.52</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>0~40%</td>
+      <td>4454</td>
+      <td>30.13</td>
+      <td>78.36</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>40~50%</td>
+      <td>4287</td>
+      <td>45.33</td>
+      <td>73.73</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>50~60%</td>
+      <td>6803</td>
+      <td>55.43</td>
+      <td>70.84</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>60~70%</td>
+      <td>9838</td>
+      <td>65.31</td>
+      <td>71.74</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>70~80%</td>
+      <td>15703</td>
+      <td>75.38</td>
+      <td>73.43</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>80~90%</td>
+      <td>22277</td>
+      <td>85.09</td>
+      <td>73.69</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>90~100%</td>
+      <td>8812</td>
+      <td>92.59</td>
+      <td>71.70</td>
+    </tr>
+    <tr>
+      <td>9달</td>
+      <td>0~40%</td>
+      <td>4309</td>
+      <td>30.15</td>
+      <td>80.06</td>
+    </tr>
+    <tr>
+      <td>9달</td>
+      <td>40~50%</td>
+      <td>3612</td>
+      <td>45.34</td>
+      <td>78.43</td>
+    </tr>
+    <tr>
+      <td>9달</td>
+      <td>50~60%</td>
+      <td>5517</td>
+      <td>55.25</td>
+      <td>75.93</td>
+    </tr>
+    <tr>
+      <td>9달</td>
+      <td>60~70%</td>
+      <td>7125</td>
+      <td>65.23</td>
+      <td>77.04</td>
+    </tr>
+    <tr>
+      <td>9달</td>
+      <td>70~80%</td>
+      <td>10423</td>
+      <td>75.42</td>
+      <td>78.11</td>
+    </tr>
+    <tr>
+      <td>9달</td>
+      <td>80~90%</td>
+      <td>18951</td>
+      <td>85.44</td>
+      <td>79.74</td>
+    </tr>
+    <tr>
+      <td>9달</td>
+      <td>90~100%</td>
+      <td>20977</td>
+      <td>94.54</td>
+      <td>74.62</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>0~40%</td>
+      <td>4638</td>
+      <td>28.41</td>
+      <td>76.00</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>40~50%</td>
+      <td>3062</td>
+      <td>45.28</td>
+      <td>78.87</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>50~60%</td>
+      <td>4262</td>
+      <td>55.24</td>
+      <td>78.46</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>60~70%</td>
+      <td>5761</td>
+      <td>65.38</td>
+      <td>80.18</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>70~80%</td>
+      <td>8764</td>
+      <td>75.32</td>
+      <td>80.29</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>80~90%</td>
+      <td>14742</td>
+      <td>85.56</td>
+      <td>80.99</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>90~100%</td>
+      <td>28425</td>
+      <td>94.95</td>
+      <td>79.74</td>
+    </tr>
+  </tbody>
+</table></div>
+<details><summary>연도별 성적 (1달·1년)</summary><p>하락장(예: 2022년)에는 적중률이 크게 떨어집니다.</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>기간</th>
+      <th>예측한 해</th>
+      <th>AI 적중률(%)</th>
+      <th>무조건 오른다(%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1달</td>
+      <td>2012</td>
+      <td>42.23</td>
+      <td>57.70</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>2013</td>
+      <td>47.96</td>
+      <td>66.75</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>2014</td>
+      <td>57.22</td>
+      <td>57.56</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>2015</td>
+      <td>52.53</td>
+      <td>55.51</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>2016</td>
+      <td>59.42</td>
+      <td>65.42</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>2017</td>
+      <td>64.06</td>
+      <td>71.89</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>2018</td>
+      <td>51.75</td>
+      <td>53.98</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>2019</td>
+      <td>67.18</td>
+      <td>70.32</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>2020</td>
+      <td>61.88</td>
+      <td>66.76</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>2021</td>
+      <td>62.38</td>
+      <td>60.93</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>2022</td>
+      <td>42.95</td>
+      <td>43.65</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>2023</td>
+      <td>61.68</td>
+      <td>69.92</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>2024</td>
+      <td>64.60</td>
+      <td>61.03</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>2025</td>
+      <td>50.10</td>
+      <td>52.26</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>2026</td>
+      <td>49.50</td>
+      <td>48.86</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>2012</td>
+      <td>71.28</td>
+      <td>82.06</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>2013</td>
+      <td>75.85</td>
+      <td>95.18</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>2014</td>
+      <td>85.73</td>
+      <td>83.31</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>2015</td>
+      <td>69.24</td>
+      <td>71.52</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>2016</td>
+      <td>93.81</td>
+      <td>95.28</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>2017</td>
+      <td>84.46</td>
+      <td>84.24</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>2018</td>
+      <td>71.99</td>
+      <td>72.09</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>2019</td>
+      <td>84.25</td>
+      <td>89.44</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>2020</td>
+      <td>90.91</td>
+      <td>99.21</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>2021</td>
+      <td>42.32</td>
+      <td>43.23</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>2022</td>
+      <td>73.33</td>
+      <td>73.23</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>2023</td>
+      <td>75.84</td>
+      <td>93.60</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>2024</td>
+      <td>55.93</td>
+      <td>73.69</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>2025</td>
+      <td>55.72</td>
+      <td>58.70</td>
+    </tr>
+  </tbody>
+</table></div></details>
+<h3>예측 과정</h3><ol><li>입력: 그날 종가까지 알 수 있는 정보만 씁니다. 종목의 최근 수익률·추세·변동성·RSI·MACD·거래량과 시장 지표(S&amp;P 500, 나스닥, 채권, 달러, VIX).</li>
+<li>학습: 최근 4년 동안 "N개월 뒤 올랐나"의 결과가 이미 나온 사례만으로 3개 모델을 학습합니다.</li>
+<li>검증: 2012년부터 3개월마다 다시 학습하며, 그 시점에 알 수 없었던 미래 정보는 쓰지 않습니다.</li>
+<li>기록: 매일 예측을 <code>data/direction_live_log.csv</code>에 먼저 남기고, 기간이 지나면 채점합니다. 기록은 고치지 않습니다.</li></ol>
+<h3>AI 예측 실시간 기록</h3><p>기록 시작: 2026-12-03</p><p>아직 기간이 끝난 실시간 예측이 없습니다. 1달 예측은 약 한 달 뒤부터 채점됩니다.</p>
+</section>
+<h2>가격 범위 — 얼마나 흔들릴까?</h2>
 <div class="cards"><div class="card"><span>1달 90% 범위, 실제 포함률</span><strong>91.5%</strong><small>지난 756거래일 검증 · 14,700건</small></div>
-<div class="card"><span>잔잔·불안한 시기에도 지켜졌나</span><strong>89.6% · 93.5%</strong><small>1달 90% 범위, 잔잔한 시기 · 불안한 시기 포함률</small></div>
+<div class="card"><span>잔잔·불안한 시기에도 지켜졌나</span><strong>89.6% · 93.6%</strong><small>1달 90% 범위, 잔잔한 시기 · 불안한 시기 포함률</small></div>
 <div class="card"><span>실시간 기록</span><strong>80건</strong><small>2026-12-03부터 매일 기록, 기록 후 수정 불가</small></div></div>
 <section><h2>오늘의 범위</h2><p>변동성이 1.0보다 크면 평소보다 많이 흔들리는 시기이고, 범위도 그만큼 넓어집니다. 날짜는 거래일 기준이며 배당은 포함하지 않습니다.</p><div class="scroll"><table class="dataframe">
   <thead>
@@ -22,106 +1379,106 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
     <tr>
       <td>AAPL</td>
       <td>346.85</td>
-      <td>0.87</td>
-      <td>$340.97 ~ $356.58</td>
+      <td>0.86</td>
+      <td>$340.96 ~ $356.58</td>
       <td>$328.51 ~ $368.01</td>
-      <td>$336.47 ~ $370.72</td>
-      <td>$313.79 ~ $393.62</td>
+      <td>$336.44 ~ $370.72</td>
+      <td>$313.80 ~ $393.69</td>
     </tr>
     <tr>
       <td>MSFT</td>
       <td>467.11</td>
-      <td>1.24</td>
-      <td>$457.54 ~ $480.43</td>
-      <td>$438.61 ~ $499.88</td>
-      <td>$451.07 ~ $497.61</td>
-      <td>$416.30 ~ $540.24</td>
+      <td>1.35</td>
+      <td>$457.52 ~ $480.45</td>
+      <td>$438.53 ~ $499.92</td>
+      <td>$451.04 ~ $497.71</td>
+      <td>$416.32 ~ $540.32</td>
     </tr>
     <tr>
       <td>AMZN</td>
       <td>258.78</td>
-      <td>1.26</td>
-      <td>$252.30 ~ $267.85</td>
-      <td>$239.57 ~ $281.19</td>
-      <td>$248.15 ~ $279.19</td>
-      <td>$225.38 ~ $308.13</td>
+      <td>1.22</td>
+      <td>$252.29 ~ $267.86</td>
+      <td>$239.52 ~ $281.22</td>
+      <td>$248.13 ~ $279.26</td>
+      <td>$225.39 ~ $308.20</td>
     </tr>
     <tr>
       <td>NVDA</td>
       <td>150.57</td>
-      <td>2.05</td>
-      <td>$142.92 ~ $161.63</td>
-      <td>$128.48 ~ $178.62</td>
-      <td>$139.48 ~ $172.93</td>
-      <td>$117.02 ~ $207.02</td>
+      <td>2.21</td>
+      <td>$142.90 ~ $161.64</td>
+      <td>$128.42 ~ $178.67</td>
+      <td>$139.46 ~ $173.01</td>
+      <td>$117.03 ~ $207.10</td>
     </tr>
     <tr>
       <td>GOOGL</td>
       <td>291.71</td>
-      <td>1.55</td>
-      <td>$283.69 ~ $302.97</td>
-      <td>$267.99 ~ $319.60</td>
-      <td>$279.20 ~ $316.11</td>
-      <td>$252.48 ~ $350.09</td>
+      <td>1.78</td>
+      <td>$283.68 ~ $302.98</td>
+      <td>$267.93 ~ $319.64</td>
+      <td>$279.18 ~ $316.11</td>
+      <td>$252.50 ~ $350.14</td>
     </tr>
     <tr>
       <td>META</td>
       <td>627.51</td>
-      <td>1.28</td>
-      <td>$608.84 ~ $653.79</td>
-      <td>$572.45 ~ $692.73</td>
-      <td>$596.83 ~ $696.42</td>
-      <td>$531.97 ~ $775.24</td>
+      <td>1.38</td>
+      <td>$608.82 ~ $653.81</td>
+      <td>$572.31 ~ $692.82</td>
+      <td>$596.78 ~ $696.42</td>
+      <td>$532.02 ~ $775.24</td>
     </tr>
     <tr>
       <td>BRK-B</td>
       <td>574.46</td>
-      <td>0.97</td>
+      <td>0.98</td>
       <td>$567.86 ~ $584.23</td>
-      <td>$555.66 ~ $597.24</td>
-      <td>$563.70 ~ $596.05</td>
-      <td>$539.75 ~ $621.90</td>
+      <td>$555.60 ~ $597.24</td>
+      <td>$563.67 ~ $596.05</td>
+      <td>$539.74 ~ $621.90</td>
     </tr>
     <tr>
       <td>TSLA</td>
       <td>424.76</td>
-      <td>1.00</td>
-      <td>$406.36 ~ $448.01</td>
+      <td>1.12</td>
+      <td>$406.36 ~ $448.04</td>
       <td>$376.16 ~ $486.16</td>
-      <td>$390.75 ~ $478.97</td>
+      <td>$390.75 ~ $479.17</td>
       <td>$331.97 ~ $597.22</td>
     </tr>
     <tr>
       <td>JPM</td>
       <td>320.91</td>
-      <td>1.03</td>
-      <td>$315.72 ~ $328.34</td>
-      <td>$305.38 ~ $338.51</td>
-      <td>$312.10 ~ $342.26</td>
-      <td>$292.79 ~ $360.32</td>
+      <td>1.04</td>
+      <td>$315.71 ~ $328.34</td>
+      <td>$305.34 ~ $338.54</td>
+      <td>$312.08 ~ $342.26</td>
+      <td>$292.80 ~ $360.37</td>
     </tr>
     <tr>
       <td>AVGO</td>
       <td>344.08</td>
-      <td>1.75</td>
-      <td>$330.65 ~ $363.20</td>
-      <td>$304.84 ~ $392.00</td>
-      <td>$322.91 ~ $385.99</td>
-      <td>$279.12 ~ $448.16</td>
+      <td>1.88</td>
+      <td>$330.63 ~ $363.22</td>
+      <td>$304.74 ~ $392.06</td>
+      <td>$322.88 ~ $386.12</td>
+      <td>$279.17 ~ $448.25</td>
     </tr>
     <tr>
       <td>ADBE</td>
       <td>217.81</td>
-      <td>1.12</td>
-      <td>$211.42 ~ $225.78</td>
-      <td>$198.47 ~ $237.53</td>
-      <td>$201.00 ~ $236.40</td>
-      <td>$183.48 ~ $262.93</td>
+      <td>1.32</td>
+      <td>$211.42 ~ $225.79</td>
+      <td>$198.47 ~ $237.56</td>
+      <td>$201.00 ~ $236.46</td>
+      <td>$183.48 ~ $262.98</td>
     </tr>
     <tr>
       <td>NFLX</td>
       <td>59.78</td>
-      <td>0.90</td>
+      <td>0.77</td>
       <td>$58.19 ~ $61.80</td>
       <td>$55.45 ~ $64.88</td>
       <td>$55.93 ~ $65.06</td>
@@ -130,77 +1487,1258 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
     <tr>
       <td>CRM</td>
       <td>182.88</td>
-      <td>1.38</td>
-      <td>$177.32 ~ $190.72</td>
-      <td>$166.48 ~ $202.35</td>
-      <td>$171.06 ~ $200.62</td>
-      <td>$154.51 ~ $226.26</td>
+      <td>1.35</td>
+      <td>$177.31 ~ $190.72</td>
+      <td>$166.44 ~ $202.37</td>
+      <td>$171.06 ~ $200.68</td>
+      <td>$154.53 ~ $226.31</td>
     </tr>
     <tr>
       <td>AMD</td>
       <td>490.43</td>
-      <td>1.97</td>
-      <td>$462.07 ~ $531.77</td>
-      <td>$409.16 ~ $596.07</td>
-      <td>$447.56 ~ $578.75</td>
-      <td>$362.79 ~ $717.67</td>
+      <td>1.92</td>
+      <td>$462.02 ~ $531.82</td>
+      <td>$408.95 ~ $596.25</td>
+      <td>$447.47 ~ $579.08</td>
+      <td>$362.82 ~ $718.04</td>
     </tr>
     <tr>
       <td>SMCI</td>
       <td>25.93</td>
-      <td>1.37</td>
+      <td>1.83</td>
       <td>$24.17 ~ $28.27</td>
       <td>$20.77 ~ $32.74</td>
-      <td>$22.39 ~ $31.64</td>
+      <td>$22.39 ~ $31.66</td>
       <td>$17.30 ~ $44.02</td>
     </tr>
     <tr>
       <td>NOW</td>
       <td>87.75</td>
-      <td>1.93</td>
-      <td>$83.85 ~ $93.33</td>
-      <td>$76.43 ~ $101.82</td>
-      <td>$81.68 ~ $99.90</td>
-      <td>$69.30 ~ $118.23</td>
+      <td>2.02</td>
+      <td>$83.85 ~ $93.34</td>
+      <td>$76.40 ~ $101.84</td>
+      <td>$81.67 ~ $99.94</td>
+      <td>$69.31 ~ $118.26</td>
     </tr>
     <tr>
       <td>ASML</td>
       <td>1,368.22</td>
-      <td>1.46</td>
-      <td>$1,320.33 ~ $1,436.07</td>
-      <td>$1,227.71 ~ $1,537.54</td>
-      <td>$1,291.58 ~ $1,518.71</td>
-      <td>$1,131.49 ~ $1,739.23</td>
+      <td>1.69</td>
+      <td>$1,320.26 ~ $1,436.12</td>
+      <td>$1,227.38 ~ $1,537.75</td>
+      <td>$1,291.45 ~ $1,519.17</td>
+      <td>$1,131.67 ~ $1,739.55</td>
     </tr>
     <tr>
       <td>MSCI</td>
       <td>656.21</td>
-      <td>1.03</td>
-      <td>$642.58 ~ $675.19</td>
-      <td>$615.64 ~ $702.89</td>
-      <td>$633.29 ~ $699.83</td>
-      <td>$583.65 ~ $760.87</td>
+      <td>1.16</td>
+      <td>$642.56 ~ $675.20</td>
+      <td>$615.54 ~ $702.95</td>
+      <td>$633.25 ~ $699.97</td>
+      <td>$583.70 ~ $760.98</td>
     </tr>
     <tr>
       <td>CDNS</td>
       <td>306.20</td>
-      <td>1.39</td>
-      <td>$296.92 ~ $319.27</td>
-      <td>$278.84 ~ $338.66</td>
-      <td>$291.25 ~ $335.24</td>
-      <td>$259.63 ~ $377.13</td>
+      <td>1.67</td>
+      <td>$296.91 ~ $319.28</td>
+      <td>$278.78 ~ $338.70</td>
+      <td>$291.22 ~ $335.33</td>
+      <td>$259.67 ~ $377.19</td>
     </tr>
     <tr>
       <td>COST</td>
       <td>1,095.26</td>
-      <td>0.96</td>
+      <td>0.99</td>
       <td>$1,080.44 ~ $1,118.98</td>
-      <td>$1,050.99 ~ $1,148.56</td>
-      <td>$1,069.58 ~ $1,158.98</td>
+      <td>$1,050.86 ~ $1,148.56</td>
+      <td>$1,069.52 ~ $1,158.98</td>
       <td>$1,012.88 ~ $1,224.23</td>
     </tr>
   </tbody>
 </table></div></section>
+<section><h2>오를·내릴 확률표</h2>
+<p>종목마다, 들고 있는 기간마다 크게 오르거나 내릴 확률입니다. 내릴 위험이 큰 종목부터 보여줍니다.</p>
+<p><b>정직하게 알려드립니다.</b> '오를 확률'은 모든 종목이 같게 나옵니다. 이 방법은 <b>어느 종목이 오를지 구별하지 못합니다.</b> 지난 3년 검증에서 1달 뒤 오를지 내릴지를 맞히는 모델은 "무조건 오른다"보다 낫지 않았습니다(52~56%). 반면 '10% 이상 내릴 확률'처럼 <b>얼마나 크게 움직일지</b>는 종목마다 크게 다르고, 아래 검증에서 예측한 확률대로 실제로 일어났습니다.</p>
+<details open><summary>1달 뒤</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>종목</th>
+      <th>현재가</th>
+      <th>오를 확률</th>
+      <th>10% 이상 오를 확률</th>
+      <th>20% 이상 오를 확률</th>
+      <th>10% 이상 내릴 확률</th>
+      <th>20% 이상 내릴 확률</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SMCI</td>
+      <td>$25.93</td>
+      <td>55%</td>
+      <td>40%</td>
+      <td>26%</td>
+      <td>30%</td>
+      <td>16%</td>
+    </tr>
+    <tr>
+      <td>AMD</td>
+      <td>$490.43</td>
+      <td>55%</td>
+      <td>38%</td>
+      <td>24%</td>
+      <td>29%</td>
+      <td>15%</td>
+    </tr>
+    <tr>
+      <td>NVDA</td>
+      <td>$150.57</td>
+      <td>55%</td>
+      <td>36%</td>
+      <td>21%</td>
+      <td>27%</td>
+      <td>12%</td>
+    </tr>
+    <tr>
+      <td>NOW</td>
+      <td>$87.75</td>
+      <td>55%</td>
+      <td>33%</td>
+      <td>17%</td>
+      <td>24%</td>
+      <td>9%</td>
+    </tr>
+    <tr>
+      <td>AVGO</td>
+      <td>$344.08</td>
+      <td>55%</td>
+      <td>30%</td>
+      <td>14%</td>
+      <td>22%</td>
+      <td>7%</td>
+    </tr>
+    <tr>
+      <td>TSLA</td>
+      <td>$424.76</td>
+      <td>55%</td>
+      <td>30%</td>
+      <td>14%</td>
+      <td>22%</td>
+      <td>7%</td>
+    </tr>
+    <tr>
+      <td>ASML</td>
+      <td>$1,368.22</td>
+      <td>55%</td>
+      <td>27%</td>
+      <td>11%</td>
+      <td>20%</td>
+      <td>5%</td>
+    </tr>
+    <tr>
+      <td>CRM</td>
+      <td>$182.88</td>
+      <td>55%</td>
+      <td>24%</td>
+      <td>8%</td>
+      <td>17%</td>
+      <td>4%</td>
+    </tr>
+    <tr>
+      <td>CDNS</td>
+      <td>$306.20</td>
+      <td>55%</td>
+      <td>24%</td>
+      <td>8%</td>
+      <td>17%</td>
+      <td>4%</td>
+    </tr>
+    <tr>
+      <td>META</td>
+      <td>$627.51</td>
+      <td>55%</td>
+      <td>23%</td>
+      <td>8%</td>
+      <td>17%</td>
+      <td>3%</td>
+    </tr>
+    <tr>
+      <td>GOOGL</td>
+      <td>$291.71</td>
+      <td>55%</td>
+      <td>21%</td>
+      <td>6%</td>
+      <td>15%</td>
+      <td>3%</td>
+    </tr>
+    <tr>
+      <td>ADBE</td>
+      <td>$217.81</td>
+      <td>55%</td>
+      <td>20%</td>
+      <td>5%</td>
+      <td>14%</td>
+      <td>2%</td>
+    </tr>
+    <tr>
+      <td>AMZN</td>
+      <td>$258.78</td>
+      <td>55%</td>
+      <td>19%</td>
+      <td>5%</td>
+      <td>13%</td>
+      <td>2%</td>
+    </tr>
+    <tr>
+      <td>NFLX</td>
+      <td>$59.78</td>
+      <td>55%</td>
+      <td>17%</td>
+      <td>4%</td>
+      <td>11%</td>
+      <td>1%</td>
+    </tr>
+    <tr>
+      <td>MSCI</td>
+      <td>$656.21</td>
+      <td>55%</td>
+      <td>14%</td>
+      <td>2%</td>
+      <td>9%</td>
+      <td>1%</td>
+    </tr>
+    <tr>
+      <td>MSFT</td>
+      <td>$467.11</td>
+      <td>55%</td>
+      <td>14%</td>
+      <td>2%</td>
+      <td>9%</td>
+      <td>1%</td>
+    </tr>
+    <tr>
+      <td>AAPL</td>
+      <td>$346.85</td>
+      <td>55%</td>
+      <td>9%</td>
+      <td>1%</td>
+      <td>6%</td>
+      <td>0%</td>
+    </tr>
+    <tr>
+      <td>JPM</td>
+      <td>$320.91</td>
+      <td>55%</td>
+      <td>8%</td>
+      <td>1%</td>
+      <td>5%</td>
+      <td>0%</td>
+    </tr>
+    <tr>
+      <td>COST</td>
+      <td>$1,095.26</td>
+      <td>55%</td>
+      <td>5%</td>
+      <td>0%</td>
+      <td>3%</td>
+      <td>0%</td>
+    </tr>
+    <tr>
+      <td>BRK-B</td>
+      <td>$574.46</td>
+      <td>55%</td>
+      <td>2%</td>
+      <td>0%</td>
+      <td>1%</td>
+      <td>0%</td>
+    </tr>
+  </tbody>
+</table></div></details><details><summary>3달 뒤</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>종목</th>
+      <th>현재가</th>
+      <th>오를 확률</th>
+      <th>10% 이상 오를 확률</th>
+      <th>20% 이상 오를 확률</th>
+      <th>10% 이상 내릴 확률</th>
+      <th>20% 이상 내릴 확률</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SMCI</td>
+      <td>$25.93</td>
+      <td>58%</td>
+      <td>50%</td>
+      <td>42%</td>
+      <td>33%</td>
+      <td>24%</td>
+    </tr>
+    <tr>
+      <td>AMD</td>
+      <td>$490.43</td>
+      <td>58%</td>
+      <td>49%</td>
+      <td>41%</td>
+      <td>32%</td>
+      <td>23%</td>
+    </tr>
+    <tr>
+      <td>NVDA</td>
+      <td>$150.57</td>
+      <td>58%</td>
+      <td>48%</td>
+      <td>38%</td>
+      <td>31%</td>
+      <td>21%</td>
+    </tr>
+    <tr>
+      <td>NOW</td>
+      <td>$87.75</td>
+      <td>58%</td>
+      <td>46%</td>
+      <td>36%</td>
+      <td>29%</td>
+      <td>18%</td>
+    </tr>
+    <tr>
+      <td>AVGO</td>
+      <td>$344.08</td>
+      <td>58%</td>
+      <td>45%</td>
+      <td>32%</td>
+      <td>28%</td>
+      <td>15%</td>
+    </tr>
+    <tr>
+      <td>TSLA</td>
+      <td>$424.76</td>
+      <td>58%</td>
+      <td>45%</td>
+      <td>32%</td>
+      <td>28%</td>
+      <td>15%</td>
+    </tr>
+    <tr>
+      <td>ASML</td>
+      <td>$1,368.22</td>
+      <td>58%</td>
+      <td>43%</td>
+      <td>30%</td>
+      <td>26%</td>
+      <td>13%</td>
+    </tr>
+    <tr>
+      <td>CRM</td>
+      <td>$182.88</td>
+      <td>58%</td>
+      <td>41%</td>
+      <td>26%</td>
+      <td>24%</td>
+      <td>11%</td>
+    </tr>
+    <tr>
+      <td>CDNS</td>
+      <td>$306.20</td>
+      <td>58%</td>
+      <td>41%</td>
+      <td>25%</td>
+      <td>24%</td>
+      <td>10%</td>
+    </tr>
+    <tr>
+      <td>META</td>
+      <td>$627.51</td>
+      <td>58%</td>
+      <td>40%</td>
+      <td>25%</td>
+      <td>24%</td>
+      <td>10%</td>
+    </tr>
+    <tr>
+      <td>GOOGL</td>
+      <td>$291.71</td>
+      <td>58%</td>
+      <td>39%</td>
+      <td>23%</td>
+      <td>23%</td>
+      <td>9%</td>
+    </tr>
+    <tr>
+      <td>ADBE</td>
+      <td>$217.81</td>
+      <td>58%</td>
+      <td>38%</td>
+      <td>21%</td>
+      <td>22%</td>
+      <td>8%</td>
+    </tr>
+    <tr>
+      <td>AMZN</td>
+      <td>$258.78</td>
+      <td>58%</td>
+      <td>37%</td>
+      <td>20%</td>
+      <td>21%</td>
+      <td>7%</td>
+    </tr>
+    <tr>
+      <td>NFLX</td>
+      <td>$59.78</td>
+      <td>58%</td>
+      <td>36%</td>
+      <td>18%</td>
+      <td>20%</td>
+      <td>6%</td>
+    </tr>
+    <tr>
+      <td>MSCI</td>
+      <td>$656.21</td>
+      <td>58%</td>
+      <td>33%</td>
+      <td>14%</td>
+      <td>18%</td>
+      <td>4%</td>
+    </tr>
+    <tr>
+      <td>MSFT</td>
+      <td>$467.11</td>
+      <td>58%</td>
+      <td>32%</td>
+      <td>13%</td>
+      <td>17%</td>
+      <td>4%</td>
+    </tr>
+    <tr>
+      <td>AAPL</td>
+      <td>$346.85</td>
+      <td>58%</td>
+      <td>27%</td>
+      <td>8%</td>
+      <td>13%</td>
+      <td>2%</td>
+    </tr>
+    <tr>
+      <td>JPM</td>
+      <td>$320.91</td>
+      <td>58%</td>
+      <td>26%</td>
+      <td>7%</td>
+      <td>13%</td>
+      <td>2%</td>
+    </tr>
+    <tr>
+      <td>COST</td>
+      <td>$1,095.26</td>
+      <td>58%</td>
+      <td>20%</td>
+      <td>3%</td>
+      <td>9%</td>
+      <td>1%</td>
+    </tr>
+    <tr>
+      <td>BRK-B</td>
+      <td>$574.46</td>
+      <td>58%</td>
+      <td>14%</td>
+      <td>1%</td>
+      <td>6%</td>
+      <td>0%</td>
+    </tr>
+  </tbody>
+</table></div></details><details><summary>6달 뒤</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>종목</th>
+      <th>현재가</th>
+      <th>오를 확률</th>
+      <th>10% 이상 오를 확률</th>
+      <th>20% 이상 오를 확률</th>
+      <th>10% 이상 내릴 확률</th>
+      <th>20% 이상 내릴 확률</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SMCI</td>
+      <td>$25.93</td>
+      <td>64%</td>
+      <td>59%</td>
+      <td>54%</td>
+      <td>31%</td>
+      <td>25%</td>
+    </tr>
+    <tr>
+      <td>AMD</td>
+      <td>$490.43</td>
+      <td>64%</td>
+      <td>58%</td>
+      <td>53%</td>
+      <td>30%</td>
+      <td>24%</td>
+    </tr>
+    <tr>
+      <td>NVDA</td>
+      <td>$150.57</td>
+      <td>64%</td>
+      <td>57%</td>
+      <td>51%</td>
+      <td>30%</td>
+      <td>23%</td>
+    </tr>
+    <tr>
+      <td>NOW</td>
+      <td>$87.75</td>
+      <td>64%</td>
+      <td>57%</td>
+      <td>49%</td>
+      <td>29%</td>
+      <td>21%</td>
+    </tr>
+    <tr>
+      <td>AVGO</td>
+      <td>$344.08</td>
+      <td>64%</td>
+      <td>55%</td>
+      <td>47%</td>
+      <td>28%</td>
+      <td>19%</td>
+    </tr>
+    <tr>
+      <td>TSLA</td>
+      <td>$424.76</td>
+      <td>64%</td>
+      <td>55%</td>
+      <td>46%</td>
+      <td>27%</td>
+      <td>19%</td>
+    </tr>
+    <tr>
+      <td>ASML</td>
+      <td>$1,368.22</td>
+      <td>64%</td>
+      <td>54%</td>
+      <td>44%</td>
+      <td>27%</td>
+      <td>17%</td>
+    </tr>
+    <tr>
+      <td>CRM</td>
+      <td>$182.88</td>
+      <td>64%</td>
+      <td>53%</td>
+      <td>41%</td>
+      <td>25%</td>
+      <td>15%</td>
+    </tr>
+    <tr>
+      <td>CDNS</td>
+      <td>$306.20</td>
+      <td>64%</td>
+      <td>53%</td>
+      <td>41%</td>
+      <td>25%</td>
+      <td>15%</td>
+    </tr>
+    <tr>
+      <td>META</td>
+      <td>$627.51</td>
+      <td>64%</td>
+      <td>52%</td>
+      <td>40%</td>
+      <td>25%</td>
+      <td>15%</td>
+    </tr>
+    <tr>
+      <td>GOOGL</td>
+      <td>$291.71</td>
+      <td>64%</td>
+      <td>51%</td>
+      <td>38%</td>
+      <td>24%</td>
+      <td>13%</td>
+    </tr>
+    <tr>
+      <td>ADBE</td>
+      <td>$217.81</td>
+      <td>64%</td>
+      <td>51%</td>
+      <td>37%</td>
+      <td>23%</td>
+      <td>13%</td>
+    </tr>
+    <tr>
+      <td>AMZN</td>
+      <td>$258.78</td>
+      <td>64%</td>
+      <td>50%</td>
+      <td>35%</td>
+      <td>23%</td>
+      <td>12%</td>
+    </tr>
+    <tr>
+      <td>NFLX</td>
+      <td>$59.78</td>
+      <td>64%</td>
+      <td>49%</td>
+      <td>33%</td>
+      <td>22%</td>
+      <td>11%</td>
+    </tr>
+    <tr>
+      <td>MSCI</td>
+      <td>$656.21</td>
+      <td>64%</td>
+      <td>47%</td>
+      <td>29%</td>
+      <td>21%</td>
+      <td>9%</td>
+    </tr>
+    <tr>
+      <td>MSFT</td>
+      <td>$467.11</td>
+      <td>64%</td>
+      <td>47%</td>
+      <td>28%</td>
+      <td>20%</td>
+      <td>9%</td>
+    </tr>
+    <tr>
+      <td>AAPL</td>
+      <td>$346.85</td>
+      <td>64%</td>
+      <td>42%</td>
+      <td>22%</td>
+      <td>18%</td>
+      <td>6%</td>
+    </tr>
+    <tr>
+      <td>JPM</td>
+      <td>$320.91</td>
+      <td>64%</td>
+      <td>41%</td>
+      <td>20%</td>
+      <td>17%</td>
+      <td>5%</td>
+    </tr>
+    <tr>
+      <td>COST</td>
+      <td>$1,095.26</td>
+      <td>64%</td>
+      <td>36%</td>
+      <td>13%</td>
+      <td>14%</td>
+      <td>3%</td>
+    </tr>
+    <tr>
+      <td>BRK-B</td>
+      <td>$574.46</td>
+      <td>64%</td>
+      <td>29%</td>
+      <td>7%</td>
+      <td>11%</td>
+      <td>1%</td>
+    </tr>
+  </tbody>
+</table></div></details><details><summary>1년 뒤</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>종목</th>
+      <th>현재가</th>
+      <th>오를 확률</th>
+      <th>10% 이상 오를 확률</th>
+      <th>20% 이상 오를 확률</th>
+      <th>10% 이상 내릴 확률</th>
+      <th>20% 이상 내릴 확률</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>SMCI</td>
+      <td>$25.93</td>
+      <td>73%</td>
+      <td>69%</td>
+      <td>65%</td>
+      <td>22%</td>
+      <td>19%</td>
+    </tr>
+    <tr>
+      <td>AMD</td>
+      <td>$490.43</td>
+      <td>73%</td>
+      <td>69%</td>
+      <td>64%</td>
+      <td>22%</td>
+      <td>18%</td>
+    </tr>
+    <tr>
+      <td>NVDA</td>
+      <td>$150.57</td>
+      <td>73%</td>
+      <td>68%</td>
+      <td>63%</td>
+      <td>22%</td>
+      <td>17%</td>
+    </tr>
+    <tr>
+      <td>NOW</td>
+      <td>$87.75</td>
+      <td>73%</td>
+      <td>67%</td>
+      <td>62%</td>
+      <td>21%</td>
+      <td>16%</td>
+    </tr>
+    <tr>
+      <td>AVGO</td>
+      <td>$344.08</td>
+      <td>73%</td>
+      <td>66%</td>
+      <td>60%</td>
+      <td>20%</td>
+      <td>15%</td>
+    </tr>
+    <tr>
+      <td>TSLA</td>
+      <td>$424.76</td>
+      <td>73%</td>
+      <td>66%</td>
+      <td>60%</td>
+      <td>20%</td>
+      <td>15%</td>
+    </tr>
+    <tr>
+      <td>ASML</td>
+      <td>$1,368.22</td>
+      <td>73%</td>
+      <td>66%</td>
+      <td>58%</td>
+      <td>20%</td>
+      <td>14%</td>
+    </tr>
+    <tr>
+      <td>CRM</td>
+      <td>$182.88</td>
+      <td>73%</td>
+      <td>64%</td>
+      <td>56%</td>
+      <td>19%</td>
+      <td>13%</td>
+    </tr>
+    <tr>
+      <td>CDNS</td>
+      <td>$306.20</td>
+      <td>73%</td>
+      <td>64%</td>
+      <td>56%</td>
+      <td>19%</td>
+      <td>13%</td>
+    </tr>
+    <tr>
+      <td>META</td>
+      <td>$627.51</td>
+      <td>73%</td>
+      <td>64%</td>
+      <td>56%</td>
+      <td>19%</td>
+      <td>13%</td>
+    </tr>
+    <tr>
+      <td>GOOGL</td>
+      <td>$291.71</td>
+      <td>73%</td>
+      <td>63%</td>
+      <td>54%</td>
+      <td>18%</td>
+      <td>13%</td>
+    </tr>
+    <tr>
+      <td>ADBE</td>
+      <td>$217.81</td>
+      <td>73%</td>
+      <td>63%</td>
+      <td>53%</td>
+      <td>18%</td>
+      <td>12%</td>
+    </tr>
+    <tr>
+      <td>AMZN</td>
+      <td>$258.78</td>
+      <td>73%</td>
+      <td>62%</td>
+      <td>52%</td>
+      <td>17%</td>
+      <td>12%</td>
+    </tr>
+    <tr>
+      <td>NFLX</td>
+      <td>$59.78</td>
+      <td>73%</td>
+      <td>62%</td>
+      <td>51%</td>
+      <td>17%</td>
+      <td>11%</td>
+    </tr>
+    <tr>
+      <td>MSCI</td>
+      <td>$656.21</td>
+      <td>73%</td>
+      <td>60%</td>
+      <td>47%</td>
+      <td>16%</td>
+      <td>10%</td>
+    </tr>
+    <tr>
+      <td>MSFT</td>
+      <td>$467.11</td>
+      <td>73%</td>
+      <td>60%</td>
+      <td>47%</td>
+      <td>16%</td>
+      <td>9%</td>
+    </tr>
+    <tr>
+      <td>AAPL</td>
+      <td>$346.85</td>
+      <td>73%</td>
+      <td>57%</td>
+      <td>42%</td>
+      <td>14%</td>
+      <td>8%</td>
+    </tr>
+    <tr>
+      <td>JPM</td>
+      <td>$320.91</td>
+      <td>73%</td>
+      <td>56%</td>
+      <td>40%</td>
+      <td>14%</td>
+      <td>7%</td>
+    </tr>
+    <tr>
+      <td>COST</td>
+      <td>$1,095.26</td>
+      <td>73%</td>
+      <td>53%</td>
+      <td>34%</td>
+      <td>13%</td>
+      <td>5%</td>
+    </tr>
+    <tr>
+      <td>BRK-B</td>
+      <td>$574.46</td>
+      <td>73%</td>
+      <td>47%</td>
+      <td>25%</td>
+      <td>11%</td>
+      <td>3%</td>
+    </tr>
+  </tbody>
+</table></div></details>
+<h3>몇 달 들고 있으면 오를 확률</h3>
+<p>2013년 이후 이 20종목을 아무 날이나 사서 들고 있었을 때 실제로 오른 비율입니다. 길게 들고 있을수록 오른 비율이 높았습니다. 다만 이 종목들은 지금 기준으로 이미 크게 성공한 회사들이라 실제보다 좋게 나온 숫자이고, 2022년처럼 하락장이 오면 1년을 들고 있어도 절반 가까이 손실이 났습니다.</p><div class="cards4"><div class="card"><span>1달 들고 있었다면</span><strong>61%</strong><small>2013년 이후 실제로 오른 비율</small></div><div class="card"><span>3달 들고 있었다면</span><strong>67%</strong><small>2013년 이후 실제로 오른 비율</small></div><div class="card"><span>6달 들고 있었다면</span><strong>74%</strong><small>2013년 이후 실제로 오른 비율</small></div><div class="card"><span>1년 들고 있었다면</span><strong>80%</strong><small>2013년 이후 실제로 오른 비율</small></div></div>
+<details><summary>항목별 예측 평균과 실제</summary><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>기간</th>
+      <th>항목</th>
+      <th>건수</th>
+      <th>예측 평균(%)</th>
+      <th>실제(%)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1달</td>
+      <td>오를 확률</td>
+      <td>13940</td>
+      <td>60.90</td>
+      <td>60.69</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>10% 이상 오를 확률</td>
+      <td>13940</td>
+      <td>17.65</td>
+      <td>17.75</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>20% 이상 오를 확률</td>
+      <td>13940</td>
+      <td>4.83</td>
+      <td>4.99</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>10% 이상 내릴 확률</td>
+      <td>13940</td>
+      <td>8.50</td>
+      <td>9.04</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>20% 이상 내릴 확률</td>
+      <td>13940</td>
+      <td>1.99</td>
+      <td>1.78</td>
+    </tr>
+    <tr>
+      <td>3달</td>
+      <td>오를 확률</td>
+      <td>13760</td>
+      <td>67.83</td>
+      <td>67.10</td>
+    </tr>
+    <tr>
+      <td>3달</td>
+      <td>10% 이상 오를 확률</td>
+      <td>13760</td>
+      <td>38.75</td>
+      <td>39.16</td>
+    </tr>
+    <tr>
+      <td>3달</td>
+      <td>20% 이상 오를 확률</td>
+      <td>13760</td>
+      <td>18.61</td>
+      <td>18.07</td>
+    </tr>
+    <tr>
+      <td>3달</td>
+      <td>10% 이상 내릴 확률</td>
+      <td>13760</td>
+      <td>13.13</td>
+      <td>13.62</td>
+    </tr>
+    <tr>
+      <td>3달</td>
+      <td>20% 이상 내릴 확률</td>
+      <td>13760</td>
+      <td>4.88</td>
+      <td>4.68</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>오를 확률</td>
+      <td>13520</td>
+      <td>73.88</td>
+      <td>73.81</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>10% 이상 오를 확률</td>
+      <td>13520</td>
+      <td>53.76</td>
+      <td>54.58</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>20% 이상 오를 확률</td>
+      <td>13520</td>
+      <td>34.88</td>
+      <td>35.81</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>10% 이상 내릴 확률</td>
+      <td>13520</td>
+      <td>13.14</td>
+      <td>13.82</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>20% 이상 내릴 확률</td>
+      <td>13520</td>
+      <td>6.47</td>
+      <td>7.12</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>오를 확률</td>
+      <td>13000</td>
+      <td>80.14</td>
+      <td>79.66</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>10% 이상 오를 확률</td>
+      <td>13000</td>
+      <td>68.02</td>
+      <td>69.17</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>20% 이상 오를 확률</td>
+      <td>13000</td>
+      <td>54.47</td>
+      <td>56.73</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>10% 이상 내릴 확률</td>
+      <td>13000</td>
+      <td>11.55</td>
+      <td>12.86</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>20% 이상 내릴 확률</td>
+      <td>13000</td>
+      <td>6.65</td>
+      <td>8.28</td>
+    </tr>
+  </tbody>
+</table></div></details>
+<details><summary>확률 구간별 검증 (10% 이상 오르기·내리기)</summary><p>예측했던 확률과 실제 일어난 비율이 비슷할수록 정직한 확률입니다.</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>기간</th>
+      <th>항목</th>
+      <th>예측했던 확률(%)</th>
+      <th>실제 일어난 비율(%)</th>
+      <th>건수</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1달</td>
+      <td>10% 이상 오를 확률</td>
+      <td>5.74</td>
+      <td>7.00</td>
+      <td>4141</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>10% 이상 오를 확률</td>
+      <td>15.02</td>
+      <td>15.59</td>
+      <td>4245</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>10% 이상 오를 확률</td>
+      <td>24.53</td>
+      <td>23.40</td>
+      <td>3551</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>10% 이상 오를 확률</td>
+      <td>34.14</td>
+      <td>32.67</td>
+      <td>1668</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>10% 이상 오를 확률</td>
+      <td>43.08</td>
+      <td>44.55</td>
+      <td>330</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>10% 이상 내릴 확률</td>
+      <td>5.07</td>
+      <td>6.03</td>
+      <td>9026</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>10% 이상 내릴 확률</td>
+      <td>13.85</td>
+      <td>14.26</td>
+      <td>4390</td>
+    </tr>
+    <tr>
+      <td>1달</td>
+      <td>10% 이상 내릴 확률</td>
+      <td>22.70</td>
+      <td>17.19</td>
+      <td>512</td>
+    </tr>
+    <tr>
+      <td>3달</td>
+      <td>10% 이상 오를 확률</td>
+      <td>15.57</td>
+      <td>22.95</td>
+      <td>841</td>
+    </tr>
+    <tr>
+      <td>3달</td>
+      <td>10% 이상 오를 확률</td>
+      <td>25.72</td>
+      <td>30.36</td>
+      <td>2414</td>
+    </tr>
+    <tr>
+      <td>3달</td>
+      <td>10% 이상 오를 확률</td>
+      <td>35.34</td>
+      <td>39.14</td>
+      <td>3337</td>
+    </tr>
+    <tr>
+      <td>3달</td>
+      <td>10% 이상 오를 확률</td>
+      <td>44.90</td>
+      <td>42.50</td>
+      <td>4527</td>
+    </tr>
+    <tr>
+      <td>3달</td>
+      <td>10% 이상 오를 확률</td>
+      <td>53.93</td>
+      <td>48.11</td>
+      <td>2322</td>
+    </tr>
+    <tr>
+      <td>3달</td>
+      <td>10% 이상 내릴 확률</td>
+      <td>6.66</td>
+      <td>9.12</td>
+      <td>4604</td>
+    </tr>
+    <tr>
+      <td>3달</td>
+      <td>10% 이상 내릴 확률</td>
+      <td>14.72</td>
+      <td>15.20</td>
+      <td>7373</td>
+    </tr>
+    <tr>
+      <td>3달</td>
+      <td>10% 이상 내릴 확률</td>
+      <td>23.05</td>
+      <td>18.75</td>
+      <td>1749</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>10% 이상 오를 확률</td>
+      <td>26.29</td>
+      <td>40.22</td>
+      <td>363</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>10% 이상 오를 확률</td>
+      <td>36.33</td>
+      <td>45.29</td>
+      <td>912</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>10% 이상 오를 확률</td>
+      <td>45.51</td>
+      <td>56.67</td>
+      <td>3208</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>10% 이상 오를 확률</td>
+      <td>55.14</td>
+      <td>54.65</td>
+      <td>4972</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>10% 이상 오를 확률</td>
+      <td>64.34</td>
+      <td>56.29</td>
+      <td>3706</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>10% 이상 오를 확률</td>
+      <td>71.47</td>
+      <td>55.31</td>
+      <td>358</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>10% 이상 내릴 확률</td>
+      <td>7.23</td>
+      <td>12.10</td>
+      <td>4545</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>10% 이상 내릴 확률</td>
+      <td>14.43</td>
+      <td>14.43</td>
+      <td>7192</td>
+    </tr>
+    <tr>
+      <td>6달</td>
+      <td>10% 이상 내릴 확률</td>
+      <td>22.91</td>
+      <td>15.60</td>
+      <td>1756</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>10% 이상 오를 확률</td>
+      <td>44.99</td>
+      <td>69.31</td>
+      <td>378</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>10% 이상 오를 확률</td>
+      <td>55.59</td>
+      <td>73.77</td>
+      <td>1754</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>10% 이상 오를 확률</td>
+      <td>65.77</td>
+      <td>71.36</td>
+      <td>5160</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>10% 이상 오를 확률</td>
+      <td>75.21</td>
+      <td>66.80</td>
+      <td>5088</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>10% 이상 오를 확률</td>
+      <td>80.91</td>
+      <td>55.95</td>
+      <td>563</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>10% 이상 내릴 확률</td>
+      <td>7.48</td>
+      <td>14.87</td>
+      <td>5979</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>10% 이상 내릴 확률</td>
+      <td>14.38</td>
+      <td>10.59</td>
+      <td>6383</td>
+    </tr>
+    <tr>
+      <td>1년</td>
+      <td>10% 이상 내릴 확률</td>
+      <td>21.46</td>
+      <td>16.77</td>
+      <td>638</td>
+    </tr>
+  </tbody>
+</table></div></details>
+<h3>확률 실시간 기록</h3><p>매일 확률을 <code>data/prob_live_log.csv</code>에 먼저 기록하고, 기간이 지나면 실제 결과로 채점합니다. 기록 시작: 2026-12-03</p><p>아직 기간이 끝난 확률 예측이 없습니다. 1달 확률은 약 한 달 뒤부터 채점됩니다.</p>
+</section>
 <section><h2>성적표 — 약속한 비율만큼 들어왔나?</h2><p>'실제 포함률'이 목표(50%·90%)에 가까울수록 정직한 범위입니다. 포함률이 같다면 '평균 범위'가 좁은 쪽이 더 쓸모 있습니다. 종합 점수는 범위 폭과 빗나간 정도를 함께 따진 값입니다.</p><ul><li><b>Fixed (고정 폭)</b>: 그 종목이 평소 움직이는 폭을 늘 같은 크기로 씁니다. 비교 기준입니다.</li><li><b>VolScaled (변동성 반영)</b>: 지금의 흔들림에 맞춰 폭을 넓히고 좁힙니다. 평균 폭은 가장 좁지만, 잔잔해 보이는 시기에 범위를 너무 좁혀 약속을 자주 어깁니다.</li><li><b>Guarded (공개 범위)</b>: 두 범위 중 더 넓은 쪽을 씁니다. 불안할 때는 넓히되, 잔잔해 보여도 평소 폭보다 좁히지 않습니다. 이 페이지의 모든 예측은 이 방식입니다.</li></ul><p>1달 90% 기준 평균 범위는 공개 범위 ±19.6%, 고정 폭 ±18.5%입니다.</p><div class="scroll"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -255,8 +2793,8 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>1달</td>
       <td>50%</td>
       <td>14700</td>
-      <td>54.20</td>
-      <td>7.68</td>
+      <td>54.16</td>
+      <td>7.69</td>
       <td>28.53</td>
     </tr>
     <tr>
@@ -265,15 +2803,15 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>90%</td>
       <td>14700</td>
       <td>91.54</td>
-      <td>19.60</td>
-      <td>51.51</td>
+      <td>19.58</td>
+      <td>51.43</td>
     </tr>
     <tr>
       <td>Guarded</td>
       <td>1주</td>
       <td>50%</td>
       <td>15020</td>
-      <td>53.36</td>
+      <td>53.38</td>
       <td>3.52</td>
       <td>13.79</td>
     </tr>
@@ -282,35 +2820,35 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>1주</td>
       <td>90%</td>
       <td>15020</td>
-      <td>91.32</td>
+      <td>91.33</td>
       <td>9.46</td>
-      <td>25.53</td>
+      <td>25.54</td>
     </tr>
     <tr>
       <td>VolScaled</td>
       <td>1달</td>
       <td>50%</td>
       <td>14700</td>
-      <td>49.51</td>
-      <td>6.90</td>
-      <td>28.45</td>
+      <td>49.76</td>
+      <td>6.94</td>
+      <td>28.44</td>
     </tr>
     <tr>
       <td>VolScaled</td>
       <td>1달</td>
       <td>90%</td>
       <td>14700</td>
-      <td>88.54</td>
-      <td>17.79</td>
-      <td>51.29</td>
+      <td>88.82</td>
+      <td>17.85</td>
+      <td>51.19</td>
     </tr>
     <tr>
       <td>VolScaled</td>
       <td>1주</td>
       <td>50%</td>
       <td>15020</td>
-      <td>49.37</td>
-      <td>3.26</td>
+      <td>49.60</td>
+      <td>3.28</td>
       <td>13.76</td>
     </tr>
     <tr>
@@ -318,9 +2856,9 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>1주</td>
       <td>90%</td>
       <td>15020</td>
-      <td>88.88</td>
-      <td>8.69</td>
-      <td>25.42</td>
+      <td>89.09</td>
+      <td>8.73</td>
+      <td>25.41</td>
     </tr>
   </tbody>
 </table></div></section>
@@ -405,8 +2943,8 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>보통</td>
       <td>4919</td>
       <td>91.64</td>
-      <td>18.95</td>
-      <td>50.04</td>
+      <td>18.96</td>
+      <td>50.01</td>
     </tr>
     <tr>
       <td>Guarded</td>
@@ -414,9 +2952,9 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>90%</td>
       <td>불안</td>
       <td>4745</td>
-      <td>93.53</td>
-      <td>21.15</td>
-      <td>50.70</td>
+      <td>93.55</td>
+      <td>21.05</td>
+      <td>50.50</td>
     </tr>
     <tr>
       <td>Guarded</td>
@@ -425,8 +2963,8 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>잔잔</td>
       <td>5036</td>
       <td>89.56</td>
-      <td>18.78</td>
-      <td>53.70</td>
+      <td>18.79</td>
+      <td>53.68</td>
     </tr>
     <tr>
       <td>Guarded</td>
@@ -434,9 +2972,9 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>90%</td>
       <td>보통</td>
       <td>5006</td>
-      <td>90.83</td>
+      <td>90.81</td>
       <td>9.01</td>
-      <td>24.15</td>
+      <td>24.20</td>
     </tr>
     <tr>
       <td>Guarded</td>
@@ -445,8 +2983,8 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>불안</td>
       <td>4974</td>
       <td>91.84</td>
-      <td>10.53</td>
-      <td>27.64</td>
+      <td>10.54</td>
+      <td>27.63</td>
     </tr>
     <tr>
       <td>Guarded</td>
@@ -454,9 +2992,9 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>90%</td>
       <td>잔잔</td>
       <td>5040</td>
-      <td>91.31</td>
+      <td>91.35</td>
       <td>8.85</td>
-      <td>24.81</td>
+      <td>24.80</td>
     </tr>
     <tr>
       <td>VolScaled</td>
@@ -464,9 +3002,9 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>90%</td>
       <td>보통</td>
       <td>4919</td>
-      <td>89.02</td>
-      <td>17.26</td>
-      <td>49.48</td>
+      <td>89.16</td>
+      <td>17.34</td>
+      <td>49.57</td>
     </tr>
     <tr>
       <td>VolScaled</td>
@@ -475,8 +3013,8 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>불안</td>
       <td>4745</td>
       <td>92.71</td>
-      <td>20.44</td>
-      <td>50.14</td>
+      <td>20.33</td>
+      <td>49.94</td>
     </tr>
     <tr>
       <td>VolScaled</td>
@@ -484,9 +3022,9 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>90%</td>
       <td>잔잔</td>
       <td>5036</td>
-      <td>84.15</td>
-      <td>15.81</td>
-      <td>54.15</td>
+      <td>84.81</td>
+      <td>16.02</td>
+      <td>53.94</td>
     </tr>
     <tr>
       <td>VolScaled</td>
@@ -494,9 +3032,9 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>90%</td>
       <td>보통</td>
       <td>5006</td>
-      <td>89.29</td>
-      <td>8.38</td>
-      <td>23.98</td>
+      <td>89.35</td>
+      <td>8.40</td>
+      <td>24.03</td>
     </tr>
     <tr>
       <td>VolScaled</td>
@@ -506,7 +3044,7 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>4974</td>
       <td>91.66</td>
       <td>10.43</td>
-      <td>27.53</td>
+      <td>27.52</td>
     </tr>
     <tr>
       <td>VolScaled</td>
@@ -514,9 +3052,9 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>90%</td>
       <td>잔잔</td>
       <td>5040</td>
-      <td>85.73</td>
-      <td>7.28</td>
-      <td>24.79</td>
+      <td>86.29</td>
+      <td>7.37</td>
+      <td>24.71</td>
     </tr>
   </tbody>
 </table></div></section>
