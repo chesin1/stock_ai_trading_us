@@ -5,16 +5,23 @@ on:
     - cron: '0 21 * * *'  # Preserve the existing daily schedule.
   workflow_dispatch:
 
+concurrency:
+  group: daily-forecast
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
 jobs:
   run-daily-script:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
@@ -24,19 +31,28 @@ jobs:
           pip install -r requirements.txt
 
       - name: Check forecast invariants
-        run: python -m unittest -v test_daily_US.py
+        run: python -m unittest -v test_daily_US.py test_range_US.py
 
-      - name: Run script
-        run: python daily_US.py --output .
+      # Main product: calibrated price ranges, the public page (index.html) and the
+      # append-only live record (data/range_live_log.csv).
+      - name: Run price range forecast
+        run: python range_US.py --output .
+
+      # Older point-forecast diagnostics (report.html), reusing the prices downloaded above.
+      # A failure here must not block committing today's live range record.
+      - name: Run point forecast diagnostics
+        continue-on-error: true
+        run: python daily_US.py --offline --output .
 
       - name: Commit and push results
         run: |
           git config --global user.name "github-actions"
           git config --global user.email "github-actions@github.com"
-          git add data/ charts/ report.html run_metadata.json
+          git add data/ charts/ index.html range_metadata.json
+          [ -f report.html ] && git add report.html run_metadata.json
           if git diff --cached --quiet; then
             echo "No forecast results changed."
             exit 0
           fi
-          git commit -m "Update monthly forecasts and evaluation report"
+          git commit -m "Update price ranges, live record and forecast reports"
           git push
