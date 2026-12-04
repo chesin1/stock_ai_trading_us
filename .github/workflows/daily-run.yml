@@ -2,35 +2,41 @@ name: Daily AI Stock Trading Simulation
 
 on:
   schedule:
-    - cron: '0 21 * * *'  # 한국 시간 오전 6시
-  workflow_dispatch:       # 수동 실행도 가능하게 만듦
+    - cron: '0 21 * * *'  # Preserve the existing daily schedule.
+  workflow_dispatch:
 
 jobs:
   run-daily-script:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v3
+      - name: Checkout repository
+        uses: actions/checkout@v3
 
-    - name: Set up Python
-      uses: actions/setup-python@v4
-      with:
-        python-version: '3.10'
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
 
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install -r requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
 
-    - name: Run script
-      run: python daily_US.py
+      - name: Check forecast invariants
+        run: python -m unittest -v test_daily_US.py
 
-    - name: Commit and push results
-      run: |
-        git config --global user.name "github-actions"
-        git config --global user.email "github-actions@github.com"
-        git add data/*.csv charts/*.png
-        git commit -m "📈 Auto update: $(date +'%Y-%m-%d')"
-        git push
+      - name: Run script
+        run: python daily_US.py --output .
 
+      - name: Commit and push results
+        run: |
+          git config --global user.name "github-actions"
+          git config --global user.email "github-actions@github.com"
+          git add data/ charts/ report.html run_metadata.json
+          if git diff --cached --quiet; then
+            echo "No forecast results changed."
+            exit 0
+          fi
+          git commit -m "Update monthly forecasts and evaluation report"
+          git push
