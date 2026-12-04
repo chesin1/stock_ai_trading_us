@@ -33,16 +33,16 @@ jobs:
       - name: Check forecast invariants
         run: python -m unittest -v test_daily_US.py test_range_US.py test_prob_US.py test_direction_US.py test_picks_US.py
 
-      # Main product: calibrated price ranges, the public page (index.html) and the
-      # append-only live record (data/range_live_log.csv).
-      - name: Run price range forecast
-        run: python range_US.py --output .
+      # Main product: AI monthly picks, up/down forecasts, price ranges, probabilities,
+      # the public page (index.html) and the append-only live records in data/.
+      - name: Run AI forecasts and build the page
+        run: python daily_US.py --output .
 
-      # Older point-forecast diagnostics (report.html), reusing the prices downloaded above.
-      # A failure here must not block committing today's live range record.
-      - name: Run point forecast diagnostics
+      # The original return model and trading simulation (report.html), kept for comparison.
+      # A failure here must not block committing today's live records.
+      - name: Run legacy point forecast diagnostics
         continue-on-error: true
-        run: python daily_US.py --offline --output .
+        run: python daily_US.py --legacy --offline --output .
 
       - name: Commit and push results
         run: |
@@ -54,5 +54,5 @@ jobs:
             echo "No forecast results changed."
             exit 0
           fi
-          git commit -m "Update price ranges, live record and forecast reports"
+          git commit -m "Update AI picks, forecasts, live records and page"
           git push

@@ -1,11 +1,21 @@
-"""Monthly US stock forecasts, honest walk-forward evaluation, and readable reports.
+"""US stock AI forecasts with an honest, verifiable public record.
 
-Run: python daily_US.py --demo
-     python daily_US.py
-     python daily_US.py --lstm
+Run (from the repository root):
+  python daily_US.py                 # the full site: AI picks, up/down forecasts, ranges, probabilities -> index.html
+  python daily_US.py --demo          # same pipeline on synthetic data (never real performance)
+  python daily_US.py --legacy        # the original 1-day/20-day return model and trading simulation -> report.html
+
+What changed and why (details in README.md and research/RESULTS.md):
+  The original model tried to predict exact returns 1 and 20 days ahead and trade on them.
+  Walk-forward checks showed its forecasts had ~0 correlation with what happened and did worse
+  than "no change". The default run now publishes what could be verified instead:
+    picks_US.py      monthly AI top 5 of the 20 largest US companies, recorded before trading, scored vs Nasdaq-100
+    direction_US.py  up/down in 1/3/6/9/12 months from 3 models, compared with "always up", with calibration
+    range_US.py      calibrated 50%/90% price ranges and the page itself
+    prob_US.py       chances of rising, of +10/+20% gains and -10/-20% losses
+  This file keeps the shared building blocks (price loading, features, walk-forward panel) used by all of them.
 
 All internal returns are fractions; percentages are presentation only.
-The primary score is actual_price in predicted_price * [0.95, 1.05].
 Historical prices are split-adjusted Yahoo price series, excluding reinvested dividends.
 """
 from __future__ import annotations
@@ -860,9 +870,19 @@ def parse_args():
 
 
 if __name__ == "__main__":
+    import sys
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
-    try:
-        run(parse_args())
-    except Exception:
-        LOG.exception("Run failed. No successful performance claim was produced.")
-        raise SystemExit(1)
+    if "--legacy" in sys.argv:
+        sys.argv.remove("--legacy")
+        try:
+            run(parse_args())
+        except Exception:
+            LOG.exception("Run failed. No successful performance claim was produced.")
+            raise SystemExit(1)
+    else:
+        import range_US  # imported here: range_US builds on this module
+        try:
+            range_US.run(range_US.parse_args())
+        except Exception:
+            LOG.exception("Forecast run failed. No report was produced.")
+            raise SystemExit(1)

@@ -1,0 +1,9 @@
+# downloaded prices and local caches
+cache/
+__pycache__/
+*.pyc
+# research outputs (summaries live in research/RESULTS.md)
+research/out/
+# local demo runs
+output/
+output_demo/
