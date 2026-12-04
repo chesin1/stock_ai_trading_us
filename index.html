@@ -3,9 +3,9 @@
 body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothic,sans-serif;line-height:1.65}main{max-width:1180px;margin:auto;padding:36px 24px}h1{font-size:34px;margin:4px 0}h2{margin-top:36px}.muted,small{color:#64748b}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}.card,section,details{background:white;border:1px solid #dfe7f2;border-radius:14px;padding:20px;margin-bottom:14px}.card strong{display:block;font-size:34px;color:#2563eb}img{width:100%;border-radius:12px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{padding:9px 12px;text-align:right;border-bottom:1px solid #e2e8f0}th{background:#eff4fc}td:first-child,th:first-child{text-align:left}.warning{background:#fff2cf;padding:16px;border-radius:12px}summary{cursor:pointer;font-weight:600}@media(max-width:800px){.cards{grid-template-columns:1fr}main{padding:20px 12px}}</style>
 <main><p class="muted">미국 주식 · 가격 범위 예측 · 기준일 2026-12-03</p><h1>다음 달, 얼마나 흔들릴까?</h1>
 <p>한 가지 가격을 찍지 않습니다. <b>50% 범위</b>는 절반 확률로, <b>90% 범위</b>는 열에 아홉 번 실제 가격이 들어오도록 만든 범위입니다. 범위가 좁을수록 지금 그 종목이 덜 흔들린다는 뜻입니다.</p>
-<div class="cards"><div class="card"><span>1달 90% 범위, 실제 포함률</span><strong>91.6%</strong><small>지난 756거래일 검증 · 3,675건</small></div>
-<div class="card"><span>잔잔·불안한 시기에도 지켜졌나</span><strong>89.2% · 93.8%</strong><small>1달 90% 범위, 잔잔한 시기 · 불안한 시기 포함률</small></div>
-<div class="card"><span>실시간 기록</span><strong>20건</strong><small>2026-12-03부터 매일 기록, 기록 후 수정 불가</small></div></div>
+<div class="cards"><div class="card"><span>1달 90% 범위, 실제 포함률</span><strong>91.5%</strong><small>지난 756거래일 검증 · 14,700건</small></div>
+<div class="card"><span>잔잔·불안한 시기에도 지켜졌나</span><strong>89.6% · 93.5%</strong><small>1달 90% 범위, 잔잔한 시기 · 불안한 시기 포함률</small></div>
+<div class="card"><span>실시간 기록</span><strong>80건</strong><small>2026-12-03부터 매일 기록, 기록 후 수정 불가</small></div></div>
 <section><h2>오늘의 범위</h2><p>변동성이 1.0보다 크면 평소보다 많이 흔들리는 시기이고, 범위도 그만큼 넓어집니다. 날짜는 거래일 기준이며 배당은 포함하지 않습니다.</p><div class="scroll"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -23,50 +23,185 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>AAPL</td>
       <td>346.85</td>
       <td>0.87</td>
-      <td>$341.13 ~ $356.58</td>
+      <td>$340.97 ~ $356.58</td>
       <td>$328.51 ~ $368.01</td>
-      <td>$337.90 ~ $370.72</td>
-      <td>$316.18 ~ $393.85</td>
+      <td>$336.47 ~ $370.72</td>
+      <td>$313.79 ~ $393.62</td>
     </tr>
     <tr>
       <td>MSFT</td>
       <td>467.11</td>
       <td>1.24</td>
-      <td>$458.19 ~ $480.98</td>
-      <td>$438.66 ~ $499.40</td>
-      <td>$453.58 ~ $499.57</td>
-      <td>$419.94 ~ $540.59</td>
-    </tr>
-    <tr>
-      <td>NVDA</td>
-      <td>150.57</td>
-      <td>2.05</td>
-      <td>$143.43 ~ $162.09</td>
-      <td>$128.51 ~ $178.19</td>
-      <td>$142.19 ~ $174.42</td>
-      <td>$119.27 ~ $207.31</td>
+      <td>$457.54 ~ $480.43</td>
+      <td>$438.61 ~ $499.88</td>
+      <td>$451.07 ~ $497.61</td>
+      <td>$416.30 ~ $540.24</td>
     </tr>
     <tr>
       <td>AMZN</td>
       <td>258.78</td>
       <td>1.26</td>
-      <td>$252.74 ~ $268.22</td>
-      <td>$239.61 ~ $280.85</td>
-      <td>$250.78 ~ $280.51</td>
-      <td>$227.69 ~ $308.37</td>
+      <td>$252.30 ~ $267.85</td>
+      <td>$239.57 ~ $281.19</td>
+      <td>$248.15 ~ $279.19</td>
+      <td>$225.38 ~ $308.13</td>
+    </tr>
+    <tr>
+      <td>NVDA</td>
+      <td>150.57</td>
+      <td>2.05</td>
+      <td>$142.92 ~ $161.63</td>
+      <td>$128.48 ~ $178.62</td>
+      <td>$139.48 ~ $172.93</td>
+      <td>$117.02 ~ $207.02</td>
     </tr>
     <tr>
       <td>GOOGL</td>
       <td>291.71</td>
       <td>1.55</td>
-      <td>$284.23 ~ $303.43</td>
-      <td>$268.03 ~ $319.19</td>
-      <td>$282.29 ~ $317.35</td>
-      <td>$255.25 ~ $350.37</td>
+      <td>$283.69 ~ $302.97</td>
+      <td>$267.99 ~ $319.60</td>
+      <td>$279.20 ~ $316.11</td>
+      <td>$252.48 ~ $350.09</td>
+    </tr>
+    <tr>
+      <td>META</td>
+      <td>627.51</td>
+      <td>1.28</td>
+      <td>$608.84 ~ $653.79</td>
+      <td>$572.45 ~ $692.73</td>
+      <td>$596.83 ~ $696.42</td>
+      <td>$531.97 ~ $775.24</td>
+    </tr>
+    <tr>
+      <td>BRK-B</td>
+      <td>574.46</td>
+      <td>0.97</td>
+      <td>$567.86 ~ $584.23</td>
+      <td>$555.66 ~ $597.24</td>
+      <td>$563.70 ~ $596.05</td>
+      <td>$539.75 ~ $621.90</td>
+    </tr>
+    <tr>
+      <td>TSLA</td>
+      <td>424.76</td>
+      <td>1.00</td>
+      <td>$406.36 ~ $448.01</td>
+      <td>$376.16 ~ $486.16</td>
+      <td>$390.75 ~ $478.97</td>
+      <td>$331.97 ~ $597.22</td>
+    </tr>
+    <tr>
+      <td>JPM</td>
+      <td>320.91</td>
+      <td>1.03</td>
+      <td>$315.72 ~ $328.34</td>
+      <td>$305.38 ~ $338.51</td>
+      <td>$312.10 ~ $342.26</td>
+      <td>$292.79 ~ $360.32</td>
+    </tr>
+    <tr>
+      <td>AVGO</td>
+      <td>344.08</td>
+      <td>1.75</td>
+      <td>$330.65 ~ $363.20</td>
+      <td>$304.84 ~ $392.00</td>
+      <td>$322.91 ~ $385.99</td>
+      <td>$279.12 ~ $448.16</td>
+    </tr>
+    <tr>
+      <td>ADBE</td>
+      <td>217.81</td>
+      <td>1.12</td>
+      <td>$211.42 ~ $225.78</td>
+      <td>$198.47 ~ $237.53</td>
+      <td>$201.00 ~ $236.40</td>
+      <td>$183.48 ~ $262.93</td>
+    </tr>
+    <tr>
+      <td>NFLX</td>
+      <td>59.78</td>
+      <td>0.90</td>
+      <td>$58.19 ~ $61.80</td>
+      <td>$55.45 ~ $64.88</td>
+      <td>$55.93 ~ $65.06</td>
+      <td>$51.49 ~ $72.34</td>
+    </tr>
+    <tr>
+      <td>CRM</td>
+      <td>182.88</td>
+      <td>1.38</td>
+      <td>$177.32 ~ $190.72</td>
+      <td>$166.48 ~ $202.35</td>
+      <td>$171.06 ~ $200.62</td>
+      <td>$154.51 ~ $226.26</td>
+    </tr>
+    <tr>
+      <td>AMD</td>
+      <td>490.43</td>
+      <td>1.97</td>
+      <td>$462.07 ~ $531.77</td>
+      <td>$409.16 ~ $596.07</td>
+      <td>$447.56 ~ $578.75</td>
+      <td>$362.79 ~ $717.67</td>
+    </tr>
+    <tr>
+      <td>SMCI</td>
+      <td>25.93</td>
+      <td>1.37</td>
+      <td>$24.17 ~ $28.27</td>
+      <td>$20.77 ~ $32.74</td>
+      <td>$22.39 ~ $31.64</td>
+      <td>$17.30 ~ $44.02</td>
+    </tr>
+    <tr>
+      <td>NOW</td>
+      <td>87.75</td>
+      <td>1.93</td>
+      <td>$83.85 ~ $93.33</td>
+      <td>$76.43 ~ $101.82</td>
+      <td>$81.68 ~ $99.90</td>
+      <td>$69.30 ~ $118.23</td>
+    </tr>
+    <tr>
+      <td>ASML</td>
+      <td>1,368.22</td>
+      <td>1.46</td>
+      <td>$1,320.33 ~ $1,436.07</td>
+      <td>$1,227.71 ~ $1,537.54</td>
+      <td>$1,291.58 ~ $1,518.71</td>
+      <td>$1,131.49 ~ $1,739.23</td>
+    </tr>
+    <tr>
+      <td>MSCI</td>
+      <td>656.21</td>
+      <td>1.03</td>
+      <td>$642.58 ~ $675.19</td>
+      <td>$615.64 ~ $702.89</td>
+      <td>$633.29 ~ $699.83</td>
+      <td>$583.65 ~ $760.87</td>
+    </tr>
+    <tr>
+      <td>CDNS</td>
+      <td>306.20</td>
+      <td>1.39</td>
+      <td>$296.92 ~ $319.27</td>
+      <td>$278.84 ~ $338.66</td>
+      <td>$291.25 ~ $335.24</td>
+      <td>$259.63 ~ $377.13</td>
+    </tr>
+    <tr>
+      <td>COST</td>
+      <td>1,095.26</td>
+      <td>0.96</td>
+      <td>$1,080.44 ~ $1,118.98</td>
+      <td>$1,050.99 ~ $1,148.56</td>
+      <td>$1,069.58 ~ $1,158.98</td>
+      <td>$1,012.88 ~ $1,224.23</td>
     </tr>
   </tbody>
 </table></div></section>
-<section><h2>성적표 — 약속한 비율만큼 들어왔나?</h2><p>'실제 포함률'이 목표(50%·90%)에 가까울수록 정직한 범위입니다. 포함률이 같다면 '평균 범위'가 좁은 쪽이 더 쓸모 있습니다. 종합 점수는 범위 폭과 빗나간 정도를 함께 따진 값입니다.</p><ul><li><b>Fixed (고정 폭)</b>: 그 종목이 평소 움직이는 폭을 늘 같은 크기로 씁니다. 비교 기준입니다.</li><li><b>VolScaled (변동성 반영)</b>: 지금의 흔들림에 맞춰 폭을 넓히고 좁힙니다. 평균 폭은 가장 좁지만, 잔잔해 보이는 시기에 범위를 너무 좁혀 약속을 자주 어깁니다.</li><li><b>Guarded (공개 범위)</b>: 두 범위 중 더 넓은 쪽을 씁니다. 불안할 때는 넓히되, 잔잔해 보여도 평소 폭보다 좁히지 않습니다. 이 페이지의 모든 예측은 이 방식입니다.</li></ul><p>1달 90% 기준 평균 범위는 공개 범위 ±16.4%, 고정 폭 ±15.9%입니다.</p><div class="scroll"><table class="dataframe">
+<section><h2>성적표 — 약속한 비율만큼 들어왔나?</h2><p>'실제 포함률'이 목표(50%·90%)에 가까울수록 정직한 범위입니다. 포함률이 같다면 '평균 범위'가 좁은 쪽이 더 쓸모 있습니다. 종합 점수는 범위 폭과 빗나간 정도를 함께 따진 값입니다.</p><ul><li><b>Fixed (고정 폭)</b>: 그 종목이 평소 움직이는 폭을 늘 같은 크기로 씁니다. 비교 기준입니다.</li><li><b>VolScaled (변동성 반영)</b>: 지금의 흔들림에 맞춰 폭을 넓히고 좁힙니다. 평균 폭은 가장 좁지만, 잔잔해 보이는 시기에 범위를 너무 좁혀 약속을 자주 어깁니다.</li><li><b>Guarded (공개 범위)</b>: 두 범위 중 더 넓은 쪽을 씁니다. 불안할 때는 넓히되, 잔잔해 보여도 평소 폭보다 좁히지 않습니다. 이 페이지의 모든 예측은 이 방식입니다.</li></ul><p>1달 90% 기준 평균 범위는 공개 범위 ±19.6%, 고정 폭 ±18.5%입니다.</p><div class="scroll"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
       <th>방법</th>
@@ -83,109 +218,109 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>Fixed</td>
       <td>1달</td>
       <td>50%</td>
-      <td>3675</td>
-      <td>51.48</td>
-      <td>6.20</td>
-      <td>23.54</td>
+      <td>14700</td>
+      <td>50.14</td>
+      <td>6.92</td>
+      <td>28.74</td>
     </tr>
     <tr>
       <td>Fixed</td>
       <td>1달</td>
       <td>90%</td>
-      <td>3675</td>
-      <td>90.83</td>
-      <td>15.88</td>
-      <td>41.88</td>
+      <td>14700</td>
+      <td>89.39</td>
+      <td>18.51</td>
+      <td>52.71</td>
     </tr>
     <tr>
       <td>Fixed</td>
       <td>1주</td>
       <td>50%</td>
-      <td>3755</td>
-      <td>53.10</td>
-      <td>2.90</td>
-      <td>11.33</td>
+      <td>15020</td>
+      <td>50.37</td>
+      <td>3.19</td>
+      <td>13.87</td>
     </tr>
     <tr>
       <td>Fixed</td>
       <td>1주</td>
       <td>90%</td>
-      <td>3755</td>
-      <td>90.76</td>
-      <td>7.71</td>
-      <td>20.92</td>
+      <td>15020</td>
+      <td>89.26</td>
+      <td>8.74</td>
+      <td>26.08</td>
     </tr>
     <tr>
       <td>Guarded</td>
       <td>1달</td>
       <td>50%</td>
-      <td>3675</td>
-      <td>54.04</td>
-      <td>6.55</td>
-      <td>23.49</td>
+      <td>14700</td>
+      <td>54.20</td>
+      <td>7.68</td>
+      <td>28.53</td>
     </tr>
     <tr>
       <td>Guarded</td>
       <td>1달</td>
       <td>90%</td>
-      <td>3675</td>
-      <td>91.56</td>
-      <td>16.37</td>
-      <td>41.64</td>
+      <td>14700</td>
+      <td>91.54</td>
+      <td>19.60</td>
+      <td>51.51</td>
     </tr>
     <tr>
       <td>Guarded</td>
       <td>1주</td>
       <td>50%</td>
-      <td>3755</td>
-      <td>54.75</td>
-      <td>3.07</td>
-      <td>11.32</td>
+      <td>15020</td>
+      <td>53.36</td>
+      <td>3.52</td>
+      <td>13.79</td>
     </tr>
     <tr>
       <td>Guarded</td>
       <td>1주</td>
       <td>90%</td>
-      <td>3755</td>
-      <td>92.01</td>
-      <td>8.06</td>
-      <td>20.77</td>
+      <td>15020</td>
+      <td>91.32</td>
+      <td>9.46</td>
+      <td>25.53</td>
     </tr>
     <tr>
       <td>VolScaled</td>
       <td>1달</td>
       <td>50%</td>
-      <td>3675</td>
-      <td>49.93</td>
-      <td>5.77</td>
-      <td>23.22</td>
+      <td>14700</td>
+      <td>49.51</td>
+      <td>6.90</td>
+      <td>28.45</td>
     </tr>
     <tr>
       <td>VolScaled</td>
       <td>1달</td>
       <td>90%</td>
-      <td>3675</td>
-      <td>87.67</td>
-      <td>14.38</td>
-      <td>42.05</td>
+      <td>14700</td>
+      <td>88.54</td>
+      <td>17.79</td>
+      <td>51.29</td>
     </tr>
     <tr>
       <td>VolScaled</td>
       <td>1주</td>
       <td>50%</td>
-      <td>3755</td>
-      <td>49.88</td>
-      <td>2.77</td>
-      <td>11.28</td>
+      <td>15020</td>
+      <td>49.37</td>
+      <td>3.26</td>
+      <td>13.76</td>
     </tr>
     <tr>
       <td>VolScaled</td>
       <td>1주</td>
       <td>90%</td>
-      <td>3755</td>
-      <td>88.55</td>
-      <td>7.12</td>
-      <td>20.46</td>
+      <td>15020</td>
+      <td>88.88</td>
+      <td>8.69</td>
+      <td>25.42</td>
     </tr>
   </tbody>
 </table></div></section>
@@ -208,185 +343,185 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>1달</td>
       <td>90%</td>
       <td>보통</td>
-      <td>1228</td>
-      <td>91.61</td>
-      <td>15.63</td>
-      <td>40.28</td>
+      <td>4919</td>
+      <td>89.94</td>
+      <td>18.24</td>
+      <td>51.14</td>
     </tr>
     <tr>
       <td>Fixed</td>
       <td>1달</td>
       <td>90%</td>
       <td>불안</td>
-      <td>1188</td>
-      <td>92.00</td>
-      <td>16.12</td>
-      <td>41.58</td>
-    </tr>
-    <tr>
-      <td>Fixed</td>
-      <td>1달</td>
-      <td>90%</td>
-      <td>잔잔</td>
-      <td>1259</td>
-      <td>88.96</td>
-      <td>15.88</td>
-      <td>43.73</td>
-    </tr>
-    <tr>
-      <td>Fixed</td>
-      <td>1주</td>
-      <td>90%</td>
-      <td>보통</td>
-      <td>1255</td>
-      <td>92.19</td>
-      <td>7.66</td>
-      <td>20.84</td>
-    </tr>
-    <tr>
-      <td>Fixed</td>
-      <td>1주</td>
-      <td>90%</td>
-      <td>불안</td>
-      <td>1240</td>
-      <td>87.42</td>
-      <td>7.68</td>
-      <td>23.07</td>
-    </tr>
-    <tr>
-      <td>Fixed</td>
-      <td>1주</td>
-      <td>90%</td>
-      <td>잔잔</td>
-      <td>1260</td>
-      <td>92.62</td>
-      <td>7.80</td>
-      <td>18.88</td>
-    </tr>
-    <tr>
-      <td>Guarded</td>
-      <td>1달</td>
-      <td>90%</td>
-      <td>보통</td>
-      <td>1228</td>
-      <td>91.86</td>
-      <td>15.83</td>
-      <td>40.38</td>
-    </tr>
-    <tr>
-      <td>Guarded</td>
-      <td>1달</td>
-      <td>90%</td>
-      <td>불안</td>
-      <td>1188</td>
-      <td>93.77</td>
-      <td>17.40</td>
-      <td>41.59</td>
-    </tr>
-    <tr>
-      <td>Guarded</td>
-      <td>1달</td>
-      <td>90%</td>
-      <td>잔잔</td>
-      <td>1259</td>
-      <td>89.20</td>
-      <td>15.93</td>
-      <td>42.93</td>
-    </tr>
-    <tr>
-      <td>Guarded</td>
-      <td>1주</td>
-      <td>90%</td>
-      <td>보통</td>
-      <td>1255</td>
-      <td>92.35</td>
-      <td>7.67</td>
-      <td>20.78</td>
-    </tr>
-    <tr>
-      <td>Guarded</td>
-      <td>1주</td>
-      <td>90%</td>
-      <td>불안</td>
-      <td>1240</td>
-      <td>91.05</td>
-      <td>8.70</td>
-      <td>22.67</td>
-    </tr>
-    <tr>
-      <td>Guarded</td>
-      <td>1주</td>
-      <td>90%</td>
-      <td>잔잔</td>
-      <td>1260</td>
-      <td>92.62</td>
-      <td>7.80</td>
-      <td>18.88</td>
-    </tr>
-    <tr>
-      <td>VolScaled</td>
-      <td>1달</td>
-      <td>90%</td>
-      <td>보통</td>
-      <td>1228</td>
-      <td>89.50</td>
-      <td>13.84</td>
-      <td>38.23</td>
-    </tr>
-    <tr>
-      <td>VolScaled</td>
-      <td>1달</td>
-      <td>90%</td>
-      <td>불안</td>
-      <td>1188</td>
-      <td>92.42</td>
-      <td>16.38</td>
-      <td>41.62</td>
-    </tr>
-    <tr>
-      <td>VolScaled</td>
-      <td>1달</td>
-      <td>90%</td>
-      <td>잔잔</td>
-      <td>1259</td>
-      <td>81.41</td>
-      <td>13.03</td>
-      <td>46.17</td>
-    </tr>
-    <tr>
-      <td>VolScaled</td>
-      <td>1주</td>
-      <td>90%</td>
-      <td>보통</td>
-      <td>1255</td>
-      <td>90.44</td>
-      <td>6.79</td>
-      <td>20.09</td>
-    </tr>
-    <tr>
-      <td>VolScaled</td>
-      <td>1주</td>
-      <td>90%</td>
-      <td>불안</td>
-      <td>1240</td>
-      <td>90.97</td>
-      <td>8.61</td>
-      <td>22.57</td>
-    </tr>
-    <tr>
-      <td>VolScaled</td>
-      <td>1주</td>
-      <td>90%</td>
-      <td>잔잔</td>
-      <td>1260</td>
-      <td>84.29</td>
-      <td>5.99</td>
+      <td>4745</td>
+      <td>89.27</td>
       <td>18.75</td>
+      <td>52.05</td>
+    </tr>
+    <tr>
+      <td>Fixed</td>
+      <td>1달</td>
+      <td>90%</td>
+      <td>잔잔</td>
+      <td>5036</td>
+      <td>88.96</td>
+      <td>18.55</td>
+      <td>54.88</td>
+    </tr>
+    <tr>
+      <td>Fixed</td>
+      <td>1주</td>
+      <td>90%</td>
+      <td>보통</td>
+      <td>5006</td>
+      <td>89.83</td>
+      <td>8.70</td>
+      <td>24.44</td>
+    </tr>
+    <tr>
+      <td>Fixed</td>
+      <td>1주</td>
+      <td>90%</td>
+      <td>불안</td>
+      <td>4974</td>
+      <td>87.01</td>
+      <td>8.74</td>
+      <td>28.83</td>
+    </tr>
+    <tr>
+      <td>Fixed</td>
+      <td>1주</td>
+      <td>90%</td>
+      <td>잔잔</td>
+      <td>5040</td>
+      <td>90.91</td>
+      <td>8.78</td>
+      <td>25.00</td>
+    </tr>
+    <tr>
+      <td>Guarded</td>
+      <td>1달</td>
+      <td>90%</td>
+      <td>보통</td>
+      <td>4919</td>
+      <td>91.64</td>
+      <td>18.95</td>
+      <td>50.04</td>
+    </tr>
+    <tr>
+      <td>Guarded</td>
+      <td>1달</td>
+      <td>90%</td>
+      <td>불안</td>
+      <td>4745</td>
+      <td>93.53</td>
+      <td>21.15</td>
+      <td>50.70</td>
+    </tr>
+    <tr>
+      <td>Guarded</td>
+      <td>1달</td>
+      <td>90%</td>
+      <td>잔잔</td>
+      <td>5036</td>
+      <td>89.56</td>
+      <td>18.78</td>
+      <td>53.70</td>
+    </tr>
+    <tr>
+      <td>Guarded</td>
+      <td>1주</td>
+      <td>90%</td>
+      <td>보통</td>
+      <td>5006</td>
+      <td>90.83</td>
+      <td>9.01</td>
+      <td>24.15</td>
+    </tr>
+    <tr>
+      <td>Guarded</td>
+      <td>1주</td>
+      <td>90%</td>
+      <td>불안</td>
+      <td>4974</td>
+      <td>91.84</td>
+      <td>10.53</td>
+      <td>27.64</td>
+    </tr>
+    <tr>
+      <td>Guarded</td>
+      <td>1주</td>
+      <td>90%</td>
+      <td>잔잔</td>
+      <td>5040</td>
+      <td>91.31</td>
+      <td>8.85</td>
+      <td>24.81</td>
+    </tr>
+    <tr>
+      <td>VolScaled</td>
+      <td>1달</td>
+      <td>90%</td>
+      <td>보통</td>
+      <td>4919</td>
+      <td>89.02</td>
+      <td>17.26</td>
+      <td>49.48</td>
+    </tr>
+    <tr>
+      <td>VolScaled</td>
+      <td>1달</td>
+      <td>90%</td>
+      <td>불안</td>
+      <td>4745</td>
+      <td>92.71</td>
+      <td>20.44</td>
+      <td>50.14</td>
+    </tr>
+    <tr>
+      <td>VolScaled</td>
+      <td>1달</td>
+      <td>90%</td>
+      <td>잔잔</td>
+      <td>5036</td>
+      <td>84.15</td>
+      <td>15.81</td>
+      <td>54.15</td>
+    </tr>
+    <tr>
+      <td>VolScaled</td>
+      <td>1주</td>
+      <td>90%</td>
+      <td>보통</td>
+      <td>5006</td>
+      <td>89.29</td>
+      <td>8.38</td>
+      <td>23.98</td>
+    </tr>
+    <tr>
+      <td>VolScaled</td>
+      <td>1주</td>
+      <td>90%</td>
+      <td>불안</td>
+      <td>4974</td>
+      <td>91.66</td>
+      <td>10.43</td>
+      <td>27.53</td>
+    </tr>
+    <tr>
+      <td>VolScaled</td>
+      <td>1주</td>
+      <td>90%</td>
+      <td>잔잔</td>
+      <td>5040</td>
+      <td>85.73</td>
+      <td>7.28</td>
+      <td>24.79</td>
     </tr>
   </tbody>
 </table></div></section>
 <img src="charts/range_dashboard.png" alt="1달 90% 범위의 포함률과 폭 추이">
 <section><h2>실시간 기록</h2><p>위 성적표는 과거 데이터로 다시 계산한 검증입니다. 아래는 실제로 그날 미리 기록해 둔 예측만 채점한 결과입니다. 기록은 <code>data/range_live_log.csv</code>에 쌓이고, 저장소 커밋 이력으로 날짜를 확인할 수 있습니다.</p><p>아직 기간이 끝난 실시간 예측이 없습니다. 1주 범위는 약 1주 뒤부터 채점됩니다.</p></section>
-<h2>종목별 그래프</h2><details><summary>AAPL — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/AAPL_range.png"></details><details><summary>MSFT — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/MSFT_range.png"></details><details><summary>NVDA — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/NVDA_range.png"></details><details><summary>AMZN — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/AMZN_range.png"></details><details><summary>GOOGL — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/GOOGL_range.png"></details>
+<h2>종목별 그래프</h2><details><summary>AAPL — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/AAPL_range.png"></details><details><summary>MSFT — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/MSFT_range.png"></details><details><summary>AMZN — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/AMZN_range.png"></details><details><summary>NVDA — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/NVDA_range.png"></details><details><summary>GOOGL — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/GOOGL_range.png"></details><details><summary>META — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/META_range.png"></details><details><summary>BRK-B — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/BRK-B_range.png"></details><details><summary>TSLA — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/TSLA_range.png"></details><details><summary>JPM — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/JPM_range.png"></details><details><summary>AVGO — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/AVGO_range.png"></details><details><summary>ADBE — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/ADBE_range.png"></details><details><summary>NFLX — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/NFLX_range.png"></details><details><summary>CRM — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/CRM_range.png"></details><details><summary>AMD — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/AMD_range.png"></details><details><summary>SMCI — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/SMCI_range.png"></details><details><summary>NOW — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/NOW_range.png"></details><details><summary>ASML — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/ASML_range.png"></details><details><summary>MSCI — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/MSCI_range.png"></details><details><summary>CDNS — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/CDNS_range.png"></details><details><summary>COST — 1달 범위와 실제 가격</summary><img loading="lazy" src="charts/COST_range.png"></details>
 <section><h2>한계</h2><p>과거에 지켜진 비율이 앞으로도 지켜진다는 보장은 없습니다. 실적 발표나 갑작스러운 사건이 있으면 범위를 벗어날 수 있으며, 90% 범위라도 열 번 중 한 번은 벗어나는 것이 정상입니다. 투자 권유가 아니라 위험 크기를 가늠하는 참고 자료입니다.</p></section>
 </main></html>

@@ -35,6 +35,8 @@ import pandas as pd
 import daily_US as base
 
 LOG = logging.getLogger("range_forecast")
+# 20 large US stocks: the original project list, with GOOG (same company as GOOGL) swapped for COST.
+RANGE_TICKERS = "AAPL,MSFT,AMZN,NVDA,GOOGL,META,BRK-B,TSLA,JPM,AVGO,ADBE,NFLX,CRM,AMD,SMCI,NOW,ASML,MSCI,CDNS,COST"
 HORIZONS = {"1W": 5, "1M": 21}
 HORIZON_KO = {"1W": "1주", "1M": "1달"}
 LEVELS = (0.5, 0.9)
@@ -47,7 +49,7 @@ LIVE_KEY = ["ForecastDate", "Ticker", "Horizon", "Level"]
 
 @dataclass
 class RangeConfig:
-    tickers: tuple[str, ...] = tuple(base.DEFAULT_TICKERS.split(","))
+    tickers: tuple[str, ...] = tuple(RANGE_TICKERS.split(","))
     start: str = "2019-01-01"
     backtest_sessions: int = 756
     calibration_sessions: int = 1008
@@ -352,7 +354,7 @@ def run(cfg):
 
 def parse_args():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--tickers", default=base.DEFAULT_TICKERS)
+    parser.add_argument("--tickers", default=RANGE_TICKERS)
     parser.add_argument("--start", default="2019-01-01")
     parser.add_argument("--backtest-sessions", type=int, default=756)
     parser.add_argument("--calibration-sessions", type=int, default=1008)
