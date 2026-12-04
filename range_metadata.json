@@ -1,0 +1,16 @@
+{
+  "as_of": "2026-12-03",
+  "model_version": "range-v1",
+  "synthetic": false,
+  "tickers": [
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "AMZN",
+    "GOOGL"
+  ],
+  "backtest_sessions": 756,
+  "calibration_sessions": 1008,
+  "vol_halflife": 20,
+  "long_halflife": 250
+}
