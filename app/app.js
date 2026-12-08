@@ -272,62 +272,92 @@ function growthChart(months) {
 }
 
 /* ---------- screens ---------- */
+/* "Skill or luck?" in plain words: random-pick odds as 100 dots, consistency (t-value) as a meter. */
+function luckCard(sum, randomPct, months) {
+  const n = months.length, beat = months.filter((m) => m.Top5 > m.QQQ).length, t = sum.ExcessT;
+  let head;
+  if (n < 6) head = "아직 판단하기 일러요";
+  else if (t >= 2) head = "운이 아닐 가능성이 높아요";
+  else if (t <= -2) head = "나스닥보다 분명히 못했어요";
+  else head = "아직은 운일 수도 있어요";
+  const card = h("div", { class: "card" }, h("h2", { text: "실력일까, 운일까?" }), h("p", { class: "luckhead", text: head }));
+
+  if (randomPct != null) {
+    const k = Math.round(randomPct);
+    const dots = h("div", { class: "dots", role: "img", "aria-label": `100번 중 ${k}번` },
+      Array.from({ length: 100 }, (_, i) => h("i", { class: i < k ? "on" : "" })));
+    card.append(h("div", { class: "luck" },
+      h("b", { text: "① 아무거나 골라도 이만큼 벌까?" }),
+      h("p", {}, "같은 20종목에서 아무거나 5개를 골라 100번 해봤다면, ", h("strong", { text: `${k}번` }), "은 AI만큼 벌었어요."),
+      dots,
+      h("p", { class: "sub", text: "100번 중 5번 미만이어야 '우연으로는 나오기 어려운 성적'이라고 봐요." })));
+  }
+  if (t != null) {
+    const pos = Math.max(0, Math.min(3, t)) / 3 * 100;
+    card.append(h("div", { class: "luck" },
+      h("b", { text: "② 꾸준히 이겼나?" }),
+      h("p", {}, `나스닥을 ${n}달 중 `, h("strong", { text: `${beat}달` }), ` 이겼어요. 꾸준함 점수는 `, h("strong", { text: t.toFixed(1) }), "예요."),
+      h("div", { class: "tmeter", role: "img", "aria-label": `꾸준함 점수 ${t.toFixed(1)}, 기준 2` },
+        h("div", { class: "track" }, h("i", { style: `width:${pos}%` })),
+        h("div", { class: "line", style: "left:66.67%" }),
+        h("span", { class: "tick", style: "left:0", text: "0" }),
+        h("span", { class: "tick goal", style: "left:66.67%", text: "2 · 실력 기준" }),
+        h("span", { class: "tick", style: "left:100%", text: "3" })),
+      h("p", { class: "sub", text: "몇 달 크게 이긴 덕분인지, 매달 꾸준히 이긴 건지 보는 점수(t값)예요. 2를 넘어야 '실력'이라고 말할 수 있어요." })));
+    if (t > 0 && t < 2 && n >= 6) {
+      const years = Math.ceil((n * (2 / t) ** 2) / 12);
+      card.append(h("div", { class: "luck" }, h("b", { text: "③ 얼마나 더 지켜봐야 하나?" }),
+        h("p", {}, "지금 같은 성적이 계속된다면 기록이 ", h("strong", { text: `약 ${years}년` }), " 쌓여야 확실하게 말할 수 있어요.")));
+    }
+  }
+  return card;
+}
+
+function stepsCard() {
+  const step = (n, t, d) => h("div", { class: "how" }, h("span", { class: "num", text: n }), h("div", {}, h("b", { text: t }), h("small", { text: d })));
+  return h("div", { class: "card intro" },
+    h("h2", { text: "AI가 고른 주식, 정말 잘 맞을까?" }),
+    h("p", { class: "sub", text: "맞힌 것만 자랑하지 않도록, 시험 전에 답안지를 먼저 내는 방식으로 검증해요." }),
+    h("div", { class: "hows" },
+      step("1", "고른다", "매달 말, AI가 미국 대형주 20개 중 5개를 골라요"),
+      step("2", "먼저 기록한다", "사기 전에 기록해요. 나중에 고칠 수 없어요"),
+      step("3", "채점한다", "한 달 뒤 나스닥과 비교해 이겼는지 봐요")));
+}
+
 function homeView() {
   const P = DATA.picks, cur = P.current;
-  const out = [];
-  if (!cur) {
-    out.push(h("h1", { text: "AI 5종목" }), h("div", { class: "card" }, h("p", { text: "첫 기록을 기다리는 중입니다. 매달 마지막 거래일 장 마감 뒤 기록됩니다." })));
-    return out;
-  }
+  const out = [stepsCard()];
+  if (!cur) { out.push(h("div", { class: "card" }, h("p", { text: "첫 기록을 기다리는 중이에요." }))); return out; }
   const top = cur.ranking.filter((r) => r.group === "Top");
-  const liveMonths = P.live.months || [];
-  const thisLive = liveMonths.find((m) => m.HoldMonth === cur.holdMonth);
+  const thisLive = (P.live.months || []).find((m) => m.HoldMonth === cur.holdMonth);
   const entry = thisLive ? thisLive.Entry : nextWeekday(cur.recordedAt);
-  out.push(h("h1", { text: `${monthKo(cur.holdMonth)} AI 5종목` }),
-    h("p", { class: "lead", text: "시가총액 상위 20개 미국 기업 중 AI가 '1달 뒤 오를 확률'이 가장 높다고 본 5개입니다. 사기 전에 먼저 기록하고, 한 달 뒤 나스닥과 비교해 채점합니다." }));
-  const list = h("div", { class: "card" });
+  const next = Number(cur.holdMonth.slice(5, 7)) % 12 + 1;
+
+  const list = h("div", { class: "card" }, h("h2", { text: `${monthKo(cur.holdMonth)}에 AI가 고른 5종목` }),
+    h("p", { class: "sub", text: `${dayKo(cur.recordedAt.slice(0, 10))} 기록 · ${dayKo(entry)} 매수 · ${next}월 초 채점` }));
   top.forEach((r) => list.append(h("div", { class: "pick" },
     h("div", { class: "rank", text: r.rank }),
     h("div", {}, h("span", { class: "pname", text: r.name }), h("span", { class: "ptick", text: r.ticker })),
-    h("div", { class: "pprob" }, prob(r.prob), h("small", { text: "오를 확률" })),
-    h("div", { class: "meter", role: "presentation" }, h("i", { style: `width:${Math.round(r.prob * 100)}%` })))));
-  const today = DATA.asOf || "";
-  list.append(h("div", { class: "timeline" },
-    h("div", { class: "step done" }, h("b", { text: "기록" }), kst(cur.recordedAt)),
-    h("div", { class: "step" + (today >= entry ? " done" : "") }, h("b", { text: "매수" }), `${dayKo(entry)} 종가`),
-    h("div", { class: "step" + (thisLive && !thisLive.Open ? " done" : "") }, h("b", { text: "채점" }), "다음 달 결정 뒤")));
-  if (thisLive && thisLive.Open) {
-    list.append(h("p", { class: "sub", style: "margin-top:12px" }, `진행 중 (${dayKo(thisLive.Entry)}~${dayKo(thisLive.Exit)}): AI 5종목 `,
-      h("b", { class: signClass(thisLive.Top5), text: pct(thisLive.Top5) }), " · 나스닥 ", h("b", { class: signClass(thisLive.QQQ), text: pct(thisLive.QQQ) })));
-  }
+    h("div", { class: "pprob" }, prob(r.prob), h("small", { text: "오를 확률" })))));
+  if (thisLive && thisLive.Open) list.append(h("p", { class: "sub", style: "margin-top:10px" }, "지금까지: AI ",
+    h("b", { class: signClass(thisLive.Top5), text: pct(thisLive.Top5) }), " · 나스닥 ", h("b", { class: signClass(thisLive.QQQ), text: pct(thisLive.QQQ) })));
+  list.append(h("details", {}, h("summary", { text: "20개 전체 순위 보기" }), h("div", { class: "tablewrap" }, h("table", {},
+    h("thead", {}, h("tr", {}, ["순위", "종목", "오를 확률"].map((t) => h("th", { text: t })))),
+    h("tbody", {}, cur.ranking.map((r) => h("tr", {}, h("td", { text: r.rank }), h("td", { text: `${r.name} (${r.ticker})` }), h("td", { text: prob(r.prob) }))))))));
   out.push(list);
 
   const ls = P.live.summary;
-  const liveCard = h("div", { class: "card" }, h("h2", { text: "실시간 성적 (미리 공개한 기록만)" }));
-  if (ls.Months > 0) liveCard.append(compareCards(ls));
-  liveCard.append(verdictBox(P.live.verdict, false));
-  out.push(liveCard);
-
-  const sm = closed(P.simulated.months);
-  if (sm.length) {
-    const ss = P.simulated.summary;
-    out.push(h("div", { class: "card" },
-      h("h2", { text: "참고: 기록 전 시뮬레이션" }),
-      h("p", { class: "sub", text: `같은 규칙을 ${sm[0].HoldMonth.slice(0, 4)}년 ${Number(sm[0].HoldMonth.slice(5, 7))}월부터 그 시점 정보만으로 다시 계산한 결과입니다. 미리 공개한 기록이 아니라 참고용입니다.` }),
-      compareCards(ss), ...growthChart(sm),
-      verdictBox(`${P.simulated.verdict} 무작위로 5개를 골라도 ${pnum(P.simulated.randomBeatPct)}는 이만큼 벌었습니다.`, true),
-      h("p", {}, h("a", { href: "#record", onclick: () => { state.record = "sim"; }, text: "월별 성적 자세히 보기 →" }))));
+  const score = h("div", { class: "card" }, h("h2", { text: "지금까지 성적" }));
+  if (ls.Months > 0) {
+    score.append(compareCards(ls), h("p", {}, h("a", { href: "#record", onclick: () => { state.record = "live"; }, text: "자세히 보기 →" })));
+  } else {
+    score.append(h("p", { class: "big", text: "채점 전" }), h("p", { class: "sub", text: `첫 채점 결과는 ${next}월 초에 나와요.` }));
   }
-
-  const bottom = cur.ranking.filter((r) => r.group === "Bottom");
-  const tbl = h("table", {}, h("thead", {}, h("tr", {}, ["순위", "종목", "오를 확률", ""].map((t) => h("th", { text: t })))),
-    h("tbody", {}, cur.ranking.map((r) => h("tr", {}, h("td", { text: r.rank }), h("td", { text: `${r.name} (${r.ticker})` }),
-      h("td", { text: prob(r.prob) }), h("td", { text: r.group === "Top" ? "AI 5종목" : r.group === "Bottom" ? "하위 5" : "" })))));
-  out.push(h("div", { class: "card" }, h("h2", { text: "AI가 가장 낮게 본 5개" }),
-    h("p", { class: "sub", text: "비교용입니다. AI가 정말 구별한다면 위 5개가 이 5개보다 더 올라야 합니다." }),
-    h("p", { text: bottom.map((r) => `${r.name} ${prob(r.prob)}`).join(" · ") }),
-    h("details", {}, h("summary", { text: "20개 전체 순위" }), h("div", { class: "tablewrap" }, tbl))));
-  out.push(disclaimer());
+  const ss = P.simulated.summary;
+  if (ss.Months) score.append(h("a", { class: "simrow", href: "#record", onclick: () => { state.record = "sim"; } },
+    h("span", {}, h("b", { text: "참고: 기록 전 2년 모의 성적" }), h("small", { text: "실력인지 운인지도 함께 봐요" })),
+    h("span", { class: "simnums" }, "AI ", h("b", { class: signClass(ss.Top5), text: pct(ss.Top5, 0) }), " vs 나스닥 ", h("b", { class: signClass(ss.QQQ), text: pct(ss.QQQ, 0) }))));
+  out.push(score, disclaimer());
   return out;
 }
 
@@ -335,39 +365,23 @@ function recordView() {
   const P = DATA.picks;
   const seg = h("div", { class: "seg", role: "group", "aria-label": "기록 종류" },
     h("button", { "aria-pressed": state.record === "live", onclick: () => { state.record = "live"; render(); }, text: "실시간 기록" }),
-    h("button", { "aria-pressed": state.record === "sim", onclick: () => { state.record = "sim"; render(); }, text: "시뮬레이션" }));
+    h("button", { "aria-pressed": state.record === "sim", onclick: () => { state.record = "sim"; render(); }, text: "기록 전 모의 성적" }));
   const part = state.record === "live" ? P.live : P.simulated;
   const all = part.months || [], done = closed(all), open = all.filter((m) => m.Open);
-  const out = [h("h1", { text: "AI 5종목 성적" }),
+  const out = [h("h1", { text: "AI 5종목 성적" }), seg,
     h("p", { class: "lead", text: state.record === "live"
-      ? "사기 전에 공개한 기록만 채점합니다. 기록은 고칠 수 없고, 기록 시각은 GitHub 커밋으로 증명됩니다."
-      : `기록을 시작하기 전, 같은 규칙을 ${all.length ? `${all[0].HoldMonth.slice(0, 4)}년 ${Number(all[0].HoldMonth.slice(5, 7))}월` : ""}부터 그 시점 정보만으로 다시 계산한 결과입니다. 참고용입니다.` }), seg];
-  if (open.length) {
-    const o = open[0];
-    out.push(h("div", { class: "card" }, h("h2", { text: `${monthKo(o.HoldMonth)} 진행 중` }),
-      h("p", { class: "sub", text: `${state.record === "sim" ? "시뮬레이션 · " : ""}${dayKo(o.Entry)} 매수 → ${dayKo(o.Exit)} 기준. 고른 종목: ${o.Picks}` }),
-      h("div", { class: "compare" },
-        ...[["AI 5종목", "--s1", o.Top5], ["나스닥100", "--s2", o.QQQ], ["S&P 500", "--s3", o.SPY]].map(([n, c, v]) =>
-          h("div", {}, h("span", {}, h("i", { class: "key", style: `background:${css(c)}` }), n), h("strong", { class: signClass(v), text: pct(v) }))))));
-  }
+      ? "사기 전에 공개한 기록만 채점해요."
+      : "기록을 시작하기 전 2년을 같은 규칙으로 다시 계산한 모의 성적이에요. 참고용이에요." })];
   if (!done.length) {
-    out.push(h("div", { class: "card" }, h("h2", { text: "아직 채점이 끝난 달이 없습니다" }),
-      h("p", { class: "sub", text: "첫 기록 뒤 한 달이 지나면 채점이 시작됩니다. 1년 이상 쌓여야 운과 실력을 구별할 수 있습니다." }),
-      state.record === "live" ? h("p", {}, h("button", { class: "back", onclick: () => { state.record = "sim"; render(); }, text: "시뮬레이션 결과 보기 →" })) : null));
+    out.push(h("div", { class: "card" }, h("p", { class: "big", text: "채점 전" }),
+      h("p", { class: "sub", text: "첫 기록 뒤 한 달이 지나면 채점이 시작돼요. 1년 이상 쌓여야 실력인지 운인지 알 수 있어요." }),
+      h("button", { class: "back", onclick: () => { state.record = "sim"; render(); }, text: "기록 전 모의 성적 보기 →" })));
     out.push(disclaimer());
     return out;
   }
   const sum = part.summary;
-  out.push(h("div", { class: "card" }, h("h2", { text: `누적 수익 (${done.length}개월)` }), compareCards(sum), ...growthChart(done),
-    verdictBox(part.verdict + (state.record === "sim" && part.randomBeatPct != null ? ` 무작위로 5개를 골라도 ${pnum(part.randomBeatPct)}는 이만큼 벌었습니다.` : ""), state.record === "sim")));
-  const beat = done.filter((m) => m.Top5 > m.QQQ).length;
-  out.push(h("div", { class: "card" }, h("h2", { text: "믿을 만한가 — 검증 지표" }),
-    h("div", { class: "tiles" },
-      tile("나스닥 이긴 달", `${beat}/${done.length}`, `${Math.round((beat / done.length) * 100)}% · 55% 이상이면 좋음`),
-      tile("월평균 초과수익", pct(sum.ExcessPerMonth), `나스닥 대비 · t값 ${tval(sum.ExcessT)}`, signClass(sum.ExcessPerMonth)),
-      tile("순위 정확도 (IC)", sum.IC == null ? "—" : (sum.IC >= 0 ? "+" : "") + sum.IC.toFixed(2), "0.05 이상이면 쓸 만함"),
-      tile("최대 하락", pct(sum.MaxDrawdownTop5), `나스닥 ${pct(sum.MaxDrawdownQQQ)} · 월말 기준`)),
-    h("p", { class: "sub", text: "t값은 결과가 운일 가능성을 봅니다. 2 이상이어야 '운이 아니다'라고 말할 수 있습니다." })));
+  out.push(h("div", { class: "card" }, h("h2", { text: `${done.length}개월 누적 수익` }), compareCards(sum), ...growthChart(done)));
+  out.push(luckCard(sum, state.record === "sim" ? part.randomBeatPct : null, done));
   const ex = done.map((m) => m.Top5 - m.QQQ);
   out.push(h("div", { class: "card" }, h("h2", { text: "매달 나스닥보다 얼마나 더 벌었나" }),
     legend([{ name: "나스닥보다 높음", color: css("--pos") }, { name: "나스닥보다 낮음", color: css("--neg") }]),
@@ -375,11 +389,21 @@ function recordView() {
       { name: "나스닥 대비", value: pct(ex[i]) }, { color: css("--s1"), name: "AI 5종목", value: pct(done[i].Top5) },
       { color: css("--s2"), name: "나스닥100", value: pct(done[i].QQQ) }, { name: "고른 종목", value: done[i].Picks }] }),
     h("details", {}, h("summary", { text: "월별 표로 보기" }), h("div", { class: "tablewrap" }, h("table", {},
-      h("thead", {}, h("tr", {}, ["월", "AI 5종목", "나스닥", "차이", "", "고른 종목"].map((t) => h("th", { text: t })))),
+      h("thead", {}, h("tr", {}, ["월", "AI 5종목", "나스닥", "차이", "고른 종목"].map((t) => h("th", { text: t })))),
       h("tbody", {}, [...done].reverse().map((m) => h("tr", {},
         h("td", { text: ymKo(m.HoldMonth) }), h("td", { text: pct(m.Top5) }), h("td", { text: pct(m.QQQ) }),
-        h("td", { class: signClass(m.Top5 - m.QQQ), text: pct(m.Top5 - m.QQQ) }),
-        h("td", { text: m.Top5 > m.QQQ ? "○ 이김" : "× 짐" }), h("td", { style: "text-align:left", text: m.Picks })))))))));
+        h("td", { class: signClass(m.Top5 - m.QQQ), text: (m.Top5 > m.QQQ ? "○ " : "× ") + pct(m.Top5 - m.QQQ) }),
+        h("td", { style: "text-align:left", text: m.Picks }))))))),
+    h("details", {}, h("summary", { text: "전문 지표 보기" }), h("div", { class: "tiles" },
+      tile("월평균 초과수익", pct(sum.ExcessPerMonth), "나스닥 대비", signClass(sum.ExcessPerMonth)),
+      tile("순위 정확도 (IC)", sum.IC == null ? "—" : (sum.IC >= 0 ? "+" : "") + sum.IC.toFixed(2), "AI 순서와 실제 순서가 맞은 정도 · 0.05 이상이면 쓸 만함"),
+      tile("최대 하락", pct(sum.MaxDrawdownTop5), `나스닥 ${pct(sum.MaxDrawdownQQQ)} · 월말 기준`),
+      tile("AI가 낮게 본 5개", pct(sum.Bottom5), "AI 5종목보다 낮아야 정상")))));
+  if (open.length) {
+    const o = open[0];
+    out.push(h("p", { class: "sub", style: "margin:4px" }, `${monthKo(o.HoldMonth)} 진행 중 (${dayKo(o.Entry)}~): AI `,
+      h("b", { class: signClass(o.Top5), text: pct(o.Top5) }), " · 나스닥 ", h("b", { class: signClass(o.QQQ), text: pct(o.QQQ) })));
+  }
   out.push(disclaimer());
   return out;
 }

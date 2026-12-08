@@ -179,3 +179,37 @@ ol.steps li { margin: 6px 0; }
 @media (forced-colors: active) {
   .meter > i, .hbar > i, .range .r50 { background: Highlight; }
 }
+
+/* home intro & plain-language luck card */
+.intro { background: var(--wash); box-shadow: none; }
+.hows { display: grid; gap: 10px; margin-top: 10px; }
+.how { display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; }
+.how .num { width: 28px; height: 28px; border-radius: 50%; background: var(--s1); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.how b { display: block; font-size: 15px; }
+.how small { color: var(--ink-2); font-size: 13px; }
+@media (min-width: 560px) { .hows { grid-template-columns: repeat(3, 1fr); } }
+.big { font-size: 28px; font-weight: 700; margin: 6px 0 2px; }
+.simrow { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 14px; padding: 12px 14px;
+  border-radius: 12px; background: var(--page); text-decoration: none; color: var(--ink); }
+.simrow b { display: block; font-size: 14px; }
+.simrow small { color: var(--ink-2); font-size: 12px; }
+.simnums { font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+.simnums b { display: inline; font-size: 15px; }
+.luckhead { font-size: 20px; font-weight: 700; margin: 4px 0 6px; }
+.luck { border-top: 1px solid var(--grid); padding-top: 14px; margin-top: 14px; }
+.luck > b { font-size: 15px; }
+.luck p { margin: 6px 0; font-size: 14px; }
+.dots { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; max-width: 320px; margin: 10px 0 4px; }
+.dots i { aspect-ratio: 1; border-radius: 50%; background: var(--grid); }
+.dots i.on { background: var(--s1); }
+.tmeter { position: relative; height: 44px; margin: 14px 0 4px; }
+.tmeter .track { height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--s1) 16%, var(--surface)); overflow: hidden; }
+.tmeter .track i { display: block; height: 100%; border-radius: 5px; background: var(--s1); }
+.tmeter .line { position: absolute; top: -4px; width: 2px; height: 18px; background: var(--ink); }
+.tmeter .tick { position: absolute; top: 18px; font-size: 11px; color: var(--ink-2); transform: translateX(-50%); white-space: nowrap; }
+.tmeter .tick:first-of-type { transform: none; }
+.tmeter .tick:last-of-type { transform: translateX(-100%); }
+.tmeter .tick.goal { color: var(--ink); font-weight: 600; }
+@media (max-width: 520px) {
+  .simrow { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
