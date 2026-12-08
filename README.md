@@ -1,6 +1,7 @@
 # 미국 주식 AI 예측 · 검증 기록
 
-**사이트:** https://chesin1.github.io/stock_ai_trading_us/
+**앱:** https://chesin1.github.io/stock_ai_trading_us/app/ (휴대폰에서 열고 '홈 화면에 추가'하면 앱처럼 쓸 수 있습니다)  
+**웹 리포트:** https://chesin1.github.io/stock_ai_trading_us/
 
 AI가 미국 주식을 예측하고, **모든 예측을 미리 기록한 뒤 실제 결과로 채점**하는 프로젝트입니다.
 맞은 것과 틀린 것을 모두 공개합니다. 매일 GitHub Actions가 자동으로 실행해 사이트와 기록을 갱신합니다.
@@ -50,7 +51,7 @@ python daily_US.py --output .          # 사이트 전체 (index.html, data/, ch
 python daily_US.py --demo              # 합성 데이터로 동작 확인 (실제 성과 아님)
 python daily_US.py --legacy --output . # 예전 수익률 모델과 모의투자 (report.html)
 
-python -m unittest test_daily_US.py test_range_US.py test_prob_US.py test_direction_US.py test_picks_US.py
+python -m unittest test_daily_US.py test_range_US.py test_prob_US.py test_direction_US.py test_picks_US.py test_app_export.py
 ```
 
 로컬에서 실행할 때 AI 월간 5종목의 실시간 기록이 남지 않게 하려면 `PICKS_LIVE=0`을 붙이세요.
@@ -65,6 +66,8 @@ python -m unittest test_daily_US.py test_range_US.py test_prob_US.py test_direct
 | `prob_US.py` | 크게 오르거나 내릴 확률 |
 | `direction_US.py` | 1~12개월 오름·내림 예측(모델 3개), 성적표, 확률 검증 |
 | `picks_US.py` | AI 월간 5종목: 미리 기록, 채점, 판정 |
+| `app/` | 앱 화면 (이번 달 AI 5종목 · 성적 · 종목 · 검증). 매일 만들어지는 `data/app.json`을 읽습니다 |
+| `app_export.py` | 앱이 읽을 `data/app.json`을 만듭니다 |
 | `test_*.py` | 미래 정보가 새지 않는지, 기록이 고쳐지지 않는지, 채점이 맞는지 확인하는 테스트 |
 | `research/` | 위 결론을 낸 실험 코드 전체와 결과 정리 |
 | `data/` | 매일 갱신되는 결과와 **실시간 기록**(`*_live_log.csv`) |
