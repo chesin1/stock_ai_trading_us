@@ -1,5 +1,5 @@
 /* App shell works offline; the data file is always fetched fresh when online. */
-const CACHE = "ai-stock-app-v2";
+const CACHE = "ai-stock-app-v3";
 const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest", "icon.svg", "icon-192.png"];
 
 self.addEventListener("install", (e) => {
