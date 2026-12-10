@@ -8,7 +8,7 @@ const HZ = ["1M", "3M", "6M", "9M", "12M"];
 const HZ_KO = { "1W": "1주", "1M": "1달", "3M": "3달", "6M": "6달", "9M": "9달", "12M": "1년" };
 const MODEL_KO = { Ensemble: "3개 평균", Logistic: "로지스틱", GradientBoost: "그래디언트 부스팅", RandomForest: "랜덤 포레스트" };
 let DATA = null;
-const state = { record: "live", calH: "1M", eventH: "1M", query: "" };
+const state = { record: "live", calH: "1M", eventH: "1M", whyH: "1M", query: "" };
 
 /* ---------- tiny DOM helpers ---------- */
 function h(tag, attrs, ...kids) {
@@ -255,7 +255,10 @@ function growth(months, key) {
 /* ---------- screens ---------- */
 /* Rule of thumb for every screen: one message per card, a question as the title,
    one picture or big number, at most one short line; everything else sits in "자세히 보기". */
-function more(...kids) { return h("details", { class: "more" }, h("summary", { text: "자세히 보기" }), h("div", { class: "morebody" }, ...kids)); }
+function more(...kids) {
+  const label = typeof kids[0] === "string" ? kids.shift() : "자세히 보기";
+  return h("details", { class: "more" }, h("summary", { text: label }), h("div", { class: "morebody" }, ...kids));
+}
 function card(title, ...kids) { return h("div", { class: "card" }, h("h2", { text: title }), ...kids); }
 function line(text) { return h("p", { class: "one", text }); }
 function vs(ai, nasdaq) {
@@ -320,6 +323,34 @@ function luckCard(sum, randomPct, months) {
   return c;
 }
 
+/* "Why did the AI say that?" — top-5 signals of the stock itself, plus one market-mood row.
+   Each bar is how many %p the chance moved because of that signal (vs. a typical value). */
+const pp = (d) => `${d >= 0 ? "+" : "−"}${Math.abs(d * 100).toFixed(1)}%p`;
+function reasonRow(label, sub, d, scale, cls) {
+  const w = Math.min(50, (Math.abs(d) / scale) * 50);
+  return h("div", { class: "why " + (cls || "") },
+    h("div", { class: "whytxt" }, h("b", { text: label }), sub ? h("small", { text: sub }) : null),
+    h("div", { class: "whybar", role: "img", "aria-label": `${label} ${pp(d)}` },
+      h("i", { class: d >= 0 ? "pos" : "neg", style: d >= 0 ? `left:50%;width:${w}%` : `right:50%;width:${w}%` })),
+    h("b", { class: "whyd " + (d >= 0 ? "up" : "down"), text: pp(d) }));
+}
+function reasonsBlock(rs) {
+  if (!rs || !rs.top || !rs.top.length) return h("p", { class: "one", text: "근거는 다음 자동 업데이트(매일 아침 6시)부터 보여요." });
+  const scale = Math.max(...rs.top.map((r) => Math.abs(r.delta)), Math.abs(rs.market || 0), 0.01);
+  const first = rs.top[0];
+  const box = h("div", { class: "whys" },
+    h("p", { class: "whyhead" }, "가장 큰 근거: ", h("b", { text: first.label }),
+      first.side ? ` (보통보다 ${first.side})` : "", " → ", h("b", { class: first.delta >= 0 ? "up" : "down", text: first.delta >= 0 ? "오를 쪽" : "내릴 쪽" })),
+    h("div", { class: "whyaxis" }, h("span", { text: "◀ 내릴 쪽으로" }), h("span", { text: "오를 쪽으로 ▶" })),
+    ...rs.top.map((r, i) => reasonRow(`${i + 1}. ${r.label}`, r.value ? `지금 ${r.value} · 보통 ${r.typical}` : "이 종목이 과거에 보인 평균적인 움직임", r.delta, scale)));
+  if (rs.market != null) box.append(reasonRow("🌐 시장 분위기", "S&P·나스닥·국채·달러·공포지수(VIX)", rs.market, scale, "mkt"));
+  return box;
+}
+function whyMore() {
+  return more("근거는 어떻게 계산했나?", h("p", { text: "각 지표를 '보통 값'(지난 4년의 가운데 값)으로 바꿔서 AI에게 다시 물어봤을 때 오를 확률이 얼마나 달라지는지 잰 거예요. +면 그 지표 때문에 오를 쪽으로, −면 내릴 쪽으로 기울었다는 뜻이에요." }),
+    h("p", { text: "시장 분위기는 모든 종목에 똑같이 적용돼서 따로 한 줄로 묶었어요. 비슷한 지표(예: 1달 주가 변화와 1달 평균 대비)는 근거를 나눠 가져서, 정확한 증명이 아니라 참고용 설명이에요." }));
+}
+
 function homeView() {
   const P = DATA.picks, cur = P.current;
   const out = [h("div", { class: "card hero" },
@@ -332,11 +363,16 @@ function homeView() {
   const next = Number(cur.holdMonth.slice(5, 7)) % 12 + 1;
 
   const list = card(`${monthKo(cur.holdMonth)}에 AI가 고른 5종목은?`);
-  top.forEach((r) => list.append(h("div", { class: "pick" },
-    h("div", { class: "rank", text: r.rank }),
-    h("div", {}, h("span", { class: "pname", text: r.name }), h("span", { class: "ptick", text: r.ticker })),
-    h("div", { class: "pprob", text: prob(r.prob) }))));
-  list.append(line(`${next}월 초에 나스닥과 비교해 채점해요`), more(
+  const why = cur.reasons || {};
+  list.append(line("종목을 누르면 AI가 고른 근거 Top 5가 보여요"));
+  top.forEach((r) => list.append(h("details", { class: "pickd" },
+    h("summary", { class: "pick" },
+      h("div", { class: "rank", text: r.rank }),
+      h("div", {}, h("span", { class: "pname", text: r.name }), h("span", { class: "ptick", text: r.ticker })),
+      h("div", { class: "pprob", text: prob(r.prob) })),
+    h("div", { class: "pickwhy" }, reasonsBlock(why[r.ticker])))));
+  if (top.some((r) => why[r.ticker])) list.append(whyMore());
+  list.append(line(`${next}월 초에 나스닥과 비교해 채점해요`), more("기록 날짜 · 20개 전체 순위",
     h("p", { text: `${dayKo(cur.recordedAt.slice(0, 10))}에 미리 기록했고, ${dayKo(entry)} 종가에 샀다고 보고 채점해요. % 숫자는 AI가 본 '1달 뒤 오를 확률'이에요.` }),
     thisLive && thisLive.Open ? h("p", {}, "지금까지: AI ", h("b", { class: signClass(thisLive.Top5), text: pct(thisLive.Top5) }), " · 나스닥 ", h("b", { class: signClass(thisLive.QQQ), text: pct(thisLive.QQQ) })) : null,
     h("div", { class: "tablewrap" }, h("table", {},
@@ -377,7 +413,7 @@ function recordView() {
   const ex = done.map((m) => m.Top5 - m.QQQ);
   out.push(card("AI가 나스닥보다 많이 벌었나?", vs(sum.Top5, sum.QQQ), ...growthChart(done), line(`${done.length}개월 동안 쌓인 수익률이에요`),
     more(
-      h("p", { class: "sub", text: "매달 나스닥보다 더 번 만큼 (파랑 = 이김, 빨강 = 짐)" }),
+      h("p", { class: "sub", text: "매달 나스닥보다 더 번 만큼 (빨강 = 이김, 파랑 = 짐)" }),
       divergingBars({ labels: done.map((m) => ymKo(m.HoldMonth)), values: ex, tipFor: (i) => [
         { name: "나스닥 대비", value: pct(ex[i]) }, { color: css("--s1"), name: "AI 5종목", value: pct(done[i].Top5) },
         { color: css("--s2"), name: "나스닥", value: pct(done[i].QQQ) }, { name: "고른 종목", value: done[i].Picks }] }),
@@ -452,6 +488,14 @@ function stockView(ticker) {
     more(h("p", { text: "막대 길이는 '그 기간 뒤 지금보다 비쌀 확률'이에요. 60% 이상이면 오를 쪽, 40% 이하면 내릴 쪽이라고 적었어요. 성격이 다른 AI 3개에게 따로 묻고 평균을 냈어요." }),
       h("div", { class: "tablewrap" }, models))));
 
+  if (st.reasons && Object.keys(st.reasons).length) {
+    const hz = st.reasons[state.whyH] ? state.whyH : "1M";
+    out.push(card("AI는 왜 이렇게 봤나?",
+      h("div", { class: "chips", role: "group", "aria-label": "기간" }, HZ.filter((k) => st.reasons[k]).map((k) =>
+        h("button", { "aria-pressed": k === hz, onclick: () => { state.whyH = k; render(); }, text: HZ_KO[k] + " 뒤" }))),
+      reasonsBlock(st.reasons[hz]), whyMore()));
+  }
+
   const r = st.ranges["1M"];
   if (r) {
     const lo = r["90"].low, hi = r["90"].high, span = hi - lo;
@@ -501,7 +545,7 @@ function checksView() {
     { name: "무조건 '오른다'", color: css("--neutral"), values: ens.map((d) => d.AlwaysUpPct) }];
   out.push(card("오를지 내릴지, 얼마나 맞혔나?", legend(acc),
     groupedBars({ labels: ens.map((d) => HZ_KO[d.Horizon]), series: acc, fmt: (v) => pnum(v) }),
-    line("파랑이 회색보다 높아야 쓸모 있어요"),
+    line("AI(청록) 막대가 회색보다 높아야 쓸모 있어요"),
     more(h("p", { text: `${ens[0]?.Period || ""} · 20종목 · 기간별 약 7만 번 채점했어요. 길게 볼수록 맞는 건 시장이 대체로 올랐기 때문이에요.` }),
       h("div", { class: "tablewrap" }, h("table", {},
         h("thead", {}, h("tr", {}, ["기간", "AI", "적중률", "무조건 오른다", "건수"].map((t) => h("th", { text: t })))),

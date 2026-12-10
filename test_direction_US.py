@@ -54,6 +54,19 @@ class DirectionTests(unittest.TestCase):
         self.assertTrue(latest.ActualReturn.isna().all())
         self.assertEqual(latest.Date.nunique(), 1)
 
+    def test_reasons_explain_the_same_chance_as_published(self):
+        why = []
+        latest = dr.direction_latest(self.prices, TICKERS, horizons=ONE, reasons=why)
+        why = pd.concat(why, ignore_index=True)
+        ens = latest.loc[latest.Model == "Ensemble"].set_index("Ticker").ProbUp
+        for t, g in why.groupby("Ticker"):
+            self.assertEqual(list(g.Rank), [0, 1, 2, 3, 4, 5])             # market row + top 5
+            self.assertEqual(g.Feature.iloc[0], "market")
+            self.assertFalse(g.Feature.iloc[1:].str.startswith(("ctx_", "stock_")).any())
+            np.testing.assert_allclose(g.ProbUp, ens[t])                   # same models, same chance
+            own = g.Delta.iloc[1:].abs().to_numpy()
+            self.assertTrue((np.diff(own) <= 1e-12).all())                 # biggest first
+
     def test_live_log_is_append_only_and_scored(self):
         import prob_US
         latest = self.bt.loc[self.bt.Date == self.day].copy()

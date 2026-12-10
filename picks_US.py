@@ -199,6 +199,32 @@ def load_or_refresh_sim(prices, usable, cols, calendar, data_dir):
     return sim
 
 
+def decision_reasons(usable, cols, calendar, log, data_dir):
+    """Top-5 reasons behind the latest recorded ranking, rebuilt as of its decision day.
+
+    The models are refit exactly as on the decision day (same data cut-off, fixed seeds), so
+    the chances match the record. Computed once per month and kept in picks_reasons.csv.
+    """
+    path = data_dir / "picks_reasons.csv"
+    month = str(log.HoldMonth.max())
+    if path.exists():
+        old = pd.read_csv(path)
+        if len(old) and str(old.HoldMonth.iloc[0]) == month:
+            return old
+    day = pd.Timestamp(log.loc[log.HoldMonth.astype(str) == month, "DecisionDate"].iloc[0])
+    i = calendar.get_loc(day)
+    train = usable.loc[(usable.Date >= calendar[max(0, i - dr.TRAIN_SESSIONS)])
+        & (usable.TargetDate <= day) & usable.ActualReturn.notna()]
+    test = usable.loc[usable.Date == day]
+    if test.empty or train.Up.nunique() < 2:
+        return pd.DataFrame()
+    why = dr.explain(dr.fit_models(train, cols), train, test, cols)
+    why.insert(0, "DecisionDate", day.strftime("%Y-%m-%d"))
+    why.insert(0, "HoldMonth", month)
+    why.to_csv(path, index=False, encoding="utf-8-sig")
+    return why
+
+
 def run_picks(data_dir, start="2006-01-01", live=True, recorded_at=None, prices=None, offline=False):
     import prob_US  # shared append-only helper
     prices = prices or load_universe_prices(start, offline=offline)
@@ -212,6 +238,8 @@ def run_picks(data_dir, start="2006-01-01", live=True, recorded_at=None, prices=
     if live and len(today) and should_decide(day, log):
         log = prob_US.append_only(log_path, decision_rows(today, day, recorded_at), PICK_KEY)
     live_months = score_months(log, closes, calendar) if len(log) else pd.DataFrame()
+    if len(log):
+        decision_reasons(usable, cols, calendar, log, data_dir)
     sim = load_or_refresh_sim(prices, usable, cols, calendar, data_dir)
     sim_months = score_months(sim, closes, calendar, simulated=True)
     out = {"today": today, "day": day, "log": log, "live": live_months, "live_sum": summary(live_months),

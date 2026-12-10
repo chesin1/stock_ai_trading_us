@@ -68,12 +68,57 @@ def known_training(usable, calendar, day):
     return usable.loc[(usable.Date >= start) & (usable.Date < day) & (usable.TargetDate < day) & usable.ActualReturn.notna()]
 
 
-def predict_block(train, test, cols):
-    out = {}
-    for name in MODEL_NAMES:
-        out[name] = make_model(name).fit(train[cols], train.Up.astype(int)).predict_proba(test[cols])[:, 1]
+def fit_models(train, cols):
+    return {name: make_model(name).fit(train[cols], train.Up.astype(int)) for name in MODEL_NAMES}
+
+
+def predict_block(train, test, cols, models=None):
+    models = models or fit_models(train, cols)
+    out = {name: m.predict_proba(test[cols])[:, 1] for name, m in models.items()}
     out["Ensemble"] = np.mean([out[n] for n in MODEL_NAMES], axis=0)
     return out
+
+
+REASON_TOP = 5
+
+
+def explain(models, train, test, cols, top=REASON_TOP):
+    """Why the ensemble said what it said, per stock.
+
+    For one signal at a time, the value is swapped for a typical one (the training median;
+    for the stock's own identity, "no particular stock") and the ensemble is asked again.
+    Delta = chance with the real value - chance with the typical value, so +0.04 means the
+    signal pushed the chance up by 4 percentage points.
+    Market signals (S&P 500, Nasdaq, bonds, dollar, VIX) are the same for every stock, so they
+    are swapped together and kept as one "market" row (Rank 0); the top-5 come from the
+    stock's own signals. Signals that move together share the credit: a guide, not a proof.
+    """
+    X = test[cols].reset_index(drop=True)
+    base = np.mean([m.predict_proba(X)[:, 1] for m in models.values()], axis=0)
+    med = train[cols].median()
+    groups = {c: [c] for c in cols if not c.startswith(("stock_", "ctx_"))}
+    stock_cols = [c for c in cols if c.startswith("stock_")]
+    market_cols = [c for c in cols if c.startswith("ctx_")]
+    if stock_cols:
+        groups["stock"] = stock_cols
+    if market_cols:
+        groups["market"] = market_cols
+    rows = []
+    for g, members in groups.items():
+        Z = X.copy()
+        for c in members:
+            Z[c] = 0.0 if g == "stock" else med[c]
+        delta = base - np.mean([m.predict_proba(Z)[:, 1] for m in models.values()], axis=0)
+        single = g in X.columns
+        for i, t in enumerate(test.Ticker.to_numpy()):
+            rows.append({"Ticker": t, "Feature": g, "Value": X.at[i, g] if single else np.nan,
+                         "Typical": med[g] if single else np.nan, "Delta": delta[i], "ProbUp": base[i]})
+    r = pd.DataFrame(rows)
+    own = r.loc[r.Feature != "market"].assign(Abs=lambda f: f.Delta.abs()).sort_values(["Ticker", "Abs"], ascending=[True, False])
+    own["Rank"] = own.groupby("Ticker").cumcount() + 1
+    market = r.loc[r.Feature == "market"].assign(Rank=0)
+    out = pd.concat([market, own.loc[own.Rank <= top].drop(columns="Abs")])
+    return out.sort_values(["Ticker", "Rank"]).reset_index(drop=True)
 
 
 def long_format(test, probs, horizon):
@@ -103,7 +148,8 @@ def direction_backtest(prices, tickers, start=BACKTEST_START, retrain=RETRAIN_EV
     return r
 
 
-def direction_latest(prices, tickers, horizons=DIR_HORIZONS):
+def direction_latest(prices, tickers, horizons=DIR_HORIZONS, reasons=None):
+    """Today's chances. Pass a list as `reasons` to also collect the top-5 reasons per stock and horizon."""
     rows = []
     for name, h in horizons.items():
         usable, calendar, cols = horizon_panel(prices, tickers, h)
@@ -113,7 +159,13 @@ def direction_latest(prices, tickers, horizons=DIR_HORIZONS):
         test = usable.loc[usable.Date == day]
         if test.empty or train.Up.nunique() < 2:
             continue
-        rows.append(long_format(test, predict_block(train, test, cols), name))
+        models = fit_models(train, cols)
+        rows.append(long_format(test, predict_block(train, test, cols, models), name))
+        if reasons is not None:
+            why = explain(models, train, test, cols)
+            why.insert(0, "Horizon", name)
+            why.insert(0, "Date", day.strftime("%Y-%m-%d"))
+            reasons.append(why)
     r = pd.concat(rows, ignore_index=True)
     r["Call"] = np.where(r.ProbUp >= .5, "Up", "Down")
     return r
@@ -206,8 +258,11 @@ def run_direction(prices, tickers, data_dir, live=True, recorded_at=None, force_
     import prob_US  # append-only helper shared with the probability log
     summary = load_or_refresh_summary(prices, tickers, data_dir, force_backtest)
     card, cal, years = summary["card"], summary["cal"], summary["years"]
-    latest = direction_latest(prices, tickers)
+    why = []
+    latest = direction_latest(prices, tickers, reasons=why)
     latest.to_csv(data_dir / "direction_latest.csv", index=False, encoding="utf-8-sig")
+    if why:
+        pd.concat(why, ignore_index=True).to_csv(data_dir / "direction_reasons.csv", index=False, encoding="utf-8-sig")
     scored = pd.DataFrame(columns=DIR_KEY + ["ProbUp", "Call", "Rose", "Correct"])
     if live:
         log = prob_US.append_only(data_dir / "direction_live_log.csv", live_log_rows(latest, recorded_at), DIR_KEY)

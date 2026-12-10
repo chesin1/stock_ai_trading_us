@@ -21,6 +21,16 @@ NAMES = {
     "ORCL": "오라클", "UNH": "유나이티드헬스", "PG": "P&G", "HD": "홈디포",
 }
 HORIZONS = ["1M", "3M", "6M", "9M", "12M"]
+# signal -> (plain Korean name, how to show its value)
+REASON_KO = {
+    "ret1": ("어제 하루 주가 변화", "ret"), "ret5": ("최근 1주 주가 변화", "ret"),
+    "ret21": ("최근 1달 주가 변화", "ret"), "ret63": ("최근 3달 주가 변화", "ret"),
+    "gap": ("아침 시작가 (전날 대비)", "ret"), "range": ("하루 가격 폭", "plain"),
+    "ma5": ("1주 평균 가격 대비", "ret"), "ma21": ("1달 평균 가격 대비", "ret"), "ma63": ("3달 평균 가격 대비", "ret"),
+    "vol21": ("최근 1달 출렁임", "vol"), "vol63": ("최근 3달 출렁임", "vol"),
+    "rsi": ("과열·침체 지수 (RSI)", "rsi"), "macd": ("추세 신호 (MACD)", "ret"),
+    "volume_ratio": ("거래량", "volume"), "stock": ("이 종목의 과거 성향", None),
+}
 REPO = "https://github.com/chesin1/stock_ai_trading_us"
 
 
@@ -51,6 +61,35 @@ def _months(frame):
     return out.to_dict("records")
 
 
+def _show(v, kind):
+    if v is None or not math.isfinite(v):
+        return None
+    if kind == "ret":
+        return f"{v * 100:+.1f}%"
+    if kind == "vol":
+        return f"연 {v * math.sqrt(252) * 100:.0f}%"
+    if kind == "rsi":
+        return f"{(v + 0.5) * 100:.0f}점"
+    if kind == "volume":
+        return f"평소의 {math.exp(v):.1f}배"
+    return f"{v * 100:.1f}%"
+
+
+def _reasons(frame):
+    """{ticker: {"market": delta, "top": [...]}} from a reasons CSV (direction_US.explain)."""
+    out = {}
+    for t, g in frame.groupby("Ticker"):
+        m = g.loc[g.Feature == "market", "Delta"]
+        top = []
+        for r in g.loc[g.Rank > 0].sort_values("Rank").itertuples():
+            label, kind = REASON_KO.get(r.Feature, (r.Feature, "plain"))
+            value, typical = (float(r.Value), float(r.Typical)) if kind else (None, None)
+            top.append({"key": r.Feature, "label": label, "value": _show(value, kind), "typical": _show(typical, kind),
+                        "side": None if not kind else ("높음" if value > typical else "낮음"), "delta": float(r.Delta)})
+        out[t] = {"market": float(m.iloc[0]) if len(m) else None, "prob": float(g.ProbUp.iloc[0]), "top": top}
+    return out
+
+
 def picks_part(data):
     import picks_US as pk
     log = _read(data, "picks_live_log.csv")
@@ -63,6 +102,9 @@ def picks_part(data):
                    "recordedAt": last.RecordedAtUTC.iloc[0], "version": last.Version.iloc[0],
                    "ranking": [{"ticker": r.Ticker, "name": NAMES.get(r.Ticker, r.Ticker), "prob": r.ProbUp,
                                 "rank": int(r.Rank), "group": r.Group} for r in last.itertuples()]}
+        why = _read(data, "picks_reasons.csv")
+        if len(why) and str(why.HoldMonth.iloc[0]) == str(current["holdMonth"]):
+            current["reasons"] = _reasons(why)
     return {"universe": pk.PICK_UNIVERSE, "universeDate": pk.UNIVERSE_DATE, "version": pk.PICKS_VERSION,
             "current": current, "live": {"summary": live_sum, "verdict": pk.verdict(live_sum),
                                          "months": _months(_read(data, "picks_live_months.csv"))},
@@ -74,6 +116,8 @@ def stocks_part(data):
     d = _read(data, "direction_latest.csv")
     r = _read(data, "range_latest.csv")
     p = _read(data, "prob_latest.csv")
+    why = _read(data, "direction_reasons.csv")
+    why_by_h = {h: _reasons(g) for h, g in why.groupby("Horizon")} if len(why) else {}
     tickers = list(dict.fromkeys(d.Ticker)) if len(d) else []
     stocks = []
     for t in tickers:
@@ -87,7 +131,8 @@ def stocks_part(data):
         pt = p.loc[p.Ticker == t] if len(p) else p
         events = {row.Horizon: {e: getattr(row, e) for e in ["Up", "Gain10", "Gain20", "Loss10", "Loss20"]} for row in pt.itertuples()}
         stocks.append({"ticker": t, "name": NAMES.get(t, t), "close": float(dt.Close.iloc[0]), "date": dt.Date.iloc[0],
-                       "up": up, "ranges": ranges, "events": events})
+                       "up": up, "ranges": ranges, "events": events,
+                       "reasons": {h: why_by_h[h][t] for h in HORIZONS if t in why_by_h.get(h, {})}})
     return stocks
 
 

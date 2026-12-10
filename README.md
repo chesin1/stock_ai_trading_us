@@ -68,6 +68,7 @@ python -m unittest test_daily_US.py test_range_US.py test_prob_US.py test_direct
 | `picks_US.py` | AI 월간 5종목: 미리 기록, 채점, 판정 |
 | `app/` | 앱 화면 (이번 달 AI 5종목 · 성적 · 종목 · 검증). 매일 만들어지는 `data/app.json`을 읽습니다 |
 | `app_export.py` | 앱이 읽을 `data/app.json`을 만듭니다 |
+| `data/direction_reasons.csv`, `data/picks_reasons.csv` | 종목마다 AI가 그렇게 본 근거 Top 5. 지표 하나를 '보통 값'으로 바꿨을 때 오를 확률이 몇 %p 달라지는지로 잽니다. 시장 지표(S&P·나스닥·국채·달러·VIX)는 모든 종목에 같아서 '시장 분위기' 한 줄로 따로 묶습니다 |
 | `test_*.py` | 미래 정보가 새지 않는지, 기록이 고쳐지지 않는지, 채점이 맞는지 확인하는 테스트 |
 | `research/` | 위 결론을 낸 실험 코드 전체와 결과 정리 |
 | `data/` | 매일 갱신되는 결과와 **실시간 기록**(`*_live_log.csv`) |
