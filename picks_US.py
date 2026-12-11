@@ -1,8 +1,11 @@
 """Monthly AI picks, published before trading and scored afterwards against the Nasdaq-100.
 
-Frozen rules (picks-v1):
+Frozen rules (picks-v2, from the January 2027 decision):
   Universe  the 20 largest US companies by market cap on 2024-12-31 (fixed before the test period).
-  Ranking   the 3-model ensemble from direction_US: chance of being higher in 1 month.
+  Ranking   the 3-model ensemble from direction_US (Gradient Boosting + Random Forest + Dense-LSTM):
+            chance of being higher in 1 month.
+  picks-v1 (December 2026) ranked with Logistic + Gradient Boosting + Random Forest. Its record stays
+  in the log untouched; the live score counts only the current version.
   Portfolio the 5 highest, equal money, held until the next monthly decision.
   Decision  on the last trading day of each month (or the first run of a month if that was missed).
   Entry     the first close AFTER the day the decision was committed, so the record always comes first.
@@ -25,7 +28,7 @@ import pandas as pd
 import daily_US as base
 import direction_US as dr
 
-PICKS_VERSION = "picks-v1"
+PICKS_VERSION = "picks-v2"
 PICK_UNIVERSE = ["AAPL", "NVDA", "MSFT", "GOOGL", "AMZN", "META", "TSLA", "AVGO", "BRK-B", "LLY",
                  "WMT", "JPM", "V", "MA", "XOM", "ORCL", "UNH", "COST", "PG", "HD"]
 UNIVERSE_DATE = "2024-12-31"
@@ -207,6 +210,8 @@ def decision_reasons(usable, cols, calendar, log, data_dir):
     """
     path = data_dir / "picks_reasons.csv"
     month = str(log.HoldMonth.max())
+    if "Version" in log and set(log.loc[log.HoldMonth.astype(str) == month, "Version"]) != {PICKS_VERSION}:
+        return pd.DataFrame()  # recorded by older models: today's models cannot explain that ranking
     if path.exists():
         old = pd.read_csv(path)
         if len(old) and str(old.HoldMonth.iloc[0]) == month:
@@ -237,7 +242,8 @@ def run_picks(data_dir, start="2006-01-01", live=True, recorded_at=None, prices=
     log = pd.read_csv(log_path) if log_path.exists() else pd.DataFrame()
     if live and len(today) and should_decide(day, log):
         log = prob_US.append_only(log_path, decision_rows(today, day, recorded_at), PICK_KEY)
-    live_months = score_months(log, closes, calendar) if len(log) else pd.DataFrame()
+    current = log.loc[log.Version == PICKS_VERSION] if len(log) and "Version" in log else log
+    live_months = score_months(current, closes, calendar) if len(current) else pd.DataFrame()
     if len(log):
         decision_reasons(usable, cols, calendar, log, data_dir)
     sim = load_or_refresh_sim(prices, usable, cols, calendar, data_dir)
@@ -314,12 +320,13 @@ def picks_section(p, table):
 <p>같은 규칙을 2025년 1월부터 매달 그 시점 정보만으로 다시 계산한 결과입니다. 미리 공개한 기록이 아니므로 <b>참고용</b>입니다.
 종목 명단은 2024년 말 기준이라 결과를 보고 고른 명단은 아닙니다.</p>
 <div class="note" style="border-left:4px solid #c0392b;padding:.6em 1em;background:#fdf2f0;margin:1em 0"><p><b>판정:</b> {verdict(ss)} {sim_note}
-같은 규칙을 다른 20종목·2012~2024년에 적용했을 때는 이긴 해와 진 해가 반반이었습니다. 그래서 실력이라고 말하려면 위의 실시간 기록이 쌓여야 합니다.</p></div>
+이전 모델(v1)로 같은 규칙을 다른 20종목·2012~2024년에 적용했을 때는 이긴 해와 진 해가 반반이었습니다. 그래서 실력이라고 말하려면 위의 실시간 기록이 쌓여야 합니다.</p></div>
 {_cards(ss)}
 <details><summary>월별 시뮬레이션 기록</summary>{_months_table(p["sim"], table)}</details>
 <h3>규칙 ({PICKS_VERSION})</h3><ol>
 <li>대상: 2024-12-31 시가총액 상위 20개 미국 기업 ({", ".join(PICK_UNIVERSE)}).</li>
-<li>순위: 위 'AI 오름·내림 예측'의 3개 모델 평균으로 계산한 1달 뒤 오를 확률.</li>
+<li>순위: 위 'AI 오름·내림 예측'의 3개 모델(그래디언트 부스팅·랜덤 포레스트·Dense-LSTM) 평균으로 계산한 1달 뒤 오를 확률.</li>
+<li>버전: picks-v1(2026년 12월, 로지스틱 포함 모델)의 기록은 파일에 그대로 두고, 성적은 {PICKS_VERSION}부터 새로 셉니다.</li>
 <li>매수: 상위 5개를 같은 금액씩, 기록한 다음 거래일 종가에 삽니다.</li>
 <li>매도: 다음 달 결정 후 다음 거래일 종가에 모두 정리하고 새 5개로 바꿉니다 (계속 뽑힌 종목은 유지와 같음).</li>
 <li>채점: 배당 제외 종가 기준, 수수료 미포함. 순위 정확도(IC)는 AI 순서와 실제 수익 순서가 얼마나 같은지(-1~+1)입니다.</li>

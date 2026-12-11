@@ -1,12 +1,13 @@
-"""AI up/down forecasts for 1, 3, 6, 9 and 12 months with three models, checked honestly.
+"""AI up/down forecasts for 1, 3, 6, 9 and 12 months with three models (2 ML + 1 deep learning), checked honestly.
 
 Process (also shown on the page):
   1. Features known at each day's close: the stock's returns, trend, volatility, RSI,
      MACD and volume, plus market context (S&P 500, Nasdaq, bonds, dollar, VIX).
   2. Three models learn "was the price higher N months later?" from the last four years:
-       Logistic      - simple and stable
-       GradientBoost - picks up non-linear patterns
-       RandomForest  - averages many decision trees
+       GradientBoost - machine learning: trees that correct each other's mistakes
+       RandomForest  - machine learning: averages many independent decision trees
+       DenseLSTM     - deep learning, the original project's model: an LSTM reads the stock's
+                       last 10 sessions in order, Dense layers turn that into a chance
      Ensemble is the average of the three probabilities. A call is "up" at 50% or more.
   3. Walk-forward test from 2012: the models are retrained every three months and only
      learn from outcomes already known on the day they predict. Nothing from the future.
@@ -24,28 +25,25 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
 
 import daily_US as base
 
 DIR_HORIZONS = {"1M": 21, "3M": 63, "6M": 126, "9M": 189, "12M": 252}
 DIR_HORIZON_KO = {"1M": "1달", "3M": "3달", "6M": "6달", "9M": "9달", "12M": "1년"}
-MODEL_NAMES = ["Logistic", "GradientBoost", "RandomForest"]
-MODEL_KO = {"Logistic": "로지스틱", "GradientBoost": "그래디언트 부스팅", "RandomForest": "랜덤 포레스트", "Ensemble": "3개 평균"}
-DIR_VERSION = "direction-v1"
+ML_NAMES = ["GradientBoost", "RandomForest"]
+MODEL_NAMES = ML_NAMES + ["DenseLSTM"]
+MODEL_KO = {"GradientBoost": "그래디언트 부스팅", "RandomForest": "랜덤 포레스트", "DenseLSTM": "Dense-LSTM(딥러닝)", "Ensemble": "3개 평균"}
+DIR_VERSION = "direction-v2"  # v1 (until 2026-12-10): Logistic + GradientBoost + RandomForest
 DIR_KEY = ["ForecastDate", "Ticker", "Horizon", "Model"]
 TRAIN_SESSIONS = 1008
 RETRAIN_EVERY = 63
 BACKTEST_START = "2012-01-01"
 REFRESH_DAYS = 28
 PROB_BANDS = [0, .4, .5, .6, .7, .8, .9, 1]
+SEQ_LEN = 10  # sessions the LSTM reads, as in the original Dense-LSTM
 
 
 def make_model(name):
-    if name == "Logistic":
-        return make_pipeline(StandardScaler(), LogisticRegression(C=0.05, max_iter=3000))
     if name == "GradientBoost":
         return HistGradientBoostingClassifier(max_iter=150, max_leaf_nodes=7, min_samples_leaf=50,
             l2_regularization=10, learning_rate=0.05, random_state=42)
@@ -53,12 +51,97 @@ def make_model(name):
         n_jobs=-1, random_state=42)
 
 
+def seq_features(cols):
+    """Signals that change day by day (the stock-identity columns are left to the tree models)."""
+    return [c for c in cols if not c.startswith("stock_")]
+
+
+def lag_name(col, k):
+    return f"{col}@{k}"  # the signal k sessions earlier
+
+
+def add_sequences(usable, cols):
+    """Give every row the same stock's previous SEQ_LEN-1 rows of signals, for the LSTM.
+
+    Only rows on or before the row's own date are used, so nothing comes from the future.
+    Today's values stay in the original columns (k = 0); a stock's first rows repeat its earliest values.
+    """
+    sc = seq_features(cols)
+    usable = usable.sort_values(["Ticker", "Date"])
+    g = usable.groupby("Ticker", sort=False)[sc]
+    first = g.transform("first")
+    blocks = [g.shift(k).fillna(first).astype(np.float32).set_axis([lag_name(c, k) for c in sc], axis=1)
+              for k in range(1, SEQ_LEN)]
+    return pd.concat([usable, *blocks], axis=1)
+
+
+def seq_tensor(frame, cols):
+    """(rows, SEQ_LEN, signals), oldest session first."""
+    sc = seq_features(cols)
+    steps = [[c if k == 0 else lag_name(c, k) for c in sc] for k in reversed(range(SEQ_LEN))]
+    return np.stack([frame[s].to_numpy(np.float32) for s in steps], axis=1)
+
+
+class OnColumns:
+    """A scikit-learn model that reads only today's columns, so every model takes the same frame."""
+    def __init__(self, model, cols):
+        self.model, self.cols = model, cols
+
+    def fit(self, frame, y):
+        self.model.fit(frame[self.cols], y)
+        return self
+
+    def predict_proba(self, frame):
+        return self.model.predict_proba(frame[self.cols])
+
+
+class DenseLSTM:
+    """The original project's deep-learning model, turned into an up/down classifier.
+
+    LSTM(64) -> BatchNormalization -> Dense(32, relu) -> Dropout(0.5) -> Dense(1, sigmoid).
+    Inputs are standardised with the training rows only. The last tenth of the training dates
+    (all with known outcomes) decide when to stop training. Fixed seeds and deterministic ops
+    make a refit on the same data give the same chances.
+    """
+    EPOCHS, BATCH, PATIENCE = 20, 256, 3
+
+    def __init__(self, cols):
+        self.cols = cols
+
+    def _x(self, frame):
+        return np.clip((seq_tensor(frame, self.cols) - self.mu) / self.sd, -6, 6)
+
+    def fit(self, frame, y):
+        import tensorflow as tf
+        tf.keras.utils.set_random_seed(42)
+        tf.config.experimental.enable_op_determinism()
+        raw = seq_tensor(frame, self.cols)
+        flat = raw.reshape(-1, raw.shape[2])
+        self.mu, self.sd = flat.mean(0), flat.std(0) + 1e-6
+        X, y = self._x(frame), np.asarray(y, dtype=np.float32)
+        dates = np.sort(frame.Date.unique())
+        late = frame.Date.to_numpy() >= dates[int(len(dates) * .9)]
+        m = tf.keras.Sequential([tf.keras.layers.Input(shape=X.shape[1:]),
+            tf.keras.layers.LSTM(64, activation="tanh"), tf.keras.layers.BatchNormalization(),
+            tf.keras.layers.Dense(32, activation="relu"), tf.keras.layers.Dropout(0.5),
+            tf.keras.layers.Dense(1, activation="sigmoid")])
+        m.compile(optimizer=tf.keras.optimizers.Adam(learning_rate=1e-3, clipvalue=1.0), loss="binary_crossentropy")
+        m.fit(X[~late], y[~late], validation_data=(X[late], y[late]), epochs=self.EPOCHS, batch_size=self.BATCH,
+              verbose=0, callbacks=[tf.keras.callbacks.EarlyStopping(patience=self.PATIENCE, restore_best_weights=True)])
+        self.model = m
+        return self
+
+    def predict_proba(self, frame):
+        p = self.model.predict(self._x(frame), batch_size=4096, verbose=0).ravel().astype(float)
+        return np.column_stack([1 - p, p])
+
+
 def horizon_panel(prices, tickers, h):
     cfg = base.Config(tickers=tuple(tickers), horizon=h)
     panel, calendar, _, full_cols = base.build_panel(prices, cfg)
     usable = panel.loc[np.isfinite(panel[full_cols]).all(axis=1)].copy()
     usable["Up"] = (usable.ActualReturn > 0).astype(float)
-    return usable, calendar, full_cols
+    return add_sequences(usable, full_cols), calendar, full_cols
 
 
 def known_training(usable, calendar, day):
@@ -69,12 +152,15 @@ def known_training(usable, calendar, day):
 
 
 def fit_models(train, cols):
-    return {name: make_model(name).fit(train[cols], train.Up.astype(int)) for name in MODEL_NAMES}
+    y = train.Up.astype(int).to_numpy()
+    models = {name: OnColumns(make_model(name), cols).fit(train, y) for name in ML_NAMES}
+    models["DenseLSTM"] = DenseLSTM(cols).fit(train, y)
+    return models
 
 
 def predict_block(train, test, cols, models=None):
     models = models or fit_models(train, cols)
-    out = {name: m.predict_proba(test[cols])[:, 1] for name, m in models.items()}
+    out = {name: m.predict_proba(test)[:, 1] for name, m in models.items()}
     out["Ensemble"] = np.mean([out[n] for n in MODEL_NAMES], axis=0)
     return out
 
@@ -92,8 +178,9 @@ def explain(models, train, test, cols, top=REASON_TOP):
     Market signals (S&P 500, Nasdaq, bonds, dollar, VIX) are the same for every stock, so they
     are swapped together and kept as one "market" row (Rank 0); the top-5 come from the
     stock's own signals. Signals that move together share the credit: a guide, not a proof.
+    For the LSTM only today's value is swapped; the earlier sessions it reads stay as they were.
     """
-    X = test[cols].reset_index(drop=True)
+    X = test.reset_index(drop=True)
     base = np.mean([m.predict_proba(X)[:, 1] for m in models.values()], axis=0)
     med = train[cols].median()
     groups = {c: [c] for c in cols if not c.startswith(("stock_", "ctx_"))}
@@ -322,6 +409,8 @@ def direction_section(d, table):
     y = years.loc[years.Horizon.isin(["1M", "12M"])].copy()
     y["Horizon"] = y.Horizon.map(DIR_HORIZON_KO)
     y = y.rename(columns={"Horizon": "기간", "Year": "예측한 해", "AccuracyPct": "AI 적중률(%)", "AlwaysUpPct": "무조건 오른다(%)"})
+    if len(live) and "ModelVersion" in live:
+        live = live.loc[live.ModelVersion == DIR_VERSION]  # earlier versions stay in the file, scored apart
     matured = live.loc[pd.to_numeric(live.Correct, errors="coerce").notna()] if len(live) else live
     if len(matured):
         m = matured.assign(Correct=pd.to_numeric(matured.Correct)).groupby(["Horizon", "Model"]).agg(
@@ -332,7 +421,7 @@ def direction_section(d, table):
         live_html = "<p>아직 기간이 끝난 실시간 예측이 없습니다. 1달 예측은 약 한 달 뒤부터 채점됩니다.</p>"
     start = live.ForecastDate.min() if len(live) else "—"
     return f'''<section><h2>AI 오름·내림 예측</h2>
-<p>AI 모델 3개가 종목마다 1·3·6·9·12개월 뒤 가격이 지금보다 <b>오를지 내릴지</b> 예측합니다. 숫자는 AI가 본 <b>오를 확률</b>이고, 50% 이상이면 '오름'입니다.</p>
+<p>AI 모델 3개(머신러닝 2개: 그래디언트 부스팅·랜덤 포레스트, 딥러닝 1개: Dense-LSTM)가 종목마다 1·3·6·9·12개월 뒤 가격이 지금보다 <b>오를지 내릴지</b> 예측합니다. 숫자는 AI가 본 <b>오를 확률</b>이고, 50% 이상이면 '오름'입니다.</p>
 {honest_verdict(card, cal)}
 <div class="scroll">{table(today)}</div>
 <details><summary>모델별 오를 확률 보기 (%)</summary><div class="scroll">{table(detail)}</div></details>

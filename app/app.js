@@ -6,7 +6,7 @@ const DATA_URL = "../data/app.json";
 const SVG = "http://www.w3.org/2000/svg";
 const HZ = ["1M", "3M", "6M", "9M", "12M"];
 const HZ_KO = { "1W": "1주", "1M": "1달", "3M": "3달", "6M": "6달", "9M": "9달", "12M": "1년" };
-const MODEL_KO = { Ensemble: "3개 평균", Logistic: "로지스틱", GradientBoost: "그래디언트 부스팅", RandomForest: "랜덤 포레스트" };
+const MODEL_KO = { Ensemble: "3개 평균", GradientBoost: "그래디언트 부스팅", RandomForest: "랜덤 포레스트", DenseLSTM: "Dense-LSTM(딥러닝)" };
 let DATA = null;
 const state = { record: "live", calH: "1M", eventH: "1M", whyH: "1M", query: "" };
 
@@ -480,12 +480,12 @@ function stockView(ticker) {
       h("b", { class: l.cls, text: l.word }));
   });
   const models = h("table", {}, h("thead", {}, h("tr", {}, h("th", { text: "AI" }), ...HZ.map((k) => h("th", { text: HZ_KO[k] })))),
-    h("tbody", {}, ["Logistic", "GradientBoost", "RandomForest", "Ensemble"].map((m) =>
+    h("tbody", {}, ["GradientBoost", "RandomForest", "DenseLSTM", "Ensemble"].map((m) =>
       h("tr", {}, h("td", { text: MODEL_KO[m] }), ...HZ.map((k) => h("td", { text: prob(st.up[k]?.[m]) }))))));
   out.push(card("오를까, 내릴까?",
     h("div", { class: "hscale" }, h("span", { text: "내릴 쪽" }), h("span", { text: "반반" }), h("span", { text: "오를 쪽" })),
     ...rows, line("막대가 길수록 오를 쪽으로 봐요"),
-    more(h("p", { text: "막대 길이는 '그 기간 뒤 지금보다 비쌀 확률'이에요. 60% 이상이면 오를 쪽, 40% 이하면 내릴 쪽이라고 적었어요. 성격이 다른 AI 3개에게 따로 묻고 평균을 냈어요." }),
+    more(h("p", { text: "막대 길이는 '그 기간 뒤 지금보다 비쌀 확률'이에요. 60% 이상이면 오를 쪽, 40% 이하면 내릴 쪽이라고 적었어요. 성격이 다른 AI 3개(머신러닝 2개 + 딥러닝 1개)에게 따로 묻고 평균을 냈어요." }),
       h("div", { class: "tablewrap" }, models))));
 
   if (st.reasons && Object.keys(st.reasons).length) {
