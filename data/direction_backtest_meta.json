@@ -1,5 +1,5 @@
 {
-  "version": "direction-v1",
+  "version": "direction-v2",
   "tickers": [
     "AAPL",
     "MSFT",
@@ -22,7 +22,7 @@
     "CDNS",
     "COST"
   ],
-  "computed_at": "2026-12-04T06:17:19+00:00",
-  "through": "2026-11-03",
-  "rows": 1441800
+  "computed_at": "2026-12-11T11:42:50+00:00",
+  "through": "2026-11-10",
+  "rows": 1443800
 }
