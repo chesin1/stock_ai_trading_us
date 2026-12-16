@@ -1,4 +1,13 @@
 ﻿Ticker,Date,Issue,Action
+AAPL,2026-12-15,invalid_or_missing_OHLCV,quarantine
+MSFT,2026-12-15,invalid_or_missing_OHLCV,quarantine
+NVDA,2026-12-15,invalid_or_missing_OHLCV,quarantine
+AMZN,2026-12-15,invalid_or_missing_OHLCV,quarantine
+GOOGL,2026-12-15,invalid_or_missing_OHLCV,quarantine
+SPY,2026-12-15,invalid_or_missing_OHLCV,quarantine
+QQQ,2026-12-15,invalid_or_missing_OHLCV,quarantine
+TLT,2026-12-15,invalid_or_missing_OHLCV,quarantine
+UUP,2026-12-15,invalid_or_missing_OHLCV,quarantine
 ^VIX,2019-08-05,extreme_move_review_split_or_event,retain_and_flag
 ^VIX,2020-02-24,extreme_move_review_split_or_event,retain_and_flag
 ^VIX,2020-02-27,extreme_move_review_split_or_event,retain_and_flag
