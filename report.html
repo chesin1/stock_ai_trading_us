@@ -2,8 +2,8 @@
 <title>월간 주가 예측 진단</title><style>
 body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothic,sans-serif;line-height:1.65}main{max-width:1240px;margin:auto;padding:36px 24px}h1{font-size:34px;margin-bottom:4px}h2{margin-top:38px}.muted,small{color:#64748b}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0}.card,section,details{background:white;border:1px solid #dfe7f2;border-radius:14px;padding:20px;margin-bottom:14px}.card strong{display:block;font-size:36px;color:#2563eb}.card small{display:block}img{width:100%;border-radius:12px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}th,td{padding:10px 12px;text-align:right;border-bottom:1px solid #e2e8f0}th{background:#eff4fc}td:first-child,th:first-child{text-align:left}.warning{background:#fff2cf;padding:18px;border-radius:12px}summary{cursor:pointer;font-weight:600}code{background:#eef2f7;padding:2px 6px}@media(max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}main{padding:20px 12px}}</style>
 <main><p class="muted">미국 주식 · 미사용 미래 구간 검증 · 공통 모델 + 종목별 모델</p><h1>한 달 뒤, 얼마나 가까이 맞혔나?</h1>
-<p>데이터 품질 검사 후 공통 신호 기준일 <b>2026-12-21</b> · 예측 기간 <b>21거래일</b> · 성공 기준 <b>실제 가격 ∈ 예측 가격 × [0.95, 1.05]</b></p>
-<div class="cards"><div class="card"><span>Hybrid</span><strong>40.6%</strong><small>±5% 이내 · 1,155건<br>비중첩 30.9% / 11개 평가일</small></div><div class="card"><span>Shared</span><strong>39.9%</strong><small>±5% 이내 · 1,155건<br>비중첩 32.7% / 11개 평가일</small></div><div class="card"><span>PriceOnly</span><strong>44.4%</strong><small>±5% 이내 · 1,155건<br>비중첩 36.4% / 11개 평가일</small></div><div class="card"><span>NoChange</span><strong>44.4%</strong><small>±5% 이내 · 1,155건<br>비중첩 36.4% / 11개 평가일</small></div></div><img src="charts/dashboard.png" alt="모델 성적, 모의투자 성과, 최근 적중률, 최신 예측">
+<p>데이터 품질 검사 후 공통 신호 기준일 <b>2026-12-22</b> · 예측 기간 <b>21거래일</b> · 성공 기준 <b>실제 가격 ∈ 예측 가격 × [0.95, 1.05]</b></p>
+<div class="cards"><div class="card"><span>Hybrid</span><strong>40.3%</strong><small>±5% 이내 · 1,155건<br>비중첩 30.9% / 11개 평가일</small></div><div class="card"><span>Shared</span><strong>40.5%</strong><small>±5% 이내 · 1,155건<br>비중첩 36.4% / 11개 평가일</small></div><div class="card"><span>PriceOnly</span><strong>44.2%</strong><small>±5% 이내 · 1,155건<br>비중첩 40.0% / 11개 평가일</small></div><div class="card"><span>NoChange</span><strong>44.3%</strong><small>±5% 이내 · 1,155건<br>비중첩 34.5% / 11개 평가일</small></div></div><img src="charts/dashboard.png" alt="모델 성적, 모의투자 성과, 최근 적중률, 최신 예측">
 <section><h2>데이터 오염과 누락 검사</h2><p>잘못된 OHLCV·충돌 중복은 격리하고, 급등락·거래량 급증은 자동 삭제하지 않고 검토 대상으로 남깁니다. 격리/검토 기록 26건. 구조 검사는 정상처럼 보이는 잘못된 가격까지 검출하지 못하므로 의심 구간은 별도 공급자·공시와 대조해야 합니다.</p><div class="scroll"><table class="dataframe">
   <thead>
     <tr style="text-align: right;">
@@ -362,55 +362,55 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
   <tbody>
     <tr>
       <td>AAPL</td>
-      <td>2026-12-22</td>
+      <td>2026-12-23</td>
       <td>invalid_or_missing_OHLCV</td>
       <td>quarantine</td>
     </tr>
     <tr>
       <td>MSFT</td>
-      <td>2026-12-22</td>
+      <td>2026-12-23</td>
       <td>invalid_or_missing_OHLCV</td>
       <td>quarantine</td>
     </tr>
     <tr>
       <td>NVDA</td>
-      <td>2026-12-22</td>
+      <td>2026-12-23</td>
       <td>invalid_or_missing_OHLCV</td>
       <td>quarantine</td>
     </tr>
     <tr>
       <td>AMZN</td>
-      <td>2026-12-22</td>
+      <td>2026-12-23</td>
       <td>invalid_or_missing_OHLCV</td>
       <td>quarantine</td>
     </tr>
     <tr>
       <td>GOOGL</td>
-      <td>2026-12-22</td>
+      <td>2026-12-23</td>
       <td>invalid_or_missing_OHLCV</td>
       <td>quarantine</td>
     </tr>
     <tr>
       <td>SPY</td>
-      <td>2026-12-22</td>
+      <td>2026-12-23</td>
       <td>invalid_or_missing_OHLCV</td>
       <td>quarantine</td>
     </tr>
     <tr>
       <td>QQQ</td>
-      <td>2026-12-22</td>
+      <td>2026-12-23</td>
       <td>invalid_or_missing_OHLCV</td>
       <td>quarantine</td>
     </tr>
     <tr>
       <td>TLT</td>
-      <td>2026-12-22</td>
+      <td>2026-12-23</td>
       <td>invalid_or_missing_OHLCV</td>
       <td>quarantine</td>
     </tr>
     <tr>
       <td>UUP</td>
-      <td>2026-12-22</td>
+      <td>2026-12-23</td>
       <td>invalid_or_missing_OHLCV</td>
       <td>quarantine</td>
     </tr>
@@ -535,52 +535,52 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
   <tbody>
     <tr>
       <td>NVDA</td>
-      <td>141.44</td>
-      <td>155.40</td>
-      <td>9.87</td>
-      <td>147.63</td>
-      <td>163.17</td>
-      <td>52.38</td>
-      <td>Pending</td>
-    </tr>
-    <tr>
-      <td>AMZN</td>
-      <td>269.62</td>
-      <td>286.48</td>
-      <td>6.26</td>
-      <td>272.16</td>
-      <td>300.81</td>
-      <td>64.29</td>
+      <td>134.93</td>
+      <td>148.57</td>
+      <td>10.11</td>
+      <td>141.14</td>
+      <td>156.00</td>
+      <td>51.19</td>
       <td>Pending</td>
     </tr>
     <tr>
       <td>MSFT</td>
-      <td>458.76</td>
-      <td>484.09</td>
-      <td>5.52</td>
-      <td>459.89</td>
-      <td>508.30</td>
-      <td>54.76</td>
+      <td>458.91</td>
+      <td>488.98</td>
+      <td>6.55</td>
+      <td>464.53</td>
+      <td>513.43</td>
+      <td>48.81</td>
+      <td>Pending</td>
+    </tr>
+    <tr>
+      <td>AMZN</td>
+      <td>272.83</td>
+      <td>290.62</td>
+      <td>6.52</td>
+      <td>276.09</td>
+      <td>305.15</td>
+      <td>70.24</td>
       <td>Pending</td>
     </tr>
     <tr>
       <td>AAPL</td>
-      <td>342.01</td>
-      <td>359.74</td>
-      <td>5.18</td>
-      <td>341.76</td>
-      <td>377.73</td>
-      <td>73.81</td>
+      <td>341.54</td>
+      <td>359.92</td>
+      <td>5.38</td>
+      <td>341.93</td>
+      <td>377.92</td>
+      <td>77.38</td>
       <td>Pending</td>
     </tr>
     <tr>
       <td>GOOGL</td>
-      <td>290.16</td>
-      <td>303.18</td>
-      <td>4.49</td>
-      <td>288.02</td>
-      <td>318.34</td>
-      <td>48.81</td>
+      <td>289.92</td>
+      <td>304.74</td>
+      <td>5.11</td>
+      <td>289.50</td>
+      <td>319.98</td>
+      <td>52.38</td>
       <td>Pending</td>
     </tr>
   </tbody>
@@ -610,66 +610,66 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
     <tr>
       <td>Hybrid</td>
       <td>1155</td>
-      <td>40.61</td>
-      <td>47.27</td>
+      <td>40.26</td>
+      <td>46.32</td>
       <td>50.56</td>
-      <td>8.52</td>
-      <td>8.77</td>
-      <td>44.42</td>
-      <td>17.84</td>
-      <td>32.51</td>
-      <td>50.61</td>
+      <td>8.47</td>
+      <td>8.71</td>
+      <td>44.33</td>
+      <td>17.75</td>
+      <td>32.68</td>
+      <td>48.66</td>
       <td>55</td>
       <td>30.91</td>
       <td>11</td>
-      <td>0.09</td>
+      <td>0.14</td>
     </tr>
     <tr>
       <td>NoChange</td>
       <td>1155</td>
-      <td>44.42</td>
+      <td>44.33</td>
       <td>0.00</td>
       <td>50.56</td>
-      <td>7.71</td>
+      <td>7.72</td>
       <td>7.83</td>
-      <td>44.42</td>
+      <td>44.33</td>
       <td>17.04</td>
-      <td>34.67</td>
-      <td>54.42</td>
+      <td>34.63</td>
+      <td>54.85</td>
       <td>55</td>
-      <td>36.36</td>
+      <td>34.55</td>
       <td>11</td>
       <td>—</td>
     </tr>
     <tr>
       <td>PriceOnly</td>
       <td>1155</td>
-      <td>44.42</td>
-      <td>50.65</td>
+      <td>44.16</td>
+      <td>49.52</td>
       <td>50.56</td>
-      <td>8.02</td>
-      <td>8.32</td>
-      <td>44.42</td>
-      <td>17.70</td>
-      <td>35.45</td>
-      <td>53.64</td>
+      <td>8.09</td>
+      <td>8.40</td>
+      <td>44.33</td>
+      <td>17.76</td>
+      <td>35.53</td>
+      <td>53.03</td>
       <td>55</td>
-      <td>36.36</td>
+      <td>40.00</td>
       <td>11</td>
-      <td>-0.09</td>
+      <td>-0.10</td>
     </tr>
     <tr>
       <td>RecentMean</td>
       <td>1155</td>
-      <td>38.53</td>
-      <td>47.36</td>
+      <td>38.35</td>
+      <td>47.01</td>
       <td>50.56</td>
-      <td>9.15</td>
-      <td>9.33</td>
-      <td>44.42</td>
-      <td>19.02</td>
-      <td>29.17</td>
-      <td>48.97</td>
+      <td>9.18</td>
+      <td>9.36</td>
+      <td>44.33</td>
+      <td>19.16</td>
+      <td>29.00</td>
+      <td>48.83</td>
       <td>55</td>
       <td>34.55</td>
       <td>11</td>
@@ -678,34 +678,34 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
     <tr>
       <td>Shared</td>
       <td>1155</td>
-      <td>39.91</td>
-      <td>45.02</td>
+      <td>40.52</td>
+      <td>45.54</td>
       <td>50.56</td>
-      <td>8.49</td>
-      <td>8.73</td>
-      <td>44.42</td>
-      <td>17.66</td>
-      <td>32.21</td>
-      <td>48.14</td>
+      <td>8.54</td>
+      <td>8.78</td>
+      <td>44.33</td>
+      <td>17.89</td>
+      <td>32.68</td>
+      <td>49.27</td>
       <td>55</td>
-      <td>32.73</td>
+      <td>36.36</td>
       <td>11</td>
-      <td>-0.14</td>
+      <td>-0.10</td>
     </tr>
     <tr>
       <td>ToleranceMode</td>
       <td>1155</td>
-      <td>40.00</td>
-      <td>50.48</td>
+      <td>39.74</td>
+      <td>50.39</td>
       <td>50.56</td>
       <td>8.41</td>
       <td>8.70</td>
-      <td>44.42</td>
-      <td>17.09</td>
-      <td>31.77</td>
-      <td>49.31</td>
+      <td>44.33</td>
+      <td>17.03</td>
+      <td>32.08</td>
+      <td>48.63</td>
       <td>55</td>
-      <td>36.36</td>
+      <td>34.55</td>
       <td>11</td>
       <td>-0.02</td>
     </tr>
@@ -724,9 +724,9 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
   <tbody>
     <tr>
       <td>Hybrid</td>
-      <td>-3.81</td>
-      <td>-8.96</td>
-      <td>0.56</td>
+      <td>-4.07</td>
+      <td>-7.84</td>
+      <td>-0.52</td>
       <td>False</td>
     </tr>
     <tr>
@@ -738,30 +738,30 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
     </tr>
     <tr>
       <td>PriceOnly</td>
-      <td>0.00</td>
-      <td>-4.20</td>
-      <td>4.42</td>
+      <td>-0.17</td>
+      <td>-4.07</td>
+      <td>4.20</td>
       <td>False</td>
     </tr>
     <tr>
       <td>RecentMean</td>
-      <td>-5.89</td>
-      <td>-10.56</td>
-      <td>-1.47</td>
+      <td>-5.97</td>
+      <td>-10.65</td>
+      <td>-1.69</td>
       <td>False</td>
     </tr>
     <tr>
       <td>Shared</td>
-      <td>-4.50</td>
-      <td>-10.31</td>
-      <td>-0.13</td>
+      <td>-3.81</td>
+      <td>-9.35</td>
+      <td>0.61</td>
       <td>False</td>
     </tr>
     <tr>
       <td>ToleranceMode</td>
-      <td>-4.42</td>
-      <td>-8.57</td>
-      <td>-0.65</td>
+      <td>-4.59</td>
+      <td>-9.00</td>
+      <td>-0.78</td>
       <td>False</td>
     </tr>
   </tbody>
@@ -784,7 +784,7 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>42</td>
       <td>42</td>
       <td>3.64</td>
-      <td>23.81</td>
+      <td>28.57</td>
     </tr>
     <tr>
       <td>Hybrid</td>
@@ -808,7 +808,7 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>63</td>
       <td>63</td>
       <td>5.45</td>
-      <td>42.86</td>
+      <td>44.44</td>
     </tr>
     <tr>
       <td>NoChange</td>
@@ -832,7 +832,7 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>21</td>
       <td>21</td>
       <td>1.82</td>
-      <td>38.10</td>
+      <td>42.86</td>
     </tr>
     <tr>
       <td>PriceOnly</td>
@@ -856,7 +856,7 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>42</td>
       <td>42</td>
       <td>3.64</td>
-      <td>40.48</td>
+      <td>42.86</td>
     </tr>
     <tr>
       <td>RecentMean</td>
@@ -904,7 +904,7 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>42</td>
       <td>42</td>
       <td>3.64</td>
-      <td>52.38</td>
+      <td>54.76</td>
     </tr>
     <tr>
       <td>ToleranceMode</td>
@@ -946,39 +946,39 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>Ticker</td>
       <td>AAPL</td>
       <td>231</td>
-      <td>51.08</td>
-      <td>60.17</td>
+      <td>52.38</td>
+      <td>61.90</td>
       <td>63.64</td>
-      <td>5.39</td>
-      <td>5.19</td>
-      <td>49.35</td>
-      <td>10.43</td>
+      <td>5.25</td>
+      <td>5.05</td>
+      <td>49.78</td>
+      <td>10.64</td>
     </tr>
     <tr>
       <td>Hybrid</td>
       <td>Ticker</td>
       <td>AMZN</td>
       <td>231</td>
-      <td>42.42</td>
-      <td>45.45</td>
+      <td>41.56</td>
+      <td>50.65</td>
       <td>53.68</td>
-      <td>8.04</td>
-      <td>7.98</td>
-      <td>48.48</td>
-      <td>17.17</td>
+      <td>7.95</td>
+      <td>7.86</td>
+      <td>48.05</td>
+      <td>17.37</td>
     </tr>
     <tr>
       <td>Hybrid</td>
       <td>Ticker</td>
       <td>GOOGL</td>
       <td>231</td>
-      <td>41.56</td>
-      <td>45.02</td>
+      <td>38.10</td>
+      <td>41.13</td>
       <td>39.39</td>
-      <td>8.76</td>
-      <td>8.96</td>
+      <td>9.28</td>
+      <td>9.45</td>
       <td>41.99</td>
-      <td>18.79</td>
+      <td>19.03</td>
     </tr>
     <tr>
       <td>Hybrid</td>
@@ -986,77 +986,90 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
       <td>MSFT</td>
       <td>231</td>
       <td>36.80</td>
-      <td>36.36</td>
+      <td>37.23</td>
       <td>46.32</td>
-      <td>9.79</td>
-      <td>9.74</td>
+      <td>9.60</td>
+      <td>9.54</td>
       <td>40.26</td>
-      <td>21.31</td>
+      <td>20.66</td>
     </tr>
     <tr>
       <td>Hybrid</td>
       <td>Ticker</td>
       <td>NVDA</td>
       <td>231</td>
-      <td>31.17</td>
-      <td>49.35</td>
+      <td>32.47</td>
+      <td>40.69</td>
       <td>49.78</td>
-      <td>10.60</td>
-      <td>11.99</td>
-      <td>41.99</td>
-      <td>25.70</td>
+      <td>10.25</td>
+      <td>11.64</td>
+      <td>41.56</td>
+      <td>26.12</td>
     </tr>
     <tr>
       <td>Hybrid</td>
       <td>Year</td>
       <td>2025</td>
-      <td>40</td>
-      <td>77.50</td>
-      <td>75.00</td>
-      <td>52.50</td>
-      <td>3.13</td>
-      <td>3.30</td>
-      <td>50.00</td>
-      <td>6.24</td>
+      <td>35</td>
+      <td>77.14</td>
+      <td>71.43</td>
+      <td>51.43</td>
+      <td>3.36</td>
+      <td>3.53</td>
+      <td>51.43</td>
+      <td>6.67</td>
     </tr>
     <tr>
       <td>Hybrid</td>
       <td>Year</td>
       <td>2026</td>
-      <td>1115</td>
-      <td>39.28</td>
-      <td>46.28</td>
-      <td>50.49</td>
-      <td>8.71</td>
-      <td>8.97</td>
-      <td>44.22</td>
-      <td>17.99</td>
+      <td>1120</td>
+      <td>39.11</td>
+      <td>45.54</td>
+      <td>50.54</td>
+      <td>8.62</td>
+      <td>8.87</td>
+      <td>44.11</td>
+      <td>17.87</td>
+    </tr>
+    <tr>
+      <td>Hybrid</td>
+      <td>Regime</td>
+      <td>Down / high vol</td>
+      <td>5</td>
+      <td>80.00</td>
+      <td>60.00</td>
+      <td>60.00</td>
+      <td>4.97</td>
+      <td>4.97</td>
+      <td>20.00</td>
+      <td>8.56</td>
     </tr>
     <tr>
       <td>Hybrid</td>
       <td>Regime</td>
       <td>Down / normal vol</td>
       <td>230</td>
-      <td>29.13</td>
-      <td>55.22</td>
+      <td>28.26</td>
+      <td>50.87</td>
       <td>63.04</td>
-      <td>11.63</td>
-      <td>11.50</td>
+      <td>11.61</td>
+      <td>11.39</td>
       <td>29.13</td>
-      <td>25.18</td>
+      <td>25.80</td>
     </tr>
     <tr>
       <td>Hybrid</td>
       <td>Regime</td>
       <td>Up / normal vol</td>
-      <td>925</td>
-      <td>43.46</td>
-      <td>45.30</td>
-      <td>47.46</td>
-      <td>7.74</td>
-      <td>8.09</td>
-      <td>48.22</td>
-      <td>16.57</td>
+      <td>920</td>
+      <td>43.04</td>
+      <td>45.11</td>
+      <td>47.39</td>
+      <td>7.70</td>
+      <td>8.05</td>
+      <td>48.26</td>
+      <td>16.33</td>
     </tr>
   </tbody>
 </table></div></section>
@@ -1072,35 +1085,35 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
   </thead>
   <tbody>
     <tr>
-      <td>2026-11-20</td>
+      <td>2026-11-23</td>
       <td>AAPL</td>
-      <td>0.25</td>
+      <td>0.75</td>
       <td>987</td>
       <td>84</td>
     </tr>
     <tr>
-      <td>2026-11-20</td>
+      <td>2026-11-23</td>
       <td>AMZN</td>
       <td>1.00</td>
       <td>987</td>
       <td>84</td>
     </tr>
     <tr>
-      <td>2026-11-20</td>
+      <td>2026-11-23</td>
       <td>GOOGL</td>
       <td>0.00</td>
       <td>987</td>
       <td>84</td>
     </tr>
     <tr>
-      <td>2026-11-20</td>
+      <td>2026-11-23</td>
       <td>MSFT</td>
       <td>0.00</td>
       <td>987</td>
       <td>84</td>
     </tr>
     <tr>
-      <td>2026-11-20</td>
+      <td>2026-11-23</td>
       <td>NVDA</td>
       <td>0.75</td>
       <td>987</td>
@@ -1121,38 +1134,38 @@ body{margin:0;background:#f3f6fb;color:#17243b;font-family:Segoe UI,Malgun Gothi
   <tbody>
     <tr>
       <td>Hybrid</td>
-      <td>-4.07</td>
-      <td>-32.65</td>
-      <td>25.91</td>
-      <td>40</td>
+      <td>14.65</td>
+      <td>-22.82</td>
+      <td>27.18</td>
+      <td>50</td>
     </tr>
     <tr>
       <td>PriceOnly</td>
-      <td>11.58</td>
-      <td>-24.20</td>
-      <td>28.16</td>
-      <td>47</td>
+      <td>9.57</td>
+      <td>-25.33</td>
+      <td>25.97</td>
+      <td>46</td>
     </tr>
     <tr>
       <td>SPY buy/hold</td>
-      <td>6.84</td>
+      <td>6.44</td>
       <td>-11.62</td>
       <td>15.81</td>
       <td>0</td>
     </tr>
     <tr>
       <td>Shared</td>
-      <td>-13.97</td>
-      <td>-31.52</td>
-      <td>24.17</td>
-      <td>40</td>
+      <td>-8.76</td>
+      <td>-26.41</td>
+      <td>25.25</td>
+      <td>48</td>
     </tr>
     <tr>
       <td>ToleranceMode</td>
-      <td>14.12</td>
-      <td>-19.64</td>
-      <td>26.01</td>
-      <td>45</td>
+      <td>8.40</td>
+      <td>-20.98</td>
+      <td>24.36</td>
+      <td>49</td>
     </tr>
   </tbody>
 </table></div></section>
